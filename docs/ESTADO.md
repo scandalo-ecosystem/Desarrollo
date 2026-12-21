@@ -4,9 +4,9 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** 0. Fundaciones (empezó el 2026-12-21; plan aprobado por el usuario).
-- **Último paso hecho:** paso 3, `prueba-tecnica-ocr` (2026-12-21): docTR en CPU con factura y remito ficticios (foto simulada) y 2 fotos de licencia libre. Con 2 GB y 1 CPU: 4 a 7 s por comprobante y pico de 1,5 GB (O-02 y R-03 se cumplen). Con 512 MB y 0,1 CPU el proceso muere por memoria (I-09 **no** se cumple). Cambio archivado.
-- **Próximo paso:** paso 6, cierre de la iteración 0 (PR a `main` en los 4 repositorios, pasar Render a `main`, quitar el disparador temporal del despliegue web, etiqueta `v0.0.0`). En la iteración 3 el OCR de desarrollo corre en la PC con Docker (respuesta del 2026-12-21).
+- **Iteración en curso:** ninguna. La 0 (Fundaciones) se cerró el 2026-12-21; la próxima es la 1 (Seguridad y cuentas, SG), según `docs/METODOLOGIA.md`.
+- **Último paso hecho:** paso 6, cierre de la iteración 0 (2026-12-21): merge de los 4 PR a `main`, Render en `main` y etiqueta `v0.0.0`.
+- **Próximo paso:** planificar la iteración 1 (SG): rama `iter-1-seguridad`, lista de cambios de OpenSpec y medición de la RAM del backend. En la iteración 3 el OCR de desarrollo corre en la PC con Docker.
 - **Bloqueos:** — (Docker Desktop tiene que estar abierto para los pasos 3 y 4).
 
 ## Agentes trabajando
@@ -47,7 +47,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | Iter. | Inicio | Fin | PR | Versión | Resumen |
 |---|---|---|---|---|---|
-| | | | | | |
+| 0 | 2026-12-21 | 2026-12-21 | Un PR por repositorio: `Desarrollo`, `scandalo-backend`, `scandalo-ocr` y `scandalo-web`, todos el n.º 1 | `v0.0.0` | Repositorios y CI, 20 tablas con RLS, servicios desplegados en desarrollo, prueba técnica de OCR (I-09 no se cumple: OCR de desarrollo en la PC) |
 
 ## Matriz de trazabilidad (42 requisitos funcionales)
 
