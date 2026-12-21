@@ -4,16 +4,24 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** 0. Fundaciones (empezó el 2026-12-21; plan aprobado por el usuario).
-- **Último paso hecho:** paso 1, Preparación (2026-12-21): programas instalados, repositorio `Desarrollo` creado y OpenSpec inicializado.
-- **Próximo paso:** paso 2, cambio `repositorios-y-ci`: presentar la propuesta de OpenSpec al usuario antes de construir.
+- **Iteración en curso:** ninguna. La 0 (Fundaciones) se cerró el 2026-12-21; la próxima es la 1 (Seguridad y cuentas, SG), según `docs/METODOLOGIA.md`.
+- **Último paso hecho:** paso 6, cierre de la iteración 0 (2026-12-21): merge de los 4 PR a `main`, Render en `main` y etiqueta `v0.0.0`.
+- **Próximo paso:** planificar la iteración 1 (SG): rama `iter-1-seguridad`, lista de cambios de OpenSpec y medición de la RAM del backend. En la iteración 3 el OCR de desarrollo corre en la PC con Docker.
 - **Bloqueos:** — (Docker Desktop tiene que estar abierto para los pasos 3 y 4).
+
+## Agentes trabajando
+
+Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, sección 9). Las notas incluyen el número de migración reservado y la configuración de servicios en la nube.
+
+| Agente (modelo) | Cambio de OpenSpec | Repositorios | Rama o worktree | Desde | Notas |
+|---|---|---|---|---|---|
 
 ## Consultas al usuario
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
-| | | | |
+| 2026-12-21 | **Supuesto I-09 no se cumple:** docTR no entra en la instancia gratuita de Render (512 MB, 0,1 CPU); muere por memoria con la primera foto, también achicada a 1000 px y también con OnnxTR (mismos modelos en ONNX Runtime). Con 2 GB y 1 CPU anda bien (O-02 y R-03 OK). No hace falta hasta la iteración 3. | 1) En desarrollo, el OCR corre en la computadora de un integrante con Docker y el servicio de Render queda como esqueleto; es la salida que prevé I-09 y no suma costo (recomendada). 2) Pasar `scandalo-ocr` a Render Standard (2 GB) durante el desarrollo: sube el CAPEX. 3) Aparte: usar OnnxTR en lugar de docTR con PyTorch (mismos modelos; pico de 1 GB en vez de 1,5 GB, carga en 1,5 s y imagen más chica), lo que cambia una decisión del stack. | 2026-12-21: opción 1. En desarrollo el OCR corre en la PC con Docker; OnnxTR no se adopta. |
+| 2026-12-21 | Render Free no muestra la memoria del servicio (pide plan pago). El backend arrancó en 67 s y no se cayó con 512 MB, pero falta el número de RAM. | 1) Medirla con un endpoint de Actuator o un log de la JVM en la iteración 1 (recomendada). 2) Aceptar «no se cayó» como evidencia. | 2026-12-21: opción 1. Se mide en la iteración 1. |
 
 ## Supuestos técnicos
 
@@ -30,16 +38,16 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
 | 1 | Preparación (sin cambio de OpenSpec) | — | — | Hecho 2026-12-21 |
-| 2 | `repositorios-y-ci` | — | — | Pendiente |
-| 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Pendiente |
-| 4 | `esquema-inicial` | 20 tablas, RNF-04 | CP-12.3 | Pendiente |
-| 5 | `despliegue-desarrollo` | — | — | Pendiente |
+| 2 | `repositorios-y-ci` | RNF-09, P-01, P-03 | — | Hecho 2026-12-21, archivado |
+| 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Hecho 2026-12-21, archivado |
+| 4 | `esquema-inicial` | 20 tablas, RNF-11, RNF-12 | CP-12.3 (base de prueba) | Hecho 2026-12-21, archivado |
+| 5 | `despliegue-desarrollo` | — | CP-12.3 (base real) | Hecho 2026-12-21, archivado |
 
 ## Historial de iteraciones
 
 | Iter. | Inicio | Fin | PR | Versión | Resumen |
 |---|---|---|---|---|---|
-| | | | | | |
+| 0 | 2026-12-21 | 2026-12-21 | Un PR por repositorio: `Desarrollo`, `scandalo-backend`, `scandalo-ocr` y `scandalo-web`, todos el n.º 1 | `v0.0.0` | Repositorios y CI, 20 tablas con RLS, servicios desplegados en desarrollo, prueba técnica de OCR (I-09 no se cumple: OCR de desarrollo en la PC) |
 
 ## Matriz de trazabilidad (42 requisitos funcionales)
 
