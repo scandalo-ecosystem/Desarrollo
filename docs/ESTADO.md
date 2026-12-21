@@ -4,10 +4,10 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** ninguna. La 0 (Fundaciones) se cerró el 2026-12-21; la próxima es la 1 (Seguridad y cuentas, SG), según `docs/METODOLOGIA.md`.
-- **Último paso hecho:** paso 6, cierre de la iteración 0 (2026-12-21): merge de los 4 PR a `main`, Render en `main` y etiqueta `v0.0.0`.
-- **Próximo paso:** planificar la iteración 1 (SG): rama `iter-1-seguridad`, lista de cambios de OpenSpec y medición de la RAM del backend. En la iteración 3 el OCR de desarrollo corre en la PC con Docker.
-- **Bloqueos:** — (Docker Desktop tiene que estar abierto para los pasos 3 y 4).
+- **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
+- **Último paso hecho:** planificación de la iteración 1 (2026-12-21): lista de cambios y propuesta de `registro-con-correo`. Especificación sincronizada con la documentación del 2026-12-21 (RD-1 según el Dashboard, pantallas de Figma corregidas).
+- **Próximo paso:** OK del usuario a la lista de cambios y a la propuesta de `registro-con-correo`; después, construirla. En la iteración 3 el OCR de desarrollo corre en la PC con Docker.
+- **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
 ## Agentes trabajando
 
@@ -15,11 +15,13 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Agente (modelo) | Cambio de OpenSpec | Repositorios | Rama o worktree | Desde | Notas |
 |---|---|---|---|---|---|
+| Claude Code (Opus 5.5) | iteración 1 (`registro-con-correo` y siguientes) | workspace, backend, web | `iter-1-seguridad` | 2026-12-21 | Reserva las migraciones V5 en adelante de la iteración 1 |
 
 ## Consultas al usuario
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-21 | **Correos de verificación y recuperación:** Arquitectura pide Brevo como SMTP de Supabase. El correo que trae Supabase solo entrega a las direcciones del equipo del proyecto y 2 por hora. | 1) El usuario crea la cuenta gratuita de Brevo; la IA genera la clave SMTP y configura Supabase (recomendada). 2) Seguir con el correo de Supabase hasta el cambio 5 y configurar Brevo después. | |
 | 2026-12-21 | **Supuesto I-09 no se cumple:** docTR no entra en la instancia gratuita de Render (512 MB, 0,1 CPU); muere por memoria con la primera foto, también achicada a 1000 px y también con OnnxTR (mismos modelos en ONNX Runtime). Con 2 GB y 1 CPU anda bien (O-02 y R-03 OK). No hace falta hasta la iteración 3. | 1) En desarrollo, el OCR corre en la computadora de un integrante con Docker y el servicio de Render queda como esqueleto; es la salida que prevé I-09 y no suma costo (recomendada). 2) Pasar `scandalo-ocr` a Render Standard (2 GB) durante el desarrollo: sube el CAPEX. 3) Aparte: usar OnnxTR en lugar de docTR con PyTorch (mismos modelos; pico de 1 GB en vez de 1,5 GB, carga en 1,5 s y imagen más chica), lo que cambia una decisión del stack. | 2026-12-21: opción 1. En desarrollo el OCR corre en la PC con Docker; OnnxTR no se adopta. |
 | 2026-12-21 | Render Free no muestra la memoria del servicio (pide plan pago). El backend arrancó en 67 s y no se cayó con 512 MB, pero falta el número de RAM. | 1) Medirla con un endpoint de Actuator o un log de la JVM en la iteración 1 (recomendada). 2) Aceptar «no se cayó» como evidencia. | 2026-12-21: opción 1. Se mide en la iteración 1. |
 
@@ -29,7 +31,7 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 | Supuesto | Qué se midió | Qué se propone |
 |---|---|---|
-| | | |
+| I-09 | docTR muere por memoria en 512 MB y 0,1 CPU (prueba-tecnica-ocr, 2026-12-21). | Respondido: en desarrollo el OCR corre en la PC con Docker. |
 
 ## Plan de la iteración en curso
 
@@ -37,11 +39,15 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | Preparación (sin cambio de OpenSpec) | — | — | Hecho 2026-12-21 |
-| 2 | `repositorios-y-ci` | RNF-09, P-01, P-03 | — | Hecho 2026-12-21, archivado |
-| 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Hecho 2026-12-21, archivado |
-| 4 | `esquema-inicial` | 20 tablas, RNF-11, RNF-12 | CP-12.3 (base de prueba) | Hecho 2026-12-21, archivado |
-| 5 | `despliegue-desarrollo` | — | CP-12.3 (base real) | Hecho 2026-12-21, archivado |
+| 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Propuesto |
+| 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Pendiente |
+| 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Pendiente |
+| 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Pendiente |
+| 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Pendiente |
+| 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Pendiente |
+| 7 | `ingreso-con-google` | CU-01 (S-2), CU-02 (S-1), SG-1.2, SG-1.4 | CP-02 | Pendiente |
+
+El menú lateral y la estructura de la web entran con el cambio 3, que es el primero con pantallas internas. SG-6 (usuarios del negocio) va en la iteración 6. La RAM del backend se mide en el cambio 2 (consulta respondida).
 
 ## Historial de iteraciones
 
