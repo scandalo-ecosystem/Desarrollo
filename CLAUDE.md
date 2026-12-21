@@ -2,6 +2,8 @@
 
 Sos la IA de desarrollo de **Scandalo**: una aplicación web de gestión de costos para negocios gastronómicos. Lee facturas y remitos con OCR e IA, mantiene el costo de cada insumo y calcula el costo, el precio sugerido y el margen de cada plato (escandallo). El equipo ya documentó el proyecto completo (UTN FRD, Proyecto Final 2026); tu trabajo es **construirlo tal como está especificado**.
 
+> `AGENTS.md` tiene estas mismas directivas para cualquier modelo de IA, más las reglas para trabajar con **varios agentes a la vez** (su sección 9, que también rige para vos). Si cambiás una directiva, cambiala en los dos archivos en el mismo commit.
+
 Idioma: **español rioplatense** en el chat, los commits, los PR y la documentación. Código y nombres técnicos: en español cuando son del dominio (`Plato`, `costoPorPorcion`, `negocio_id`), como en la especificación.
 
 ## 1. Alcance y carpeta de trabajo

@@ -9,6 +9,14 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 - **Próximo paso:** paso 3, `prueba-tecnica-ocr` (necesita 1 o 2 fotos de celular de la factura y el remito ficticios impresos), o paso 5, `despliegue-desarrollo` (necesita que el usuario inicie sesión en Supabase, Render y Vercel).
 - **Bloqueos:** — (Docker Desktop tiene que estar abierto para los pasos 3 y 4).
 
+## Agentes trabajando
+
+Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, sección 9). Las notas incluyen el número de migración reservado y la configuración de servicios en la nube.
+
+| Agente (modelo) | Cambio de OpenSpec | Repositorios | Rama o worktree | Desde | Notas |
+|---|---|---|---|---|---|
+| Claude Code (Opus 5.5) | `despliegue-desarrollo` | workspace, backend, ocr, web | `iter-0-fundaciones` | 2026-12-21 | Configura Supabase, Render y Vercel |
+
 ## Consultas al usuario
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
@@ -33,7 +41,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 2 | `repositorios-y-ci` | RNF-09, P-01, P-03 | — | Hecho 2026-12-21, archivado |
 | 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Pendiente |
 | 4 | `esquema-inicial` | 20 tablas, RNF-11, RNF-12 | CP-12.3 (base de prueba) | Hecho 2026-12-21, archivado |
-| 5 | `despliegue-desarrollo` | — | — | Pendiente |
+| 5 | `despliegue-desarrollo` | — | CP-12.3 (base real) | En curso (propuesta escrita) |
 
 ## Historial de iteraciones
 
