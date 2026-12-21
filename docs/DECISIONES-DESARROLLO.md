@@ -30,4 +30,8 @@ Las dejó el paquete v1 y la IA las confirma con el usuario antes de aplicarlas,
 - **2026-12-21 — Web:** Angular 22.3 con Vitest, ESLint (angular-eslint) y Prettier; URL del backend en `src/environments/`. La de producción se fija en `despliegue-desarrollo`.
 - **2026-12-21 — Ramas:** cada repositorio arranca con un commit de inicio en `main` (README y `.gitignore`) y el esqueleto en `iter-0-fundaciones`, para que el PR de la iteración muestre todo el cambio.
 - **2026-12-21 — CI:** corre en `push` a ramas que no son `main` y en `pull_request` hacia `main`. gitleaks 8.24.3 en contenedor; la imagen Docker se construye sin publicarse.
+- **2026-12-21 — Paquetes del backend con los códigos de módulo** (`sg`, `id`, `pp`, `in`, `pc`, `an`, `rd`, `comun`) y capas `controlador`, `servicio`, `dominio`, `repositorio`, como pide `.claude/rules/backend.md`. En `repositorios-y-ci` se habían creado con nombres largos y `api`; se corrigió en `esquema-inicial`.
+- **2026-12-21 — Obligatoriedad de columnas:** la regla y los casos que salen de los requisitos están en `openspec/changes/archive/2026-12-21-esquema-inicial/design.md`. Dos CHECK que interpretan la especificación: un comprobante CONFIRMADO tiene proveedor, número, fecha y monto; un pedido que no es BORRADOR tiene canal. MOVIMIENTOS_STOCK exige exactamente un origen (comprobante, venta o motivo).
+- **2026-12-21 — Rol `scandalo_backend`:** se crea con NOLOGIN y BYPASSRLS; el usuario le da ingreso y contraseña en Supabase. Si Supabase no permite crear un rol con BYPASSRLS, se consulta en `despliegue-desarrollo`.
+- **2026-12-21 — Reglas que quedan en los servicios:** al menos un Dueño por negocio, hasta 5 usuarios por local, unidad convertible a la del ingrediente.
 
