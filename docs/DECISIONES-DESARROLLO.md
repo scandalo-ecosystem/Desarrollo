@@ -23,3 +23,11 @@ Las dejó el paquete v1 y la IA las confirma con el usuario antes de aplicarlas,
 - **2026-12-21 — Versiones instaladas:** Java 25.0.5 LTS (Temurin), Node.js 26.15.1 LTS, Angular CLI 22.3.2, OpenSpec 2.4.1, uv 0.14.0 (Python 3.12 se instala con uv por proyecto), GitHub CLI 2.108.0. Spring Boot se fija al crear el backend.
 - **2026-12-21 — `http.postBuffer` en 500 MB** en este repositorio: el primer push se cortaba con error 401, como en Documentación.
 - **2026-12-21 — En Git Bash, los atajos globales de npm (`openspec`, `ng`) fallan por la conversión de rutas.** Se ejecutan con `node <ruta del paquete>/bin/...` o desde PowerShell.
+- **2026-12-21 — Spring Boot 4.2.1** (la última estable en start.spring.io), con Java 25. Paquetes `ar.com.scandalo.<módulo>.{api,servicio,dominio,repositorio}` y `ar.com.scandalo.comun`. Base de prueba: `postgres:17-alpine` con Testcontainers.
+- **2026-12-21 — Actuator sin recursos expuestos** (`management.endpoints.access.default=none`): el chequeo de salud es `GET /estado`, propio, que no consulta la base.
+- **2026-12-21 — OCR con FastAPI y uvicorn** sobre Python 3.12.16; Ruff y pytest con cobertura mínima de 80%. `httpx2` en lugar de `httpx` para el cliente de pruebas, por aviso de Starlette.
+- **2026-12-21 — uv en esta PC:** `uv python install` avisa que no pudo crear el enlace de la versión menor, pero el intérprete funciona; se crea el entorno con `uv venv --python <ruta>`.
+- **2026-12-21 — Web:** Angular 22.3 con Vitest, ESLint (angular-eslint) y Prettier; URL del backend en `src/environments/`. La de producción se fija en `despliegue-desarrollo`.
+- **2026-12-21 — Ramas:** cada repositorio arranca con un commit de inicio en `main` (README y `.gitignore`) y el esqueleto en `iter-0-fundaciones`, para que el PR de la iteración muestre todo el cambio.
+- **2026-12-21 — CI:** corre en `push` a ramas que no son `main` y en `pull_request` hacia `main`. gitleaks 8.24.3 en contenedor; la imagen Docker se construye sin publicarse.
+

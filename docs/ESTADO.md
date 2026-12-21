@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 0. Fundaciones (empezó el 2026-12-21; plan aprobado por el usuario).
-- **Último paso hecho:** paso 1, Preparación (2026-12-21): programas instalados, repositorio `Desarrollo` creado y OpenSpec inicializado.
-- **Próximo paso:** paso 2, cambio `repositorios-y-ci`: propuesta lista en `openspec/changes/repositorios-y-ci/`, esperando el OK del usuario para construir.
+- **Último paso hecho:** paso 2, `repositorios-y-ci` (2026-12-21): `scandalo-backend`, `scandalo-ocr` y `scandalo-web` creados, privados, con `GET /estado`, Dockerfile y CI en verde; CI en rojo comprobado con una prueba rota en una rama descartable (borrada). Cambio archivado.
+- **Próximo paso:** paso 3, `prueba-tecnica-ocr`: proponer el cambio. Necesita las fotos de celular de la factura y el remito ficticios impresos (las saca el usuario).
 - **Bloqueos:** — (Docker Desktop tiene que estar abierto para los pasos 3 y 4).
 
 ## Consultas al usuario
@@ -30,7 +30,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
 | 1 | Preparación (sin cambio de OpenSpec) | — | — | Hecho 2026-12-21 |
-| 2 | `repositorios-y-ci` | RNF-09, P-01, P-03 | — | Propuesta, esperando OK |
+| 2 | `repositorios-y-ci` | RNF-09, P-01, P-03 | — | Hecho 2026-12-21, archivado |
 | 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Pendiente |
 | 4 | `esquema-inicial` | 20 tablas, RNF-04 | CP-12.3 | Pendiente |
 | 5 | `despliegue-desarrollo` | — | — | Pendiente |
