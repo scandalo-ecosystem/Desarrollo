@@ -82,4 +82,7 @@ Límites del plan gratuito: 512 MB y 0,1 CPU por servicio, suspensión a los 15 
 
 | Servicio | Recurso | URL o identificador (público) | Fecha | Notas |
 |---|---|---|---|---|
-| | | | | |
+| Supabase | Organización «Scandalo» (Free) y proyecto `scandalo-dev`, São Paulo (sa-east-1), PostgreSQL 17 | ref `lwvkzkhgwtlrpqdwgtlt` · https://lwvkzkhgwtlrpqdwgtlt.supabase.co · pooler de sesión `aws-0-sa-east-1.pooler.supabase.com:5432` · clave pública `sb_publishable_Q-upi6tMg4m5QEFh0v3kLg_dMkzkVHj` | 2026-12-21 | Buckets privados `comprobantes` (10 MB; JPG, PNG, PDF) y `platos` (10 MB; JPG, PNG). Data API sin permisos automáticos ni RLS automático. Rol `scandalo_backend` creado con `scandalo-backend/docs/rol-backend.sql`; contraseña la puso el usuario. Auth sin configurar (iteración 1). |
+| Render | Servicio web `scandalo-backend` (Docker, Free, Virginia, chequeo `/estado`) | https://scandalo-backend.onrender.com | 2026-12-21 | Rama `iter-0-fundaciones` (pasar a `main` al hacer merge). Variables: `DB_URL`, `DB_USUARIO`, `CORS_ORIGENES` (IA) y `DB_CONTRASENA` (usuario). |
+| Render | Servicio web `scandalo-ocr` (Docker, Free, Virginia, chequeo `/estado`) | https://scandalo-ocr.onrender.com | 2026-12-21 | Rama `iter-0-fundaciones` (pasar a `main` al hacer merge). Sin variables todavía. La app de GitHub de Render ve todos los repositorios de la organización. |
+| Vercel | Proyecto `scandalo-web` (Hobby, cuenta personal del usuario) | https://scandalo-web.vercel.app | 2026-12-21 | Lo publica `.github/workflows/despliegue.yml` con la CLI. Secreto `VERCEL_TOKEN` en el repositorio `scandalo-web` (token `github-actions-scandalo-web`, vence el 2027-06-19). |

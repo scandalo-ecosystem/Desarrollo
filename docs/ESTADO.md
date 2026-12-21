@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 0. Fundaciones (empezó el 2026-12-21; plan aprobado por el usuario).
-- **Último paso hecho:** paso 4, `esquema-inicial` (2026-12-21): 20 tablas con Flyway (V1 a V4), RLS sin políticas, rol `scandalo_backend` con BYPASSRLS y 19 pruebas de integración; CI en verde. Cambio archivado.
-- **Próximo paso:** paso 3, `prueba-tecnica-ocr` (necesita 1 o 2 fotos de celular de la factura y el remito ficticios impresos), o paso 5, `despliegue-desarrollo` (necesita que el usuario inicie sesión en Supabase, Render y Vercel).
+- **Último paso hecho:** paso 5, `despliegue-desarrollo` (2026-12-21): Supabase `scandalo-dev` migrado, backend y OCR en Render, web en https://scandalo-web.vercel.app mostrando «Backend disponible»; CP-12.3 en la base real en verde. Cambio archivado.
+- **Próximo paso:** paso 3, `prueba-tecnica-ocr` (necesita 1 o 2 fotos de celular de la factura y el remito ficticios impresos). Después, paso 6: cierre de la iteración 0 (PR a `main` en los 4 repositorios, pasar Render a `main`, quitar el disparador temporal del despliegue web, etiqueta `v0.0.0`).
 - **Bloqueos:** — (Docker Desktop tiene que estar abierto para los pasos 3 y 4).
 
 ## Agentes trabajando
@@ -15,13 +15,12 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Agente (modelo) | Cambio de OpenSpec | Repositorios | Rama o worktree | Desde | Notas |
 |---|---|---|---|---|---|
-| Claude Code (Opus 5.5) | `despliegue-desarrollo` | workspace, backend, ocr, web | `iter-0-fundaciones` | 2026-12-21 | Configura Supabase, Render y Vercel |
 
 ## Consultas al usuario
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
-| | | | |
+| 2026-12-21 | Render Free no muestra la memoria del servicio (pide plan pago). El backend arrancó en 67 s y no se cayó con 512 MB, pero falta el número de RAM. | 1) Medirla con un endpoint de Actuator o un log de la JVM en la iteración 1 (recomendada). 2) Aceptar «no se cayó» como evidencia. | |
 
 ## Supuestos técnicos
 
@@ -41,7 +40,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 2 | `repositorios-y-ci` | RNF-09, P-01, P-03 | — | Hecho 2026-12-21, archivado |
 | 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Pendiente |
 | 4 | `esquema-inicial` | 20 tablas, RNF-11, RNF-12 | CP-12.3 (base de prueba) | Hecho 2026-12-21, archivado |
-| 5 | `despliegue-desarrollo` | — | CP-12.3 (base real) | En curso (propuesta escrita) |
+| 5 | `despliegue-desarrollo` | — | CP-12.3 (base real) | Hecho 2026-12-21, archivado |
 
 ## Historial de iteraciones
 
