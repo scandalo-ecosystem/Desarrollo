@@ -16,3 +16,10 @@ Las dejó el paquete v1 y la IA las confirma con el usuario antes de aplicarlas,
 - **OpenSpec:** ya confirmado por el usuario (2026-12-20), versión 2.4.1 fija, con `openspec/` en `scandalo-workspace`. Se descartó su modo para varios repositorios (*stores*) porque está en beta y acá las tres carpetas de código están dentro de la de trabajo.
 - **Pruebas de integración:** PostgreSQL en contenedor (Testcontainers) en lugar del proyecto de Supabase.
 - **Región de Render:** la más cercana a São Paulo (hoy, este de Estados Unidos). Ver supuesto I-10.
+
+## Decisiones de la iteración 0
+
+- **2026-12-21 — Repositorio de esta carpeta: `Desarrollo`** (usuario), privado en scandalo-ecosystem, en lugar de `scandalo-workspace`. Los servicios siguen en `scandalo-backend`, `scandalo-ocr` y `scandalo-web`.
+- **2026-12-21 — Versiones instaladas:** Java 25.0.5 LTS (Temurin), Node.js 26.15.1 LTS, Angular CLI 22.3.2, OpenSpec 2.4.1, uv 0.14.0 (Python 3.12 se instala con uv por proyecto), GitHub CLI 2.108.0. Spring Boot se fija al crear el backend.
+- **2026-12-21 — `http.postBuffer` en 500 MB** en este repositorio: el primer push se cortaba con error 401, como en Documentación.
+- **2026-12-21 — En Git Bash, los atajos globales de npm (`openspec`, `ng`) fallan por la conversión de rutas.** Se ejecutan con `node <ruta del paquete>/bin/...` o desde PowerShell.

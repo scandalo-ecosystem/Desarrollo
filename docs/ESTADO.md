@@ -4,10 +4,10 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** 0. Fundaciones (todavía no empezó).
-- **Último paso hecho:** —
-- **Próximo paso:** leer `CLAUDE.md`, `docs/METODOLOGIA.md`, `docs/OPENSPEC.md` y `docs/SERVICIOS.md`; proponer al usuario el plan de la iteración 0 y los nombres de los repositorios.
-- **Bloqueos:** —
+- **Iteración en curso:** 0. Fundaciones (empezó el 2026-12-21; plan aprobado por el usuario).
+- **Último paso hecho:** paso 1, Preparación (2026-12-21): programas instalados, repositorio `Desarrollo` creado y OpenSpec inicializado.
+- **Próximo paso:** paso 2, cambio `repositorios-y-ci`: presentar la propuesta de OpenSpec al usuario antes de construir.
+- **Bloqueos:** — (Docker Desktop tiene que estar abierto para los pasos 3 y 4).
 
 ## Consultas al usuario
 
@@ -29,7 +29,11 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| | | | | |
+| 1 | Preparación (sin cambio de OpenSpec) | — | — | Hecho 2026-12-21 |
+| 2 | `repositorios-y-ci` | — | — | Pendiente |
+| 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Pendiente |
+| 4 | `esquema-inicial` | 20 tablas, RNF-04 | CP-12.3 | Pendiente |
+| 5 | `despliegue-desarrollo` | — | — | Pendiente |
 
 ## Historial de iteraciones
 
