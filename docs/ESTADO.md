@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 0. Fundaciones (empezó el 2026-12-21; plan aprobado por el usuario).
-- **Último paso hecho:** paso 5, `despliegue-desarrollo` (2026-12-21): Supabase `scandalo-dev` migrado, backend y OCR en Render, web en https://scandalo-web.vercel.app mostrando «Backend disponible»; CP-12.3 en la base real en verde. Cambio archivado.
-- **Próximo paso:** paso 3, `prueba-tecnica-ocr` (necesita 1 o 2 fotos de celular de la factura y el remito ficticios impresos). Después, paso 6: cierre de la iteración 0 (PR a `main` en los 4 repositorios, pasar Render a `main`, quitar el disparador temporal del despliegue web, etiqueta `v0.0.0`).
+- **Último paso hecho:** paso 3, `prueba-tecnica-ocr` (2026-12-21): docTR en CPU con factura y remito ficticios (foto simulada) y 2 fotos de licencia libre. Con 2 GB y 1 CPU: 4 a 7 s por comprobante y pico de 1,5 GB (O-02 y R-03 se cumplen). Con 512 MB y 0,1 CPU el proceso muere por memoria (I-09 **no** se cumple). Cambio archivado.
+- **Próximo paso:** paso 6, cierre de la iteración 0 (PR a `main` en los 4 repositorios, pasar Render a `main`, quitar el disparador temporal del despliegue web, etiqueta `v0.0.0`). Antes de la iteración 3 hay que responder la consulta sobre el OCR en desarrollo.
 - **Bloqueos:** — (Docker Desktop tiene que estar abierto para los pasos 3 y 4).
 
 ## Agentes trabajando
@@ -20,6 +20,7 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-21 | **Supuesto I-09 no se cumple:** docTR no entra en la instancia gratuita de Render (512 MB, 0,1 CPU); muere por memoria con la primera foto, también achicada a 1000 px y también con OnnxTR (mismos modelos en ONNX Runtime). Con 2 GB y 1 CPU anda bien (O-02 y R-03 OK). No hace falta hasta la iteración 3. | 1) En desarrollo, el OCR corre en la computadora de un integrante con Docker y el servicio de Render queda como esqueleto; es la salida que prevé I-09 y no suma costo (recomendada). 2) Pasar `scandalo-ocr` a Render Standard (2 GB) durante el desarrollo: sube el CAPEX. 3) Aparte: usar OnnxTR en lugar de docTR con PyTorch (mismos modelos; pico de 1 GB en vez de 1,5 GB, carga en 1,5 s y imagen más chica), lo que cambia una decisión del stack. | |
 | 2026-12-21 | Render Free no muestra la memoria del servicio (pide plan pago). El backend arrancó en 67 s y no se cayó con 512 MB, pero falta el número de RAM. | 1) Medirla con un endpoint de Actuator o un log de la JVM en la iteración 1 (recomendada). 2) Aceptar «no se cayó» como evidencia. | 2026-12-21: opción 1. Se mide en la iteración 1. |
 
 ## Supuestos técnicos
@@ -38,7 +39,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 |---|---|---|---|---|
 | 1 | Preparación (sin cambio de OpenSpec) | — | — | Hecho 2026-12-21 |
 | 2 | `repositorios-y-ci` | RNF-09, P-01, P-03 | — | Hecho 2026-12-21, archivado |
-| 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Pendiente |
+| 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Hecho 2026-12-21, archivado |
 | 4 | `esquema-inicial` | 20 tablas, RNF-11, RNF-12 | CP-12.3 (base de prueba) | Hecho 2026-12-21, archivado |
 | 5 | `despliegue-desarrollo` | — | CP-12.3 (base real) | Hecho 2026-12-21, archivado |
 
