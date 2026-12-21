@@ -11,7 +11,7 @@ Es el primer paso de cualquier persona en Scandalo: sin cuenta no se llega al al
 - Fila en `USUARIOS` con el mismo id de Supabase Auth, el nombre y `consentimiento_at` (prueba del consentimiento, RNF-06).
 - Al tocar el enlace del correo, la cuenta queda verificada y la persona vuelve a la pantalla de ingreso de Scandalo.
 
-**Decisión que se consulta:** CU-01 S-1 pide «nombre, correo y contraseña», y `USUARIOS.nombre` es obligatorio, pero la pantalla de Figma y el Manual solo muestran correo y contraseña. Se propone agregar el campo **Nombre** arriba del correo (recomendado). La alternativa es tomar como nombre la parte del correo antes de la arroba, que se corrige después desde el perfil (SG-7).
+**Decisión del usuario (2026-12-21):** CU-01 S-1 pide «nombre, correo y contraseña» y `USUARIOS.nombre` es obligatorio, pero la pantalla de Figma y el Manual solo muestran correo y contraseña. Se agrega el campo **Nombre** arriba del correo.
 
 **Queda afuera:** el registro con Google (cambio `ingreso-con-google`; el botón no se muestra hasta entonces), el ingreso (cambio 2), el alta del negocio (cambio 3), el reenvío del correo de verificación (SG-3.2, cambio 2), el texto de los Términos y de la Política (los enlaces abren `/terminos` y `/privacidad`, que muestran el título y un aviso hasta que el equipo cargue el texto) y el envío por Brevo (consulta abierta en `ESTADO.md`; mientras tanto, el correo de Supabase).
 

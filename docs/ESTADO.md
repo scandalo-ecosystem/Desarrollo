@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
-- **Último paso hecho:** planificación de la iteración 1 (2026-12-21): lista de cambios y propuesta de `registro-con-correo`. Especificación sincronizada con la documentación del 2026-12-21 (RD-1 según el Dashboard, pantallas de Figma corregidas).
-- **Próximo paso:** OK del usuario a la lista de cambios y a la propuesta de `registro-con-correo`; después, construirla. En la iteración 3 el OCR de desarrollo corre en la PC con Docker.
+- **Último paso hecho:** `registro-con-correo` construido (2026-12-21): backend y web en verde, probado en local (E-2, E-4, SG-1.3 y el aviso de cuenta verificada). Tareas 1.1 a 4.3 tildadas.
+- **Próximo paso:** prueba real del registro con un correo del equipo (tarea 5.2: llega el correo, se toca el enlace y vuelve a Scandalo); después, archivar el cambio y seguir con `ingreso-con-correo`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
 ## Agentes trabajando
@@ -39,7 +39,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Propuesto |
+| 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Construido; falta la prueba con correo real |
 | 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Pendiente |
 | 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Pendiente |
 | 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Pendiente |
@@ -59,7 +59,7 @@ El menú lateral y la estructura de la web entran con el cambio 3, que es el pri
 
 | RF | Nombre | Iter. | Estado | Pruebas | PR |
 |---|---|---|---|---|---|
-| SG-1 | Registro | 1 | Pendiente | | |
+| SG-1 | Registro | 1 | En curso (con correo) | ReglaContrasenaTest, ServicioRegistroTest, RegistroControllerTest, registro.spec | |
 | SG-2 | Alta del negocio | 1 | Pendiente | | |
 | SG-3 | Inicio de sesión | 1 | Pendiente | | |
 | SG-4 | Recuperación de contraseña | 1 | Pendiente | | |
