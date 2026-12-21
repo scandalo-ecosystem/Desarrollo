@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
-- **Último paso hecho:** `registro-con-correo` construido (2026-12-21): backend y web en verde, probado en local (E-2, E-4, SG-1.3 y el aviso de cuenta verificada). Tareas 1.1 a 4.3 tildadas.
-- **Próximo paso:** prueba real del registro con un correo del equipo (tarea 5.2: llega el correo, se toca el enlace y vuelve a Scandalo); después, archivar el cambio y seguir con `ingreso-con-correo`.
+- **Último paso hecho:** `registro-con-correo` terminado y archivado (2026-12-21). Prueba real: cuenta creada desde la pantalla local, correo de Supabase recibido, enlace confirmado y usuario guardado con el mismo id y `consentimiento_at`.
+- **Próximo paso:** propuesta de `ingreso-con-correo` (CU-02, SG-3, SG-3.1, SG-3.2, SG-9; CP-01.1 a CP-01.6), con la medición de la RAM del backend. En la iteración 3 el OCR de desarrollo corre en la PC con Docker.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
 ## Agentes trabajando
@@ -21,6 +21,7 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-21 | Nota (sin decisión pendiente): los correos de verificación salen con la plantilla en inglés de Supabase. Se pasan a español al configurar Brevo (consulta de abajo). | — | — |
 | 2026-12-21 | **Correos de verificación y recuperación:** Arquitectura pide Brevo como SMTP de Supabase. El correo que trae Supabase solo entrega a las direcciones del equipo del proyecto y 2 por hora. | 1) El usuario crea la cuenta gratuita de Brevo; la IA genera la clave SMTP y configura Supabase (recomendada). 2) Seguir con el correo de Supabase hasta el cambio 5 y configurar Brevo después. | |
 | 2026-12-21 | **Supuesto I-09 no se cumple:** docTR no entra en la instancia gratuita de Render (512 MB, 0,1 CPU); muere por memoria con la primera foto, también achicada a 1000 px y también con OnnxTR (mismos modelos en ONNX Runtime). Con 2 GB y 1 CPU anda bien (O-02 y R-03 OK). No hace falta hasta la iteración 3. | 1) En desarrollo, el OCR corre en la computadora de un integrante con Docker y el servicio de Render queda como esqueleto; es la salida que prevé I-09 y no suma costo (recomendada). 2) Pasar `scandalo-ocr` a Render Standard (2 GB) durante el desarrollo: sube el CAPEX. 3) Aparte: usar OnnxTR en lugar de docTR con PyTorch (mismos modelos; pico de 1 GB en vez de 1,5 GB, carga en 1,5 s y imagen más chica), lo que cambia una decisión del stack. | 2026-12-21: opción 1. En desarrollo el OCR corre en la PC con Docker; OnnxTR no se adopta. |
 | 2026-12-21 | Render Free no muestra la memoria del servicio (pide plan pago). El backend arrancó en 67 s y no se cayó con 512 MB, pero falta el número de RAM. | 1) Medirla con un endpoint de Actuator o un log de la JVM en la iteración 1 (recomendada). 2) Aceptar «no se cayó» como evidencia. | 2026-12-21: opción 1. Se mide en la iteración 1. |
@@ -39,8 +40,8 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Construido; falta la prueba con correo real |
-| 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Pendiente |
+| 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Hecho 2026-12-21, archivado |
+| 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Siguiente |
 | 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Pendiente |
 | 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Pendiente |
 | 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Pendiente |
@@ -59,7 +60,7 @@ El menú lateral y la estructura de la web entran con el cambio 3, que es el pri
 
 | RF | Nombre | Iter. | Estado | Pruebas | PR |
 |---|---|---|---|---|---|
-| SG-1 | Registro | 1 | En curso (con correo) | ReglaContrasenaTest, ServicioRegistroTest, RegistroControllerTest, registro.spec | |
+| SG-1 | Registro | 1 | En curso (hecho con correo; falta Google, cambio 7) | ReglaContrasenaTest, ServicioRegistroTest, RegistroControllerTest, registro.spec | |
 | SG-2 | Alta del negocio | 1 | Pendiente | | |
 | SG-3 | Inicio de sesión | 1 | Pendiente | | |
 | SG-4 | Recuperación de contraseña | 1 | Pendiente | | |

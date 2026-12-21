@@ -24,9 +24,9 @@
 
 ## 5. Verificación
 
-- [ ] 5.1 Lint, pruebas y build en verde en backend y web.
-- [ ] 5.2 Levantar backend y web en local, registrarse con un correo del equipo, recibir el correo, tocar el enlace y volver a Scandalo; repetir el registro y ver el mensaje de SG-1.3. Captura para el PR.
-- [ ] 5.3 `openspec validate registro-con-correo --strict` sin errores y `docs/ESTADO.md` al día.
+- [x] 5.1 Lint, pruebas y build en verde en backend y web.
+- [x] 5.2 Levantar backend y web en local, registrarse con un correo del equipo, recibir el correo, tocar el enlace y volver a Scandalo; repetir el registro y ver el mensaje de SG-1.3. Captura para el PR.
+- [x] 5.3 `openspec validate registro-con-correo --strict` sin errores y `docs/ESTADO.md` al día.
 
 ## Workflow follow-up
 
