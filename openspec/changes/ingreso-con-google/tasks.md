@@ -13,8 +13,8 @@
 - [x] 2.4 Foto en el perfil y el menú; sección Contraseña según la forma de ingreso.
 
 ## 3. Servicios
-- [ ] 3.1 Google Cloud: proyecto `scandalo-dev`, pantalla de consentimiento en modo de prueba, usuarios de prueba y cliente OAuth (con OK del usuario).
-- [ ] 3.2 Supabase: proveedor Google (el usuario pega el secreto) y direcciones de regreso locales y de Vercel.
+- [x] 3.1 Google Cloud: proyecto `scandalo-dev`, pantalla de consentimiento en modo de prueba, usuarios de prueba y cliente OAuth (con OK del usuario).
+- [x] 3.2 Supabase: proveedor Google (el usuario pega el secreto) y direcciones de regreso locales y de Vercel.
 
 ## 4. Cierre
 - [x] 4.1 Lint, Prettier, pruebas, cobertura y build verdes en los dos repositorios.

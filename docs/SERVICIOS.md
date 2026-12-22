@@ -63,6 +63,8 @@ Límites del plan gratuito: 512 MB y 0,1 CPU por servicio, suspensión a los 15 
 | Cliente OAuth de tipo aplicación web con la URL de callback que indica Supabase. | IA |
 | Copiar el secreto del cliente en Supabase. | Usuario |
 
+**Configurado el 2026-12-22 (desarrollo):** proyecto `scandalo-dev`, público externo en modo de prueba. Cliente web «Supabase scandalo-dev», sin orígenes de JavaScript (el ingreso pasa por Supabase) y con la dirección de regreso `https://lwvkzkhgwtlrpqdwgtlt.supabase.co/auth/v1/callback`. En Supabase ya estaban permitidas `http://localhost:4200/**` y `https://scandalo-web.vercel.app/**`. Solo entran los correos de la lista de usuarios de prueba; abrirlo a todos es un paso previo a producción.
+
 ## 6. DeepSeek (IA)
 
 | Paso | Quién |
