@@ -4,11 +4,11 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** 2, Ingredientes y proveedores (IN y PP). Empezó el 2026-12-22, rama `iter-2-ingredientes` en workspace, backend y web.
-- **Último paso hecho:** iteración 2 construida (Insumos, historial de precios y Proveedores), probada por el usuario en local con su cuenta y archivada (2026-12-22).
-- **Próximo paso:** OK del usuario para unir los PR de la iteración 2 (backend → web → Desarrollo) y comprobar la versión publicada. Después, iteración 3 (Ingesta de documentos).
+- **Iteración en curso:** ninguna. La 2 (Ingredientes y proveedores) se cerró y se publicó el 2026-12-22.
+- **Último paso hecho:** iteración 2 publicada (2026-12-22): backend en Render con la migración V7, web en Vercel con Insumos, historial de precios y Proveedores. Falta que el usuario la recorra publicada con su cuenta; en local ya la probó.
+- **Próximo paso:** iteración 3, Ingesta de documentos (ID-1…ID-5; CP-03 a CP-06): planificar sus cambios de OpenSpec. Migraciones desde V8.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
-- **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
+- **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
 ## Agentes trabajando
 
@@ -16,7 +16,6 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Agente (modelo) | Cambio de OpenSpec | Repositorios | Rama o worktree | Desde | Notas |
 |---|---|---|---|---|---|
-| Claude Code (Opus 5.6) | iteración 2 (`gestionar-ingredientes` y siguientes) | workspace, backend, web | `iter-2-ingredientes` | 2026-12-22 | Reserva las migraciones V7 en adelante de la iteración 2 |
 
 ## Consultas al usuario
 
@@ -40,7 +39,7 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de cada cambio (requisitos, escenarios y tareas) está en `openspec/changes/`; acá no se repite.
 
-**Iteración 2: Ingredientes y proveedores.** La iteración 1 quedó en `main` (sus 7 cambios y `acceso-desarrolladores` están en `openspec/changes/archive/`).
+**Iteración 2: Ingredientes y proveedores (cerrada).** La iteración 1 quedó en `main` (sus 7 cambios y `acceso-desarrolladores` están en `openspec/changes/archive/`).
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
@@ -55,6 +54,8 @@ El menú lateral y la estructura de la web entran con el cambio 3, que es el pri
 | Iter. | Inicio | Fin | PR | Versión | Resumen |
 |---|---|---|---|---|---|
 | 0 | 2026-12-21 | 2026-12-21 | Un PR por repositorio: `Desarrollo`, `scandalo-backend`, `scandalo-ocr` y `scandalo-web`, todos el n.º 1 | `v0.0.0` | Repositorios y CI, 20 tablas con RLS, servicios desplegados en desarrollo, prueba técnica de OCR (I-09 no se cumple: OCR de desarrollo en la PC) |
+| 1 | 2026-12-21 | 2026-12-22 | `scandalo-backend` 7, `scandalo-web` 7 y `Desarrollo` 2 | `v0.1.0` | Seguridad y cuentas: registro, ingreso con correo y con Google, negocio, roles, plan y perfil. Después se sumó el acceso de desarrolladores a la versión de prueba |
+| 2 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 10, `scandalo-web` 10 y `Desarrollo` 4 | `v0.2.0` | Insumos con costo vigente, historial de precios con variación de 30 días y proveedores con sus insumos |
 
 ## Matriz de trazabilidad (42 requisitos funcionales)
 
