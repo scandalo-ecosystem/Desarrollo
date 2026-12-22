@@ -12,7 +12,7 @@ El usuario pidió el 2026-12-22 que los demás desarrolladores puedan probar la 
 - **Control en el servidor:** registrarse, ingresar, recuperar la contraseña y usar la API requieren un correo de la lista. La pantalla sola no alcanza, porque se puede saltear.
 - **Se prende y se apaga** con la variable `ACCESO_DESARROLLADORES`. Apagada por defecto: no cambia nada en la PC ni en producción.
 
-**Puntos a confirmar:**
+**Aprobados por el usuario el 2026-12-22:**
 1. **El correo abre la puerta, no la cuenta.** Después de escribirlo, cada uno ingresa como siempre, con Google o con su contraseña. Alternativa no recomendada: entrar solo con el correo. Cualquiera que conozca el correo de un compañero entraría como si fuera esa persona, y el log no probaría quién fue.
 2. **Qué guarda el log:** correo, evento (paso permitido, paso rechazado, ingreso, solicitud rechazada), navegador, fecha y hora. No guarda la dirección IP ni cada pantalla visitada. Se borra a los 90 días.
 3. **La lista se maneja desde el panel de Supabase**, sin pantalla propia. Los correos no van en el código ni en git. Sacar a alguien le corta el acceso en la solicitud siguiente.
