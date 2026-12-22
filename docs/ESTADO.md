@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 2, Ingredientes y proveedores (IN y PP). Empezó el 2026-12-22, rama `iter-2-ingredientes` en workspace, backend y web.
 - **Último paso hecho:** `perfil-y-baja-de-la-cuenta` terminado y archivado (2026-12-22). Prueba real: con la cuenta del usuario, nombre, resumen diario, contraseña, datos personales y bloqueo por único Dueño; con una cuenta de prueba sin negocio, la baja completa (borrada de Supabase, fila anónima, token anterior y renovación rechazados con 401). La prueba encontró y se corrigió un error 500 cuando `/me` y `/me/perfil` creaban el usuario a la vez.
-- **Próximo paso:** el usuario prueba Insumos en local con su cuenta y se archiva `gestionar-ingredientes`; (`acceso-diez-minutos` ya está publicado y comprobado, scandalo-web#9); después, propuesta de `historial-de-precios`.
+- **Próximo paso:** el usuario prueba Insumos en local con su cuenta y se archiva `gestionar-ingredientes`; (`acceso-diez-minutos` ya está publicado y comprobado, scandalo-web#9); OK del usuario a la propuesta de `historial-de-precios` (6 puntos a confirmar).
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
@@ -45,7 +45,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
 | 1 | `gestionar-ingredientes` | CU-17, IN-1, IN-2 (ajuste manual), IN-7 (cálculo) | — | Construido y con pruebas en verde (2026-12-22). Falta el recorrido con Supabase real y archivar |
-| 2 | `historial-de-precios` | CU-18, IN-3 | — | Pendiente |
+| 2 | `historial-de-precios` | CU-18, IN-3 | — | Propuesta lista, espera el OK |
 | 3 | `gestionar-proveedores` | CU-13, PP-1, PP-2 | — | Pendiente |
 
 El menú lateral y la estructura de la web entran con el cambio 3, que es el primero con pantallas internas. SG-6 (usuarios del negocio) va en la iteración 6. La RAM del backend se mide en el cambio 2 (consulta respondida).
