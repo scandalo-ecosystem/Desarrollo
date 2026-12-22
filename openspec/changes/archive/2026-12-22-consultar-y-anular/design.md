@@ -20,6 +20,7 @@
 - **El ojo:** en confirmados y anulados abre el detalle; en los demás sigue abriendo el archivo.
 - **Insumos del proveedor:** no se quitan al anular, porque pueden venir de otra compra o haberse cargado a mano.
 - **Gasto:** suma los subtotales guardados. Porcentajes enteros que suman 100, con la misma cuenta que el resumen de Insumos. La categoría OTROS se suma a la parte «Otros». Colores validados para daltonismo, cada parte con nombre y monto. El mes es el calendario de Argentina.
+- **Proveedores del filtro:** `GET /comprobantes/proveedores` trae los que tienen algún comprobante, también los inactivos, porque sus comprobantes siguen en la lista.
 - **En el celular** no va el gasto, como en Figma 05; el detalle muestra primero los datos y después la imagen.
 
 ## Risks / Trade-offs
