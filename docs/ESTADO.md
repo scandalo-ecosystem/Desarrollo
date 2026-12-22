@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 3, Ingesta de documentos (ID). Empezó el 2026-12-22, rama `iter-3-ingesta`.
 - **Último paso hecho:** `cargar-comprobantes` archivado (2026-12-22). Recorrido completo con Storage real y usuario descartable, en computadora y iPhone simulado: 19 comprobaciones bien; los archivos de prueba se borraron. No se probó en un teléfono físico.
-- **Próximo paso:** el usuario corrige `SUPABASE_CLAVE_SECRETA` en `scandalo-ocr/.env.secretos` (la cargada no es válida); con eso, probar la descarga real de Storage y archivar `leer-comprobantes`. La IA real ya se probó con un modelo gratuito. Después, proponer `revisar-y-confirmar`. Nada se publica hasta terminar la iteración; antes de publicar V8 hay que correr `scandalo-backend/docs/rol-ocr.sql` en `scandalo-dev`. Migraciones desde V9.
+- **Próximo paso:** proponer `revisar-y-confirmar` (CU-10, ID-3, CP-05). El lector corre en la PC con `docker compose up -d` en `scandalo-ocr`, con un modelo gratuito: solo comprobantes ficticios. Nada se publica hasta terminar la iteración; antes de publicar V8 hay que correr `scandalo-backend/docs/rol-ocr.sql` en `scandalo-dev`. Migraciones desde V9.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -22,7 +22,7 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
-| 2026-12-22 | **Cuenta de DeepSeek** para que la IA interprete los comprobantes (cambio 2). Cargar saldo es un pago: Costos estima USD 0,69 por mes con 10 locales. | 1) El usuario crea la cuenta y carga el mínimo ahora que el cambio 2 está construido con el doble de prueba (recomendada). 2) Seguir con el cambio 3 y crearla después. | |
+| 2026-12-22 | **Cuenta de DeepSeek** para que la IA interprete los comprobantes (cambio 2). Cargar saldo es un pago: Costos estima USD 0,69 por mes con 10 locales. | 1) El usuario crea la cuenta y carga el mínimo ahora que el cambio 2 está construido con el doble de prueba (recomendada). 2) Seguir con el cambio 3 y crearla después. **Por ahora se usa un modelo gratuito de OpenRouter (2026-12-22)**; DeepSeek hace falta para comprobantes reales. | |
 | 2026-12-22 | **En el celular no hay cómo llegar a Insumos ni a Proveedores:** el Manual (sección 4) fija la barra inferior en Inicio, Facturas, Menú y Alertas. Hoy solo se entra escribiendo la dirección. | 1) Sumar los accesos en el selector de arriba, sin tocar la barra (recomendada). 2) Agregar «Más» a la barra. 3) Dejarlo solo para computadora. | 2026-12-22: opción 1, hecha en `gestionar-proveedores`. |
 | 2026-12-21 | Nota (sin decisión pendiente): los correos de verificación salen con la plantilla en inglés de Supabase. Se pasan a español al configurar Brevo (consulta de abajo). | — | — |
 | 2026-12-21 | **Correos de verificación y recuperación:** Arquitectura pide Brevo como SMTP de Supabase. El correo que trae Supabase solo entrega a las direcciones del equipo del proyecto y 2 por hora. | 1) El usuario crea la cuenta gratuita de Brevo; la IA genera la clave SMTP y configura Supabase (recomendada). 2) Seguir con el correo de Supabase hasta el cambio 5 y configurar Brevo después. | |
@@ -46,7 +46,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
 | 1 | `cargar-comprobantes` | CU-08, ID-1, ID-5 (lista) | CP-03 | Archivado (2026-12-22) |
-| 2 | `leer-comprobantes` | CU-09, ID-2 | CP-04 | Construido y probado con IA real gratuita y muestras ficticias. Falta la descarga desde Storage real |
+| 2 | `leer-comprobantes` | CU-09, ID-2 | CP-04 | Terminado y archivado. Probado con Storage real e IA real gratuita; RNF-03 se mide con DeepSeek y el lote P-04 |
 | 3 | `revisar-y-confirmar` | CU-10, ID-3, IN-2 (por factura), PP-2 | CP-05 | Pendiente |
 | 4 | `cargar-a-mano` | CU-11, ID-4 | — | Pendiente |
 | 5 | `consultar-y-anular` | CU-12, ID-5 (detalle, filtros, gasto y anulación) | CP-06 | Pendiente |
