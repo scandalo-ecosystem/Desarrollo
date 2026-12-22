@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
 - **Último paso hecho:** `ingreso-con-correo` terminado y archivado (2026-12-21). Prueba real: el usuario ingresó con su cuenta, la sesión siguió al recargar y el cierre volvió al ingreso; bloqueo probado contra Supabase con un correo de prueba.
-- **Próximo paso:** propuesta de `alta-del-negocio` (CU-04, SG-2; CP-12.1 y CP-12.2), con el menú lateral y la estructura de la web. Después del merge de la iteración: leer en los logs de Render la memoria del backend.
+- **Próximo paso:** que el usuario apruebe los 6 puntos de la propuesta `alta-del-negocio` (mensajes, monedas, secciones sin construir, Dashboard provisorio, CUIT de ejemplo, rol al pie) y construirla. Después del merge de la iteración: leer en los logs de Render la memoria del backend.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
 ## Agentes trabajando
@@ -42,7 +42,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 |---|---|---|---|---|
 | 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Hecho 2026-12-21, archivado |
 | 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Hecho 2026-12-21, archivado |
-| 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Siguiente |
+| 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Propuesto; espera OK de 6 puntos |
 | 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Pendiente |
 | 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Pendiente |
 | 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Pendiente |
