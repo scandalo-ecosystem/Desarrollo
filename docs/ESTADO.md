@@ -4,11 +4,11 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
-- **Último paso hecho:** `perfil-y-baja-de-la-cuenta` terminado y archivado (2026-12-22). Prueba real: con la cuenta del usuario, nombre, resumen diario, contraseña, datos personales y bloqueo por único Dueño; con una cuenta de prueba sin negocio, la baja completa (borrada de Supabase, fila anónima, token anterior y renovación rechazados con 401). La prueba encontró y se corrigió un error 500 cuando `/me` y `/me/perfil` creaban el usuario a la vez.
-- **Próximo paso:** la iteración 1 está en `main` desde el 2026-12-22 (backend, web y Desarrollo) y Render tiene las 8 variables. Sigue `acceso-desarrolladores`: revisión y merge de sus PR, prender `ACCESO_DESARROLLADORES=true` en Render, cargar los correos en Supabase y probarlo publicado. Recién después, compartir la dirección con el equipo. En la iteración 6 hay que sumar «eliminar el negocio» (SG-7).
+- **Iteración en curso:** ninguna. La 2 (Ingredientes y proveedores) se cerró y se publicó el 2026-12-22.
+- **Último paso hecho:** iteración 2 publicada (2026-12-22): backend en Render con la migración V7, web en Vercel con Insumos, historial de precios y Proveedores. Falta que el usuario la recorra publicada con su cuenta; en local ya la probó.
+- **Próximo paso:** iteración 3, Ingesta de documentos (ID-1…ID-5; CP-03 a CP-06): planificar sus cambios de OpenSpec. Migraciones desde V8.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
-- **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
+- **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
 ## Agentes trabajando
 
@@ -16,12 +16,12 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Agente (modelo) | Cambio de OpenSpec | Repositorios | Rama o worktree | Desde | Notas |
 |---|---|---|---|---|---|
-| Claude Code (Opus 5.5) | iteración 1 (`registro-con-correo` y siguientes) | workspace, backend, web | `iter-1-seguridad` | 2026-12-21 | Reserva las migraciones V5 en adelante de la iteración 1 |
 
 ## Consultas al usuario
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-22 | **En el celular no hay cómo llegar a Insumos ni a Proveedores:** el Manual (sección 4) fija la barra inferior en Inicio, Facturas, Menú y Alertas. Hoy solo se entra escribiendo la dirección. | 1) Sumar los accesos en el selector de arriba, sin tocar la barra (recomendada). 2) Agregar «Más» a la barra. 3) Dejarlo solo para computadora. | 2026-12-22: opción 1, hecha en `gestionar-proveedores`. |
 | 2026-12-21 | Nota (sin decisión pendiente): los correos de verificación salen con la plantilla en inglés de Supabase. Se pasan a español al configurar Brevo (consulta de abajo). | — | — |
 | 2026-12-21 | **Correos de verificación y recuperación:** Arquitectura pide Brevo como SMTP de Supabase. El correo que trae Supabase solo entrega a las direcciones del equipo del proyecto y 2 por hora. | 1) El usuario crea la cuenta gratuita de Brevo; la IA genera la clave SMTP y configura Supabase (recomendada). 2) Seguir con el correo de Supabase hasta el cambio 5 y configurar Brevo después. | |
 | 2026-12-21 | **Supuesto I-09 no se cumple:** docTR no entra en la instancia gratuita de Render (512 MB, 0,1 CPU); muere por memoria con la primera foto, también achicada a 1000 px y también con OnnxTR (mismos modelos en ONNX Runtime). Con 2 GB y 1 CPU anda bien (O-02 y R-03 OK). No hace falta hasta la iteración 3. | 1) En desarrollo, el OCR corre en la computadora de un integrante con Docker y el servicio de Render queda como esqueleto; es la salida que prevé I-09 y no suma costo (recomendada). 2) Pasar `scandalo-ocr` a Render Standard (2 GB) durante el desarrollo: sube el CAPEX. 3) Aparte: usar OnnxTR en lugar de docTR con PyTorch (mismos modelos; pico de 1 GB en vez de 1,5 GB, carga en 1,5 s y imagen más chica), lo que cambia una decisión del stack. | 2026-12-21: opción 1. En desarrollo el OCR corre en la PC con Docker; OnnxTR no se adopta. |
@@ -39,15 +39,13 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de cada cambio (requisitos, escenarios y tareas) está en `openspec/changes/`; acá no se repite.
 
+**Iteración 2: Ingredientes y proveedores (cerrada).** La iteración 1 quedó en `main` (sus 7 cambios y `acceso-desarrolladores` están en `openspec/changes/archive/`).
+
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Hecho 2026-12-21, archivado |
-| 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Hecho 2026-12-21, archivado |
-| 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Hecho 2026-12-21, archivado |
-| 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Hecho 2026-12-21, archivado |
-| 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Hecho 2026-12-21, archivado |
-| 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Hecho 2026-12-22, archivado |
-| 7 | `ingreso-con-google` | CU-01 (S-2), CU-02 (S-1), SG-1.2, SG-1.4 | CP-02 | Hecho 2026-12-22, archivado |
+| 1 | `gestionar-ingredientes` | CU-17, IN-1, IN-2 (ajuste manual), IN-7 (cálculo) | — | Archivado; el usuario lo probó en local (2026-12-22) |
+| 2 | `historial-de-precios` | CU-18, IN-3 | — | Archivado; el usuario lo probó en local (2026-12-22) |
+| 3 | `gestionar-proveedores` | CU-13, PP-1, PP-2 | — | Archivado; el usuario lo probó en local (2026-12-22) |
 
 El menú lateral y la estructura de la web entran con el cambio 3, que es el primero con pantallas internas. SG-6 (usuarios del negocio) va en la iteración 6. La RAM del backend se mide en el cambio 2 (consulta respondida).
 
@@ -56,6 +54,8 @@ El menú lateral y la estructura de la web entran con el cambio 3, que es el pri
 | Iter. | Inicio | Fin | PR | Versión | Resumen |
 |---|---|---|---|---|---|
 | 0 | 2026-12-21 | 2026-12-21 | Un PR por repositorio: `Desarrollo`, `scandalo-backend`, `scandalo-ocr` y `scandalo-web`, todos el n.º 1 | `v0.0.0` | Repositorios y CI, 20 tablas con RLS, servicios desplegados en desarrollo, prueba técnica de OCR (I-09 no se cumple: OCR de desarrollo en la PC) |
+| 1 | 2026-12-21 | 2026-12-22 | `scandalo-backend` 7, `scandalo-web` 7 y `Desarrollo` 2 | `v0.1.0` | Seguridad y cuentas: registro, ingreso con correo y con Google, negocio, roles, plan y perfil. Después se sumó el acceso de desarrolladores a la versión de prueba |
+| 2 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 10, `scandalo-web` 10 y `Desarrollo` 4 | `v0.2.0` | Insumos con costo vigente, historial de precios con variación de 30 días y proveedores con sus insumos |
 
 ## Matriz de trazabilidad (42 requisitos funcionales)
 
@@ -75,18 +75,18 @@ El menú lateral y la estructura de la web entran con el cambio 3, que es el pri
 | ID-3 | Revisión y confirmación | 3 | Pendiente | | |
 | ID-4 | Carga manual | 3 | Pendiente | | |
 | ID-5 | Listado de comprobantes | 3 | Pendiente | | |
-| PP-1 | Proveedores | 2 | Pendiente | | |
-| PP-2 | Ingredientes por proveedor | 2 | Pendiente | | |
+| PP-1 | Proveedores | 2 | Hecho | TelefonoTest, CuitTest, ProveedoresIntegracionTest, proveedores.spec, marco.spec, cu-13-proveedores.e2e | Crear desde un comprobante: iteración 3 |
+| PP-2 | Ingredientes por proveedor | 2 | Hecho | ProveedoresIntegracionTest, proveedores.spec, cu-13-proveedores.e2e | Completar sola al confirmar: iteración 3 |
 | PP-3 | Armado de pedido (plan avanzado) | 6 | Pendiente | | |
 | PP-4 | Envío de pedido (plan avanzado) | 6 | Pendiente | | |
 | PP-5 | Recepción (plan avanzado) | 6 | Pendiente | | |
-| IN-1 | Ingredientes | 2 | Pendiente | | |
-| IN-2 | Costo unitario vigente | 2 | Pendiente | | |
-| IN-3 | Historial de precios | 2 | Pendiente | | |
+| IN-1 | Ingredientes | 2 | Hecho | IngredientesIntegracionTest, DecimalesTest, insumos.spec, numeros.spec, cu-17-insumos.e2e |  |
+| IN-2 | Costo unitario vigente | 2 | En curso (ajuste manual hecho) | IngredientesIntegracionTest, insumos.spec, cu-17-insumos.e2e | Actualización por factura: iteración 3 |
+| IN-3 | Historial de precios | 2 | Hecho | VariacionTest, HistorialIntegracionTest, historial.spec, insumos.spec, cu-18-historial.e2e |  |
 | IN-4 | Stock (plan avanzado) | 6 | Pendiente | | |
 | IN-5 | Ventas del día (plan avanzado) | 6 | Pendiente | | |
 | IN-6 | Ajustes y mermas (plan avanzado) | 6 | Pendiente | | |
-| IN-7 | Conversión de unidades | 2 | Pendiente | | |
+| IN-7 | Conversión de unidades | 2 | En curso (cálculo hecho) | UnidadTest | La usan los comprobantes (3) y las recetas (4) |
 | PC-1 | Platos | 4 | Pendiente | | |
 | PC-2 | Escandallo | 4 | Pendiente | | |
 | PC-3 | Cálculo del costo y del precio | 4 | Pendiente | | |
