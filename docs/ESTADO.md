@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
 - **Último paso hecho:** `recuperar-contrasena` terminado y archivado (2026-12-21). Prueba real: se pidió el enlace para la cuenta del usuario, el correo de Supabase llegó, el usuario definió la contraseña nueva desde el enlace e ingresó con ella. Vigencia de 1 hora comprobada en el panel (3600 s).
-- **Próximo paso:** que el usuario apruebe los 8 puntos de la propuesta `perfil-y-baja-de-la-cuenta` y construirla. Después del merge de la iteración: leer en los logs de Render la memoria del backend.
+- **Próximo paso:** `perfil-y-baja-de-la-cuenta` está construido; falta que el usuario cargue `SUPABASE_CLAVE_SECRETA` y la prueba real (3.3 y 3.4). Después, `ingreso-con-google`. En la iteración 6 hay que sumar «eliminar el negocio» (SG-7). Después del merge de la iteración: leer en los logs de Render la memoria del backend.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
@@ -46,7 +46,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Hecho 2026-12-21, archivado |
 | 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Hecho 2026-12-21, archivado |
 | 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Hecho 2026-12-21, archivado |
-| 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Propuesto; espera OK de 8 puntos |
+| 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Construido; falta la prueba real |
 | 7 | `ingreso-con-google` | CU-01 (S-2), CU-02 (S-1), SG-1.2, SG-1.4 | CP-02 | Pendiente |
 
 El menú lateral y la estructura de la web entran con el cambio 3, que es el primero con pantallas internas. SG-6 (usuarios del negocio) va en la iteración 6. La RAM del backend se mide en el cambio 2 (consulta respondida).

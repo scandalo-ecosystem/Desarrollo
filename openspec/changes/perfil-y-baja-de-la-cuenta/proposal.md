@@ -15,7 +15,7 @@ La persona tiene que poder corregir sus datos, cambiar su contraseña, llevarse 
 - **Eliminar la cuenta:** bloqueada si es el único Dueño de algún negocio, con el aviso de Figma. Si no, borra la cuenta en Supabase Auth, las membresías y los datos personales.
 - **Sesión:** botón «Cerrar sesión».
 
-**Para aprobar (la especificación no los fija):**
+**Aprobados por el usuario el 2026-12-22 (la especificación no los fija):**
 1. **Borrar la cuenta en Supabase necesita la clave secreta** (`service_role` o `sb_secret_…`), que hoy el backend no usa. La carga el usuario como `SUPABASE_CLAVE_SECRETA`, en Render y en su PC; la IA no la ve.
 2. **Qué pasa con lo que la persona cargó:** los comprobantes y movimientos son del negocio y se conservan. La fila de `USUARIOS` no se borra: queda anónima («Cuenta eliminada», sin correo ni foto). El mismo correo se puede volver a registrar.
 3. **«Eliminar el negocio» no está en ninguna iteración**, y sin eso un Dueño único no puede dar de baja su cuenta. Se propone sumarlo a la iteración 6, con la configuración del negocio, antes de tener usuarios reales. En este cambio queda solo el bloqueo con su aviso.
