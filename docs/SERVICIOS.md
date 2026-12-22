@@ -29,6 +29,7 @@ La IA configura los servicios con **Claude in Chrome** (Claude Code iniciado con
 | Storage: bucket privado `comprobantes`, con límite de 10 MB por archivo y tipos JPG, PNG y PDF. | IA |
 | Storage: bucket privado `platos` para las fotos de los platos, con límite de 10 MB y tipos JPG y PNG. | IA |
 | Auth: correo con confirmación obligatoria; URL del sitio y de redirección a la URL de Vercel de desarrollo y a `http://localhost:4200`. | IA |
+| Auth: vigencia del enlace de recuperación de 1 hora (SG-4): Sign In / Providers → Email → «Email OTP expiration» = 3600 s. Comprobado el 2026-12-21; es el valor por defecto. | IA |
 | Auth: proveedor Google con el ID de cliente (público) y el secreto (lo pega el usuario). | IA y usuario |
 | Auth: SMTP propio con Brevo (servidor y usuario: IA; clave: usuario). | IA y usuario |
 | Rol de PostgreSQL del backend con `bypassrls` y RLS activado sin políticas: se crean con las **migraciones**, no a mano. | IA (código) |

@@ -12,7 +12,7 @@ Quien olvida la contraseña, o quedó bloqueado por los intentos fallidos, neces
 - **`POST /auth/nueva-contrasena`**: con el token de recuperación, valida la regla de la contraseña y la cambia en Supabase Auth. Al cambiarla se **reinicia el bloqueo por intentos** de ese correo, como promete el Manual.
 - **Validez de una hora (SG-4):** es la vigencia del enlace en Supabase Auth (Authentication → Providers → Email → Email OTP Expiration = 3600 s); se verifica en el panel y se anota.
 
-**Para aprobar (la especificación no los fija; no hay pantalla en Figma):**
+**Aprobados por el usuario el 2026-12-21 (la especificación no los fija; no hay pantalla en Figma):**
 1. **Pedir el enlace:** título «Recuperá tu contraseña», «Escribí el correo de tu cuenta y te mandamos un enlace para crear una contraseña nueva.», botón «Enviar enlace» y «Volver a ingresar». Después de enviar: «Si hay una cuenta con ese correo, te enviamos un enlace. Vale por una hora.»
 2. **Contraseña nueva:** título «Creá una contraseña nueva», el campo con «Mostrar» y la ayuda «Al menos 8 caracteres, con letras y números.», botón «Guardar contraseña».
 3. **Al guardar:** se cierra la sesión de recuperación y se vuelve a «Ingresá a tu cuenta» con «Tu contraseña quedó cambiada. Ya podés ingresar.», en lugar de entrar directo.

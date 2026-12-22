@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
-- **Último paso hecho:** `seleccion-de-negocio-y-plan` terminado y archivado (2026-12-21). Prueba real: con la cuenta del usuario se agregó «Donato Delivery» (plan básico), se cambió de negocio desde el menú, el backend rechazó un negocio ajeno con 403 y, al volver a ingresar, apareció «Elegí el negocio» (CP-01.7); al recargar se mantuvo el elegido.
-- **Próximo paso:** que el usuario apruebe los 5 puntos de la propuesta `recuperar-contrasena` (textos de las dos pantallas, qué pasa al guardar, enlace vencido, diseño) y construirla. Después del merge de la iteración: leer en los logs de Render la memoria del backend.
+- **Último paso hecho:** `recuperar-contrasena` terminado y archivado (2026-12-21). Prueba real: se pidió el enlace para la cuenta del usuario, el correo de Supabase llegó, el usuario definió la contraseña nueva desde el enlace e ingresó con ella. Vigencia de 1 hora comprobada en el panel (3600 s).
+- **Próximo paso:** propuesta de `perfil-y-baja-de-la-cuenta` (CU-06, CU-07, SG-7). Después del merge de la iteración: leer en los logs de Render la memoria del backend.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
 ## Agentes trabajando
@@ -44,8 +44,8 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Hecho 2026-12-21, archivado |
 | 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Hecho 2026-12-21, archivado |
 | 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Hecho 2026-12-21, archivado |
-| 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Propuesto; espera OK de 5 puntos |
-| 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Pendiente |
+| 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Hecho 2026-12-21, archivado |
+| 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Siguiente |
 | 7 | `ingreso-con-google` | CU-01 (S-2), CU-02 (S-1), SG-1.2, SG-1.4 | CP-02 | Pendiente |
 
 El menú lateral y la estructura de la web entran con el cambio 3, que es el primero con pantallas internas. SG-6 (usuarios del negocio) va en la iteración 6. La RAM del backend se mide en el cambio 2 (consulta respondida).
@@ -63,7 +63,7 @@ El menú lateral y la estructura de la web entran con el cambio 3, que es el pri
 | SG-1 | Registro | 1 | En curso (hecho con correo; falta Google, cambio 7) | ReglaContrasenaTest, ServicioRegistroTest, RegistroControllerTest, registro.spec | |
 | SG-2 | Alta del negocio | 1 | Hecho | CuitTest, ServicioNegociosTest, RepositorioNegociosTest, NegociosControllerTest, AislamientoEntreNegociosTest, alta-negocio.spec, cu-04-alta-negocio.e2e | |
 | SG-3 | Inicio de sesión | 1 | En curso (hecho con correo; falta Google, cambio 7) | RegistroIntentosTest, ServicioSesionTest, SesionControllerTest, ValidacionTokenTest, cp-01-ingreso.e2e | |
-| SG-4 | Recuperación de contraseña | 1 | Pendiente | | |
+| SG-4 | Recuperación de contraseña | 1 | Hecho | ServicioRecuperacionTest, RecuperacionControllerTest, ClienteAuthSupabaseTest, recuperar.spec, nueva-contrasena.spec, cu-03-recuperar-contrasena.e2e | |
 | SG-5 | Selección de negocio | 1 | Hecho | NegocioActivoTest, servicio-negocios.spec, elegir-negocio.spec, marco.spec, cp-01-7-elegir-negocio.e2e | |
 | SG-6 | Usuarios del negocio (plan avanzado) | 6 | Pendiente | | |
 | SG-7 | Perfil y baja de la cuenta | 1 | Pendiente | | |
