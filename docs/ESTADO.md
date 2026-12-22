@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 3, Ingesta de documentos (ID). Empezó el 2026-12-22, rama `iter-3-ingesta`.
 - **Último paso hecho:** `consultar-y-anular` archivado (2026-12-22): con él quedan construidos los 5 cambios de la iteración 3. Recorrido con backend y PostgreSQL reales y Storage simulado: detalle, filtros, anular, volver a cargar y anular con un precio posterior, en computadora y 360 px. Con 10.000 comprobantes, la lista responde en 16 ms y con todos los filtros en 49 ms (mediana en la PC). No se probó en un teléfono físico ni el PDF incrustado con un enlace de Supabase.
-- **Próximo paso:** publicar la iteración 3: PR abiertos, sigue el paso 1 de «Publicación de la iteración 3». El lector corre en la PC con `docker compose up -d` en `scandalo-ocr`, con un modelo gratuito: solo comprobantes ficticios. Nada se publica hasta terminar la iteración; antes de publicar V8 hay que correr `scandalo-backend/docs/rol-ocr.sql` en `scandalo-dev`. Migraciones desde V11.
+- **Próximo paso:** publicar la iteración 3: PR abiertos, sigue el paso 2 de «Publicación de la iteración 3». El lector corre en la PC con `docker compose up -d` en `scandalo-ocr`, con un modelo gratuito: solo comprobantes ficticios. Nada se publica hasta terminar la iteración; antes de publicar V8 hay que correr `scandalo-backend/docs/rol-ocr.sql` en `scandalo-dev`. Migraciones desde V11.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -14,7 +14,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 Cada paso se hace con el OK del usuario y en este orden.
 
-1. [ ] **Rol del lector en `scandalo-dev`:** correr `scandalo-backend/docs/rol-ocr.sql` en el editor SQL de Supabase. Va antes que el backend: la migración V8 le da permisos solo si el rol ya existe.
+1. [x] (2026-12-22) **Rol del lector en `scandalo-dev`:** correr `scandalo-backend/docs/rol-ocr.sql` en el editor SQL de Supabase. Va antes que el backend: la migración V8 le da permisos solo si el rol ya existe.
 2. [ ] **Contraseña del rol:** la pone el usuario, en una consulta aparte que no se guarda.
 3. [ ] **Render, `scandalo-backend`:** comprobar que `SUPABASE_CLAVE_SECRETA` esté cargada (solo el nombre): sin ella no se guardan archivos. `OCR_URL` queda vacía, porque el lector corre en una PC.
 4. [ ] **Unir los PR:** backend, ocr, web y Desarrollo. Entre backend y web, esperar a que `/estado` responda y que estén aplicadas V8, V9 y V10.
