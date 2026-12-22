@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 3, Ingesta de documentos (ID). Empezó el 2026-12-22, rama `iter-3-ingesta`.
 - **Último paso hecho:** `cargar-comprobantes` archivado (2026-12-22). Recorrido completo con Storage real y usuario descartable, en computadora y iPhone simulado: 19 comprobaciones bien; los archivos de prueba se borraron. No se probó en un teléfono físico.
-- **Próximo paso:** proponer `leer-comprobantes` (servicio OCR y adaptador de IA con doble de prueba). Nada se publica hasta terminar la iteración. Migraciones desde V8.
+- **Próximo paso:** OK del usuario a la propuesta `leer-comprobantes` (puntos principales: precio con o sin IVA, una sola llamada a la IA y «Descartar»). Nada se publica hasta terminar la iteración. Migraciones desde V8.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -46,7 +46,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
 | 1 | `cargar-comprobantes` | CU-08, ID-1, ID-5 (lista) | CP-03 | Archivado (2026-12-22) |
-| 2 | `leer-comprobantes` | CU-09, ID-2 | CP-04 | Pendiente. Necesita la clave de DeepSeek para la lectura real; hasta entonces, doble de prueba |
+| 2 | `leer-comprobantes` | CU-09, ID-2 | CP-04 | Propuesta lista, espera el OK. Necesita la clave de DeepSeek para la lectura real; hasta entonces, doble de prueba |
 | 3 | `revisar-y-confirmar` | CU-10, ID-3, IN-2 (por factura), PP-2 | CP-05 | Pendiente |
 | 4 | `cargar-a-mano` | CU-11, ID-4 | — | Pendiente |
 | 5 | `consultar-y-anular` | CU-12, ID-5 (detalle, filtros, gasto y anulación) | CP-06 | Pendiente |
