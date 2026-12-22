@@ -4,9 +4,9 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** la **4, Platos y costeo (PC)**, en planificación. La 3 está publicada como `v0.3.0` (2026-12-22).
-- **Último paso hecho:** plan de la iteración 4 y propuesta `armar-escandallo` escrita y validada (2026-12-22). Antes se publicó el logo de Scandalo en la pestaña del navegador (`scandalo-web` 13, resuelve el issue 12).
-- **Próximo paso:** el usuario revisa `openspec/changes/armar-escandallo/` y sus puntos a confirmar. Con su OK, `/openspec-apply-change armar-escandallo`.
+- **Iteración en curso:** la **4, Platos y costeo (PC)**. La 3 está publicada como `v0.3.0` (2026-12-22).
+- **Último paso hecho:** `armar-escandallo` construido en backend y web, con todas las pruebas verdes (2026-12-22). Recorrido en el navegador con el backend real y una base descartable: la milanesa de CP-08 da $ 3.820 y $ 10.914,29. En ese recorrido, el ingreso y el almacenamiento de fotos los reemplazó un servidor de prueba local.
+- **Próximo paso:** con el usuario ingresado en la web local, guardar una foto de plato en el bucket real `platos` y verla (tarea 4.3). Después, archivar `armar-escandallo` y proponer el cambio 2, `fijar-precio-de-carta`.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -41,15 +41,15 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Agente (modelo) | Cambio de OpenSpec | Repositorios | Rama o worktree | Desde | Notas |
 |---|---|---|---|---|---|
-| Claude (Opus) | `armar-escandallo` (propuesta) | backend, web | `iter-4-platos` | 2026-12-22 | Sin migración. Próxima libre: V11 |
+| Claude (Opus) | `armar-escandallo` (falta la foto en Supabase real y archivar) | backend, web | `iter-4-platos` | 2026-12-22 | Sin migración. Próxima libre: V11 |
 
 ## Consultas al usuario
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
-| 2026-12-22 | **`armar-escandallo`: margen objetivo de un plato que crea el Encargado.** CU-21 se lo pide, pero la tabla 6.1 solo deja que lo fije el Dueño, y la columna es obligatoria. | 1) Nace con 65% y lo ajusta el Dueño (recomendada). 2) El Encargado lo elige al crear y después solo lo cambia el Dueño. | |
-| 2026-12-22 | **`armar-escandallo`: insumo sin precio en una receta.** | 1) «Costo incompleto», sin precio sugerido (recomendada). 2) Sumar solo los que tienen precio y avisar. | |
-| 2026-12-22 | **`armar-escandallo`: eliminar un plato con historial de costos.** Todo plato guardado con costo lo tiene. | 1) Se elimina con su historial, salvo que tenga ventas (recomendada). 2) Solo se puede marcar inactivo. | |
+| 2026-12-22 | **`armar-escandallo`: margen objetivo de un plato que crea el Encargado.** CU-21 se lo pide, pero la tabla 6.1 solo deja que lo fije el Dueño, y la columna es obligatoria. | 1) Nace con 65% y lo ajusta el Dueño (recomendada). 2) El Encargado lo elige al crear y después solo lo cambia el Dueño. | 2026-12-22: opción 1. |
+| 2026-12-22 | **`armar-escandallo`: insumo sin precio en una receta.** | 1) «Costo incompleto», sin precio sugerido (recomendada). 2) Sumar solo los que tienen precio y avisar. | 2026-12-22: opción 1. |
+| 2026-12-22 | **`armar-escandallo`: eliminar un plato con historial de costos.** Todo plato guardado con costo lo tiene. | 1) Se elimina con su historial, salvo que tenga ventas (recomendada). 2) Solo se puede marcar inactivo. | 2026-12-22: opción 1. |
 | 2026-12-22 | **Cuenta de DeepSeek** para que la IA interprete los comprobantes (cambio 2). Cargar saldo es un pago: Costos estima USD 0,69 por mes con 10 locales. | 1) El usuario crea la cuenta y carga el mínimo ahora que el cambio 2 está construido con el doble de prueba (recomendada). 2) Seguir con el cambio 3 y crearla después. **Por ahora se usa un modelo gratuito de OpenRouter (2026-12-22)**; DeepSeek hace falta para comprobantes reales. | |
 | 2026-12-22 | **En el celular no hay cómo llegar a Insumos ni a Proveedores:** el Manual (sección 4) fija la barra inferior en Inicio, Facturas, Menú y Alertas. Hoy solo se entra escribiendo la dirección. | 1) Sumar los accesos en el selector de arriba, sin tocar la barra (recomendada). 2) Agregar «Más» a la barra. 3) Dejarlo solo para computadora. | 2026-12-22: opción 1, hecha en `gestionar-proveedores`. |
 | 2026-12-21 | Nota (sin decisión pendiente): los correos de verificación salen con la plantilla en inglés de Supabase. Se pasan a español al configurar Brevo (consulta de abajo). | — | — |
@@ -73,7 +73,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | `armar-escandallo`: platos, receta, costo y precio sugerido, foto y duplicado | CU-21, PC-1, PC-2, PC-3, IN-7 | CP-07, CP-08.1, 08.2, 08.5 y 08.6 | Propuesto, espera el OK |
+| 1 | `armar-escandallo`: platos, receta, costo y precio sugerido, foto y duplicado | CU-21, PC-1, PC-2, PC-3, IN-7 | CP-07, CP-08.1, 08.2, 08.5 y 08.6 | Construido; falta la foto en Supabase real |
 | 2 | `fijar-precio-de-carta`: simulador, margen real, food cost y platos con menor y mayor margen | CU-23, PC-5 | CP-08.3, CP-08.4 | Pendiente |
 | 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Pendiente |
 | 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 | Pendiente |
@@ -119,10 +119,10 @@ CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al lleg
 | IN-4 | Stock (plan avanzado) | 6 | Pendiente | | |
 | IN-5 | Ventas del día (plan avanzado) | 6 | Pendiente | | |
 | IN-6 | Ajustes y mermas (plan avanzado) | 6 | Pendiente | | |
-| IN-7 | Conversión de unidades | 2 | En curso (cálculo hecho) | UnidadTest | La usan los comprobantes (3) y las recetas (4) |
-| PC-1 | Platos | 4 | Pendiente | | |
-| PC-2 | Escandallo | 4 | Pendiente | | |
-| PC-3 | Cálculo del costo y del precio | 4 | Pendiente | | |
+| IN-7 | Conversión de unidades | 2 | Hecho | UnidadTest, EscandalloTest (CP-08.5) | La usan los comprobantes (3) y las recetas (4) |
+| PC-1 | Platos | 4 | En curso | PlatosIntegracionTest, menu.spec, escandallo.spec, cu-21-platos.e2e | Falta el precio de carta (cambio 2) y probar la foto en Supabase real |
+| PC-2 | Escandallo | 4 | Hecho | EscandalloTest, PlatosIntegracionTest, escandallo.spec, cu-21-platos.e2e (CP-07) | |
+| PC-3 | Cálculo del costo y del precio | 4 | En curso | EscandalloTest (CP-08.1, 08.2, 08.5 y 08.6), PlatosIntegracionTest | Falta el margen real (CP-08.3 y 08.4, cambio 2) |
 | PC-4 | Recálculo automático | 4 | Pendiente | | |
 | PC-5 | Fijación del precio de carta | 4 | Pendiente | | |
 | PC-6 | Importar la carta desde un menú | 4 | Pendiente | | |
