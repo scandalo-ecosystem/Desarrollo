@@ -13,7 +13,7 @@ El sistema SHALL permitir al Dueño y al Encargado dar de alta y modificar prove
 
 #### Scenario: Datos obligatorios
 - **WHEN** falta la razón social
-- **THEN** el sistema muestra «Ingresá la razón social.» y no guarda
+- **THEN** el sistema muestra «Escribí la razón social.» y no guarda
 
 #### Scenario: CUIT inválido
 - **WHEN** el CUIT falta o su dígito verificador no corresponde
@@ -33,7 +33,7 @@ El sistema SHALL permitir al Dueño y al Encargado dar de alta y modificar prove
 
 #### Scenario: Teléfono o correo inválido
 - **WHEN** el teléfono no tiene 10 números con el código de área, o el correo no tiene formato de correo
-- **THEN** el sistema muestra «Ingresá el teléfono con código de área, por ejemplo 11 5555-1234.» o «Ingresá un correo válido.» y no guarda
+- **THEN** el sistema muestra «Escribí el teléfono con código de área, por ejemplo 11 5555-1234.» o «Escribí un correo válido.» y no guarda
 
 ### Requirement: PP-1 Desactivar y eliminar proveedores
 El sistema SHALL permitir desactivar y volver a activar un proveedor. Un proveedor con comprobantes o pedidos no SHALL eliminarse.
