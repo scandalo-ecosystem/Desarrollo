@@ -5,7 +5,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
-- **Último paso hecho:** `registro-con-correo` terminado y archivado (2026-12-21). Prueba real: cuenta creada desde la pantalla local, correo de Supabase recibido, enlace confirmado y usuario guardado con el mismo id y `consentimiento_at`.
+- **Último paso hecho:** `ingreso-con-correo` construido (2026-12-21): backend 99 pruebas, web 37 y Playwright de CP-01 en verde; bloqueo probado contra Supabase real en local. Falta el ingreso real del usuario (tarea 5.2) y archivar.
 - **Próximo paso:** propuesta de `ingreso-con-correo` (CU-02, SG-3, SG-3.1, SG-3.2, SG-9; CP-01.1 a CP-01.6), con la medición de la RAM del backend. En la iteración 3 el OCR de desarrollo corre en la PC con Docker.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
@@ -41,7 +41,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
 | 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Hecho 2026-12-21, archivado |
-| 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Propuesto; espera OK de los textos |
+| 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Construido; falta el ingreso real del usuario |
 | 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Pendiente |
 | 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Pendiente |
 | 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Pendiente |

@@ -49,3 +49,10 @@ Las dejó el paquete v1 y la IA las confirma con el usuario antes de aplicarlas,
 - **2026-12-21 — Logo de la web recortado de la pantalla 01 de Figma** (`public/logo-scandalo.png`, fondo durazno del panel). Cuando el equipo tenga el logo en SVG, se reemplaza.
 - **2026-12-21 — Supabase de desarrollo: URL del sitio `https://scandalo-web.vercel.app`; redirecciones permitidas `https://scandalo-web.vercel.app/**` y `http://localhost:4200/**`.**
 - **2026-12-21 — La raíz de la web redirige a `/ingresar`; la página de estado pasa a `/estado`.**
+- **2026-12-21 — Textos de bloqueo y de cuenta sin verificar** (aprobados por el usuario): «Por seguridad, el ingreso quedó bloqueado por 15 minutos. Podés volver a intentar a las HH:MM.» (la hora la arma la web en la zona del dispositivo) y «Tu cuenta todavía no está verificada. Abrí el correo que te enviamos o pedí uno nuevo.» con «Reenviar el correo de verificación» y «Te enviamos un correo nuevo.».
+- **2026-12-21 — Sesión en `localStorage` con renovación por `POST /auth/renovar`.** Descartado: cookie `HttpOnly` desde el backend, que pide el mismo dominio para web y API (Vercel y Render son distintos) y protección CSRF.
+- **2026-12-21 — JWT con `spring-boot-starter-security-oauth2-resource-server`** (ES256, JWKS de Supabase, emisor `{SUPABASE_URL}/auth/v1`, audiencia `authenticated`). Descartado: validar el token a mano.
+- **2026-12-21 — Códigos HTTP del ingreso:** 401 datos incorrectos, 423 bloqueado (la hora ISO en `detalles`), 403 cuenta sin verificar (`cuenta_sin_verificar` en `detalles`).
+- **2026-12-21 — Un correo sin cuenta cuenta intentos igual que una contraseña incorrecta**, para no revelar qué correos están registrados.
+- **2026-12-21 — Memoria del backend en el log cada 10 minutos** (heap y VmRSS), en lugar de exponer Actuator.
+- **2026-12-21 — Playwright 1.66 con la API simulada en la red;** en el CI corre solo en los PR, en Chromium, Firefox, WebKit y 360 px. El CI de la web también corre Prettier: los dos primeros pushes de la iteración 1 fallaron por formato y se corrigieron.

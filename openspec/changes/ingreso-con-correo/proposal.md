@@ -12,7 +12,7 @@ Con la cuenta creada (`registro-con-correo`), la persona tiene que poder entrar 
 - El backend valida el JWT de Supabase en cada solicitud que no sea pública; `GET /me` devuelve el usuario. La web guarda la sesión, adjunta el token, lo renueva y vuelve al ingreso si la sesión venció.
 - Medición de la memoria del backend en Render (consulta respondida: «Medirla en iteración 1»).
 
-**Textos que la especificación no fija (se piden OK):**
+**Textos que la especificación no fija (aprobados por el usuario el 2026-12-21):**
 - Bloqueo (CP-01.4 pide «informar cuándo reintentar»): «Por seguridad, el ingreso quedó bloqueado por 15 minutos. Podés volver a intentar a las 21:35.»
 - Cuenta sin verificar (SG-3.2): «Tu cuenta todavía no está verificada. Abrí el correo que te enviamos o pedí uno nuevo.» con el botón «Reenviar el correo de verificación», y al reenviar: «Te enviamos un correo nuevo.»
 
