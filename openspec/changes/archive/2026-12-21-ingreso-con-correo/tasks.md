@@ -25,8 +25,8 @@
 ## 5. Verificación
 
 - [x] 5.1 Lint, pruebas y build en verde en backend y web.
-- [ ] 5.2 En local con Supabase real: ingresar con la cuenta del usuario, recargar y seguir adentro, cerrar sesión; cinco intentos fallidos con un correo de prueba y ver el bloqueo con la hora; capturas para el PR.
-- [ ] 5.3 Playwright de CP-01 en la web con la API simulada en la red (el CI no usa la nube; el backend de CP-01 lo cubren las pruebas de API), corriendo en el CI solo en los PR; `openspec validate ingreso-con-correo --strict` sin errores y `docs/ESTADO.md` al día.
+- [x] 5.2 En local con Supabase real: ingresar con la cuenta del usuario, recargar y seguir adentro, cerrar sesión; cinco intentos fallidos con un correo de prueba y ver el bloqueo con la hora; capturas para el PR.
+- [x] 5.3 Playwright de CP-01 en la web con la API simulada en la red (el CI no usa la nube; el backend de CP-01 lo cubren las pruebas de API), corriendo en el CI solo en los PR; `openspec validate ingreso-con-correo --strict` sin errores y `docs/ESTADO.md` al día.
 
 ## Workflow follow-up
 

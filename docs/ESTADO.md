@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
-- **Último paso hecho:** `ingreso-con-correo` construido (2026-12-21): backend 99 pruebas, web 37 y Playwright de CP-01 en verde; bloqueo probado contra Supabase real en local. Falta el ingreso real del usuario (tarea 5.2) y archivar.
-- **Próximo paso:** propuesta de `ingreso-con-correo` (CU-02, SG-3, SG-3.1, SG-3.2, SG-9; CP-01.1 a CP-01.6), con la medición de la RAM del backend. En la iteración 3 el OCR de desarrollo corre en la PC con Docker.
+- **Último paso hecho:** `ingreso-con-correo` terminado y archivado (2026-12-21). Prueba real: el usuario ingresó con su cuenta, la sesión siguió al recargar y el cierre volvió al ingreso; bloqueo probado contra Supabase con un correo de prueba.
+- **Próximo paso:** propuesta de `alta-del-negocio` (CU-04, SG-2; CP-12.1 y CP-12.2), con el menú lateral y la estructura de la web. Después del merge de la iteración: leer en los logs de Render la memoria del backend.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
 ## Agentes trabajando
@@ -41,8 +41,8 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
 | 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Hecho 2026-12-21, archivado |
-| 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Construido; falta el ingreso real del usuario |
-| 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Pendiente |
+| 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Hecho 2026-12-21, archivado |
+| 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Siguiente |
 | 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Pendiente |
 | 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Pendiente |
 | 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Pendiente |
@@ -62,13 +62,13 @@ El menú lateral y la estructura de la web entran con el cambio 3, que es el pri
 |---|---|---|---|---|---|
 | SG-1 | Registro | 1 | En curso (hecho con correo; falta Google, cambio 7) | ReglaContrasenaTest, ServicioRegistroTest, RegistroControllerTest, registro.spec | |
 | SG-2 | Alta del negocio | 1 | Pendiente | | |
-| SG-3 | Inicio de sesión | 1 | Pendiente | | |
+| SG-3 | Inicio de sesión | 1 | En curso (hecho con correo; falta Google, cambio 7) | RegistroIntentosTest, ServicioSesionTest, SesionControllerTest, ValidacionTokenTest, cp-01-ingreso.e2e | |
 | SG-4 | Recuperación de contraseña | 1 | Pendiente | | |
 | SG-5 | Selección de negocio | 1 | Pendiente | | |
 | SG-6 | Usuarios del negocio (plan avanzado) | 6 | Pendiente | | |
 | SG-7 | Perfil y baja de la cuenta | 1 | Pendiente | | |
 | SG-8 | Plan del negocio | 1 | Pendiente | | |
-| SG-9 | Cierre de sesión | 1 | Pendiente | | |
+| SG-9 | Cierre de sesión | 1 | Hecho (falta el botón en el menú lateral, cambio 3) | SesionControllerTest, sesion.spec, cp-01-ingreso.e2e | |
 | ID-1 | Carga de comprobante | 3 | Pendiente | | |
 | ID-2 | Procesamiento automático | 3 | Pendiente | | |
 | ID-3 | Revisión y confirmación | 3 | Pendiente | | |
