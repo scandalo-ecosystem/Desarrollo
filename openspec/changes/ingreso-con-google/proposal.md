@@ -13,7 +13,7 @@ La especificación pide poder registrarse e ingresar con una cuenta de Google (S
 - **Foto de perfil** en «Mi perfil» y en el menú; sin foto, las iniciales.
 - **Corrección:** si falta la fila del usuario y no consta la aceptación, el backend deja de anotar la fecha del día como consentimiento y la pide.
 
-**Puntos a confirmar (la especificación no los fija):**
+**Aprobados por el usuario el 2026-12-22 (la especificación no los fija):**
 1. **La aceptación se pide después de volver de Google**, siempre en una pantalla propia, aunque la persona haya tildado la casilla en el registro. Así también queda cubierto quien entra por primera vez desde «Ingresá a tu cuenta». Textos: «Un paso más», «Vas a usar Scandalo con {correo}.», la misma casilla del registro y los botones «Continuar» y «Cancelar».
 2. **Si toca «Cancelar»**, la cuenta recién creada se borra de Supabase y vuelve al ingreso: no se guardan datos de quien no aceptó. Si cierra la ventana sin elegir, la cuenta queda en Supabase sin aceptar y se le vuelve a pedir la próxima vez.
 3. **Mismo correo con las dos formas:** quien ya tiene cuenta con correo e ingresa con Google entra a **la misma cuenta**, con sus negocios, y conserva su contraseña. Se suma la foto si no tenía; el nombre no cambia.

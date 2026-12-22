@@ -73,4 +73,5 @@ Las dejó el paquete v1 y la IA las confirma con el usuario antes de aplicarlas,
 - **2026-12-22 — Cada solicitud con sesión comprueba que la cuenta no esté eliminada** (`CuentaVigenteConfig`): un token emitido antes de la baja sigue siendo válido hasta que vence. Suma una consulta por clave primaria.
 - **2026-12-22 — Contraseña actual incorrecta responde 400 y no 401:** con un 401 la web renueva la sesión y repite la solicitud, y contaría dos intentos.
 - **2026-12-22 — «Eliminar el negocio» entra en la iteración 6**, con la configuración del negocio y antes de tener usuarios reales: sin eso, un Dueño único no puede ejercer la supresión (SG-7).
-
+- **2026-12-22 — Ingreso con Google: 5 puntos aprobados por el usuario** (propuesta `ingreso-con-google`). PKCE contra Supabase Auth sin sumar `supabase-js`; la clave publicable queda en `environment`.
+- **2026-12-22 — La aceptación de los documentos legales se exige en toda solicitud con sesión** (`Consentimientos`, 403 `falta_consentimiento`). Antes, si faltaba la fila del usuario, se anotaba la hora actual como consentimiento. Agregados sin texto en la especificación: «Para usar Scandalo tenés que aceptar los Términos y Condiciones y la Política de Privacidad.» y «Esta cuenta ya está en uso. Para eliminarla, entrá a «Mi perfil».»
