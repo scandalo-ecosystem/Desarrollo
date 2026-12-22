@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change alta-del-negocio. Update Purpose after archive.
+Crear el negocio con su Dueño, elegir y cambiar el negocio con el que se trabaja, y garantizar que cada solicitud opere solo sobre un negocio del usuario, con el rol y el plan que tiene en él.
 
 ## Requirements
 
