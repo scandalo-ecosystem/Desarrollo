@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 3, Ingesta de documentos (ID). Empezó el 2026-12-22, rama `iter-3-ingesta`.
 - **Último paso hecho:** `consultar-y-anular` archivado (2026-12-22): con él quedan construidos los 5 cambios de la iteración 3. Recorrido con backend y PostgreSQL reales y Storage simulado: detalle, filtros, anular, volver a cargar y anular con un precio posterior, en computadora y 360 px. Con 10.000 comprobantes, la lista responde en 16 ms y con todos los filtros en 49 ms (mediana en la PC). No se probó en un teléfono físico ni el PDF incrustado con un enlace de Supabase.
-- **Próximo paso:** iteración 3 publicada como `v0.3.0`; siguen los pasos 5 y 6 de «Publicación de la iteración 3» (conectar el lector a `scandalo-dev` y probar en la web). El lector corre en la PC con `docker compose up -d` en `scandalo-ocr`, con un modelo gratuito: solo comprobantes ficticios. Migraciones desde V11.
+- **Próximo paso:** iteración 3 publicada como `v0.3.0`; probada en la web. Falta la prueba en un teléfono físico; después, planificar la iteración 4 (rama `iter-4-platos`). El lector corre en la PC con `docker compose up -d` en `scandalo-ocr` y desde el 2026-12-22 lee la base publicada (`scandalo-dev`), ya no la local, con un modelo gratuito: solo comprobantes ficticios. Migraciones desde V11.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -18,8 +18,8 @@ Cada paso se hace con el OK del usuario y en este orden.
 2. [x] (2026-12-22) **Contraseña del rol:** la pone el usuario, en una consulta aparte que no se guarda.
 3. [x] (2026-12-22) **Render, `scandalo-backend`:** comprobar que `SUPABASE_CLAVE_SECRETA` esté cargada (solo el nombre): sin ella no se guardan archivos. `OCR_URL` queda vacía, porque el lector corre en una PC.
 4. [x] (2026-12-22) **Unir los PR:** backend, ocr, web y Desarrollo. Entre backend y web, esperar a que `/estado` responda y que estén aplicadas V8, V9 y V10.
-5. [ ] **Lector contra `scandalo-dev`:** el usuario cambia `DB_URL` y `DB_CONTRASENA` en `scandalo-ocr/.env.secretos`, y se arranca con `docker compose up -d`. Mientras esté apagado, los comprobantes quedan «En proceso»; la carga a mano funciona igual.
-6. [ ] **Prueba rápida** en la web publicada con un comprobante ficticio: subir, revisar, confirmar, ver el PDF incrustado y anular. Después, en un teléfono físico.
+5. [x] (2026-12-22) **Lector contra `scandalo-dev`:** el usuario cambia `DB_URL` y `DB_CONTRASENA` en `scandalo-ocr/.env.secretos`, y se arranca con `docker compose up -d`. Mientras esté apagado, los comprobantes quedan «En proceso»; la carga a mano funciona igual.
+6. [x] (2026-12-22) **Prueba rápida** en la web publicada con la factura ficticia `factura-a.pdf`: subida, lectura en 21 s, revisión, confirmación (muzzarella de 7.000 a 7.420), PDF incrustado con el enlace real de Supabase y anulación (volvió a 7.000). La IA gratuita leyó 45 L de aceite en lugar de 30, y el sistema lo marcó como dudoso. Falta probar en un teléfono físico.
 7. [x] (2026-12-22) Etiquetas `v0.3.0` en los cuatro repositorios.
 
 Con el modelo gratuito de OpenRouter solo se suben comprobantes ficticios. En Render, `scandalo-ocr` publica la imagen sin docTR: sin variables arranca, usa 58 MB y no toma tareas (medido en la PC con 512 MB).
@@ -89,11 +89,11 @@ CP-05 y CP-06 incluyen platos (iteración 4), alertas (5) y stock (6): esas part
 | SG-7 | Perfil y baja de la cuenta | 1 | Hecho | ServicioPerfilTest, AdministradorCuentasSupabaseTest, PerfilIntegracionTest, perfil.spec, cu-06-perfil.e2e | Falta «eliminar el negocio» (iteración 6) |
 | SG-8 | Plan del negocio | 1 | En curso (control de plan hecho; ver y cambiar el plan en la iteración 6) | NegocioActivoTest, plan-avanzado.spec | |
 | SG-9 | Cierre de sesión | 1 | Hecho | SesionControllerTest, sesion.spec, cp-01-ingreso.e2e | |
-| ID-1 | Carga de comprobante | 3 | Publicado (falta probarlo en la web) | `ComprobantesIntegracionTest`, `cp-03-cargar-comprobantes.e2e.ts` | |
-| ID-2 | Procesamiento automático | 3 | Publicado (falta probarlo en la web) | `cp-04-lectura.e2e.ts` y pruebas de `scandalo-ocr` | Falta medir RNF-03 con DeepSeek y el lote P-04 |
-| ID-3 | Revisión y confirmación | 3 | Publicado (falta probarlo en la web) | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e | |
+| ID-1 | Carga de comprobante | 3 | Publicado y probado en la web | `ComprobantesIntegracionTest`, `cp-03-cargar-comprobantes.e2e.ts` | |
+| ID-2 | Procesamiento automático | 3 | Publicado y probado en la web | `cp-04-lectura.e2e.ts` y pruebas de `scandalo-ocr` | Falta medir RNF-03 con DeepSeek y el lote P-04 |
+| ID-3 | Revisión y confirmación | 3 | Publicado y probado en la web | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e | |
 | ID-4 | Carga manual | 3 | Publicado (falta probarlo en la web) | RevisionIntegracionTest, revisar.spec, cu-11-cargar-a-mano.e2e | |
-| ID-5 | Listado de comprobantes | 3 | Publicado (falta probarlo en la web) | ConsultaIntegracionTest, detalle.spec, cp-06-anular.e2e | Falta revertir stock (iteración 6) y recalcular platos y alertas (4 y 5) |
+| ID-5 | Listado de comprobantes | 3 | Publicado y probado en la web | ConsultaIntegracionTest, detalle.spec, cp-06-anular.e2e | Falta revertir stock (iteración 6) y recalcular platos y alertas (4 y 5) |
 | PP-1 | Proveedores | 2 | Hecho | TelefonoTest, CuitTest, ProveedoresIntegracionTest, proveedores.spec, marco.spec, cu-13-proveedores.e2e | Crear desde un comprobante: publicado con la iteración 3 |
 | PP-2 | Ingredientes por proveedor | 2 | Hecho | ProveedoresIntegracionTest, proveedores.spec, cu-13-proveedores.e2e | Completar sola al confirmar: publicado con la iteración 3 |
 | PP-3 | Armado de pedido (plan avanzado) | 6 | Pendiente | | |
