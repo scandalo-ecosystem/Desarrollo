@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
-- **Último paso hecho:** `recuperar-contrasena` terminado y archivado (2026-12-21). Prueba real: se pidió el enlace para la cuenta del usuario, el correo de Supabase llegó, el usuario definió la contraseña nueva desde el enlace e ingresó con ella. Vigencia de 1 hora comprobada en el panel (3600 s).
-- **Próximo paso:** `perfil-y-baja-de-la-cuenta` está construido; falta que el usuario cargue `SUPABASE_CLAVE_SECRETA` y la prueba real (3.3 y 3.4). Después, `ingreso-con-google`. En la iteración 6 hay que sumar «eliminar el negocio» (SG-7). Después del merge de la iteración: leer en los logs de Render la memoria del backend.
+- **Último paso hecho:** `perfil-y-baja-de-la-cuenta` terminado y archivado (2026-12-22). Prueba real: con la cuenta del usuario, nombre, resumen diario, contraseña, datos personales y bloqueo por único Dueño; con una cuenta de prueba sin negocio, la baja completa (borrada de Supabase, fila anónima, token anterior y renovación rechazados con 401). La prueba encontró y se corrigió un error 500 cuando `/me` y `/me/perfil` creaban el usuario a la vez.
+- **Próximo paso:** proponer `ingreso-con-google` (necesita el cliente OAuth de Google, `docs/SERVICIOS.md` sección 5). En la iteración 6 hay que sumar «eliminar el negocio» (SG-7). Con el merge de la iteración: cargar en Render `SUPABASE_URL`, `SUPABASE_CLAVE_PUBLICA`, `WEB_URL` y `SUPABASE_CLAVE_SECRETA` (esta la carga el usuario) y leer en los logs la memoria del backend.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
@@ -46,8 +46,8 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Hecho 2026-12-21, archivado |
 | 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Hecho 2026-12-21, archivado |
 | 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Hecho 2026-12-21, archivado |
-| 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Construido; falta la prueba real |
-| 7 | `ingreso-con-google` | CU-01 (S-2), CU-02 (S-1), SG-1.2, SG-1.4 | CP-02 | Pendiente |
+| 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Hecho 2026-12-22, archivado |
+| 7 | `ingreso-con-google` | CU-01 (S-2), CU-02 (S-1), SG-1.2, SG-1.4 | CP-02 | Siguiente |
 
 El menú lateral y la estructura de la web entran con el cambio 3, que es el primero con pantallas internas. SG-6 (usuarios del negocio) va en la iteración 6. La RAM del backend se mide en el cambio 2 (consulta respondida).
 
@@ -67,7 +67,7 @@ El menú lateral y la estructura de la web entran con el cambio 3, que es el pri
 | SG-4 | Recuperación de contraseña | 1 | Hecho | ServicioRecuperacionTest, RecuperacionControllerTest, ClienteAuthSupabaseTest, recuperar.spec, nueva-contrasena.spec, cu-03-recuperar-contrasena.e2e | |
 | SG-5 | Selección de negocio | 1 | Hecho | NegocioActivoTest, servicio-negocios.spec, elegir-negocio.spec, marco.spec, cp-01-7-elegir-negocio.e2e | |
 | SG-6 | Usuarios del negocio (plan avanzado) | 6 | Pendiente | | |
-| SG-7 | Perfil y baja de la cuenta | 1 | Pendiente | | |
+| SG-7 | Perfil y baja de la cuenta | 1 | Hecho | ServicioPerfilTest, AdministradorCuentasSupabaseTest, PerfilIntegracionTest, perfil.spec, cu-06-perfil.e2e | Falta «eliminar el negocio» (iteración 6) |
 | SG-8 | Plan del negocio | 1 | En curso (control de plan hecho; ver y cambiar el plan en la iteración 6) | NegocioActivoTest, plan-avanzado.spec | |
 | SG-9 | Cierre de sesión | 1 | Hecho | SesionControllerTest, sesion.spec, cp-01-ingreso.e2e | |
 | ID-1 | Carga de comprobante | 3 | Pendiente | | |

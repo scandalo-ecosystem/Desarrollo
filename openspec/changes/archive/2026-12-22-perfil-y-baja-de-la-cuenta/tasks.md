@@ -17,6 +17,6 @@
 
 - [x] 3.1 Lint, Prettier, pruebas, cobertura y build verdes en los dos repositorios.
 - [x] 3.2 Playwright del perfil, el bloqueo por único Dueño y la baja, en computadora y 360 px.
-- [ ] 3.3 El usuario carga la clave secreta en su PC y en Render.
-- [ ] 3.4 Prueba en local con Supabase real: cambiar nombre y contraseña, descargar los datos, ver el bloqueo por único Dueño y dar de baja una cuenta de prueba sin negocio.
-- [ ] 3.5 `openspec validate --strict`, `docs/ESTADO.md` y matriz al día, archivar.
+- [x] 3.3 El usuario carga la clave secreta en su PC. (En Render se carga con el merge de la iteración: ver `docs/ESTADO.md`.)
+- [x] 3.4 Prueba en local con Supabase real: cambiar nombre y contraseña, descargar los datos, ver el bloqueo por único Dueño y dar de baja una cuenta de prueba sin negocio.
+- [x] 3.5 `openspec validate --strict`, `docs/ESTADO.md` y matriz al día, archivar.
