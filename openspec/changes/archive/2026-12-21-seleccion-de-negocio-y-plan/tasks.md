@@ -13,5 +13,5 @@
 
 - [x] 3.1 Lint, Prettier, pruebas y build verdes en los dos repositorios.
 - [x] 3.2 Playwright de CP-01.7, cambio de negocio y agregar negocio, en computadora y 360 px.
-- [ ] 3.3 Prueba en local con Supabase real: agregar «Donato Delivery», cambiar entre los dos, salir y ver la lista al volver a ingresar; capturas.
-- [ ] 3.4 `openspec validate --strict`, `docs/ESTADO.md` y matriz al día, archivar.
+- [x] 3.3 Prueba en local con Supabase real: agregar «Donato Delivery», cambiar entre los dos, salir y ver la lista al volver a ingresar; capturas.
+- [x] 3.4 `openspec validate --strict`, `docs/ESTADO.md` y matriz al día, archivar.
