@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
 - **Último paso hecho:** `alta-del-negocio` terminado y archivado (2026-12-21). Prueba real: el usuario ingresó, creó «Donato Resto» (Restaurante, CUIT de prueba, ARS, Avanzado), quedó como Dueño y lo vio en el menú; CUIT inválido rechazado; vista de celular revisada.
-- **Próximo paso:** propuesta de `seleccion-de-negocio-y-plan` (SG-5, SG-8; CP-01.7): cambiar de negocio desde el menú, elegir al ingresar y bloquear funciones por plan. Después del merge de la iteración: leer en los logs de Render la memoria del backend.
+- **Próximo paso:** que el usuario apruebe los 5 puntos de la propuesta `seleccion-de-negocio-y-plan` (pantalla para elegir, agregar negocio, aviso del plan, aviso de rol, recarga) y construirla. Después del merge de la iteración: leer en los logs de Render la memoria del backend.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
 ## Agentes trabajando
@@ -43,7 +43,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Hecho 2026-12-21, archivado |
 | 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Hecho 2026-12-21, archivado |
 | 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Hecho 2026-12-21, archivado |
-| 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Siguiente |
+| 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Propuesto; espera OK de 5 puntos |
 | 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Pendiente |
 | 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Pendiente |
 | 7 | `ingreso-con-google` | CU-01 (S-2), CU-02 (S-1), SG-1.2, SG-1.4 | CP-02 | Pendiente |
