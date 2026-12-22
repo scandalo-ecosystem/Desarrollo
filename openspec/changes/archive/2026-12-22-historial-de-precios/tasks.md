@@ -15,4 +15,4 @@
 - [x] 3.2 Playwright de CU-18 en computadora y 360 px; colores comprobados con el validador.
 - [x] 3.3 Medición con 1.000 insumos y 20 precios cada uno (RNF-01).
 - [x] 3.4 Recorrido en local con datos de prueba, validación estricta y `docs/ESTADO.md` al día.
-- [ ] 3.5 Prueba del usuario con su cuenta y archivar.
+- [x] 3.5 Prueba del usuario con su cuenta y archivar.

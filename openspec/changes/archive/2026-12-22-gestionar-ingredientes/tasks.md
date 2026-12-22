@@ -18,5 +18,5 @@
 
 - [x] 4.1 Lint, Prettier, pruebas, cobertura y build verdes en backend y web.
 - [x] 4.2 Playwright de CU-17 en computadora y 360 px.
-- [ ] 4.3 Recorrido en local con Supabase real; capturas.
-- [ ] 4.4 Validación estricta, `docs/ESTADO.md` y matriz al día, archivar.
+- [x] 4.3 Recorrido en local con Supabase real; capturas.
+- [x] 4.4 Validación estricta, `docs/ESTADO.md` y matriz al día, archivar.

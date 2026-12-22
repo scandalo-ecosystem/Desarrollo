@@ -21,4 +21,4 @@
 - [x] 4.1 Lint, Prettier, pruebas, cobertura y build verdes en backend y web.
 - [x] 4.2 Playwright de CU-13 en computadora y 360 px; capturas revisadas.
 - [x] 4.3 Recorrido en local con backend y PostgreSQL reales; validación estricta y `docs/ESTADO.md` al día.
-- [ ] 4.4 Prueba del usuario con su cuenta y archivar.
+- [x] 4.4 Prueba del usuario con su cuenta y archivar.
