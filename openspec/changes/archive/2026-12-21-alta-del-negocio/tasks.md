@@ -18,5 +18,5 @@
 
 - [x] 4.1 Lint, Prettier, pruebas y build verdes en los dos repositorios.
 - [x] 4.2 Playwright del alta (CU-04) y del destino después de ingresar, en computadora y 360 px.
-- [ ] 4.3 Prueba en local con Supabase real: crear «Donato Resto» con la cuenta del usuario y verlo en el menú; capturas.
-- [ ] 4.4 `openspec validate --strict`, `docs/ESTADO.md` y matriz al día, archivar.
+- [x] 4.3 Prueba en local con Supabase real: crear «Donato Resto» con la cuenta del usuario y verlo en el menú; capturas.
+- [x] 4.4 `openspec validate --strict`, `docs/ESTADO.md` y matriz al día, archivar.

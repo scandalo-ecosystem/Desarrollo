@@ -70,3 +70,14 @@ El sistema DEBERÁ (SHALL) permitir cerrar la sesión desde cualquier pantalla c
 - **WHEN** el usuario toca el botón para cerrar sesión
 - **THEN** la sesión se invalida en Supabase Auth y se borra del dispositivo
 - **AND** la web lleva a la pantalla de ingreso y ya no puede usar el token anterior para renovar la sesión
+
+### Requirement: Destino después de ingresar
+Después de un ingreso correcto, la web SHALL llevar al usuario al alta del negocio si no pertenece a ninguno, o al Dashboard de su primer negocio si pertenece a alguno. La elección entre varios negocios llega con SG-5.
+
+#### Scenario: Usuario con negocio
+- **WHEN** el Dueño de «Donato Resto» ingresa con su correo y contraseña
+- **THEN** llega al Dashboard de «Donato Resto»
+
+#### Scenario: Usuario sin negocio
+- **WHEN** un usuario recién verificado ingresa por primera vez
+- **THEN** llega a «Contanos de tu negocio»
