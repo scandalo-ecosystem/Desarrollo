@@ -4,9 +4,9 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
+- **Iteración en curso:** 2, Ingredientes y proveedores (IN y PP). Empezó el 2026-12-22, rama `iter-2-ingredientes` en workspace, backend y web.
 - **Último paso hecho:** `perfil-y-baja-de-la-cuenta` terminado y archivado (2026-12-22). Prueba real: con la cuenta del usuario, nombre, resumen diario, contraseña, datos personales y bloqueo por único Dueño; con una cuenta de prueba sin negocio, la baja completa (borrada de Supabase, fila anónima, token anterior y renovación rechazados con 401). La prueba encontró y se corrigió un error 500 cuando `/me` y `/me/perfil` creaban el usuario a la vez.
-- **Próximo paso:** OK del usuario a la propuesta de `gestionar-ingredientes` (7 puntos a confirmar); después, construirla. La iteración 1 y `acceso-desarrolladores` están en `main` y publicados desde el 2026-12-22: https://scandalo-web.vercel.app pide un correo de `DESARROLLADORES_AUT` (6 cargados desde el panel de Supabase; para sumar a alguien hay que agregarlo también como usuario de prueba en Google). Probado publicado: autorizado con Google, ajeno y desactivado. Render tiene 9 variables. En la iteración 6 hay que sumar «eliminar el negocio» (SG-7).
+- **Próximo paso:** el usuario prueba Insumos en local con su cuenta y se archiva `gestionar-ingredientes`; publicar `acceso-diez-minutos` (rama `acceso-diez-minutos` de scandalo-web, espera el OK); después, propuesta de `historial-de-precios`.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
@@ -22,6 +22,7 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-22 | **En el celular no hay cómo llegar a Insumos ni a Proveedores:** el Manual (sección 4) fija la barra inferior en Inicio, Facturas, Menú y Alertas. Hoy solo se entra escribiendo la dirección. | 1) Sumar los accesos en el selector de arriba, sin tocar la barra (recomendada). 2) Agregar «Más» a la barra. 3) Dejarlo solo para computadora. | |
 | 2026-12-21 | Nota (sin decisión pendiente): los correos de verificación salen con la plantilla en inglés de Supabase. Se pasan a español al configurar Brevo (consulta de abajo). | — | — |
 | 2026-12-21 | **Correos de verificación y recuperación:** Arquitectura pide Brevo como SMTP de Supabase. El correo que trae Supabase solo entrega a las direcciones del equipo del proyecto y 2 por hora. | 1) El usuario crea la cuenta gratuita de Brevo; la IA genera la clave SMTP y configura Supabase (recomendada). 2) Seguir con el correo de Supabase hasta el cambio 5 y configurar Brevo después. | |
 | 2026-12-21 | **Supuesto I-09 no se cumple:** docTR no entra en la instancia gratuita de Render (512 MB, 0,1 CPU); muere por memoria con la primera foto, también achicada a 1000 px y también con OnnxTR (mismos modelos en ONNX Runtime). Con 2 GB y 1 CPU anda bien (O-02 y R-03 OK). No hace falta hasta la iteración 3. | 1) En desarrollo, el OCR corre en la computadora de un integrante con Docker y el servicio de Render queda como esqueleto; es la salida que prevé I-09 y no suma costo (recomendada). 2) Pasar `scandalo-ocr` a Render Standard (2 GB) durante el desarrollo: sube el CAPEX. 3) Aparte: usar OnnxTR en lugar de docTR con PyTorch (mismos modelos; pico de 1 GB en vez de 1,5 GB, carga en 1,5 s y imagen más chica), lo que cambia una decisión del stack. | 2026-12-21: opción 1. En desarrollo el OCR corre en la PC con Docker; OnnxTR no se adopta. |
@@ -43,7 +44,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | `gestionar-ingredientes` | CU-17, IN-1, IN-2 (ajuste manual), IN-7 (cálculo) | — | Propuesta lista, espera el OK |
+| 1 | `gestionar-ingredientes` | CU-17, IN-1, IN-2 (ajuste manual), IN-7 (cálculo) | — | Construido y con pruebas en verde (2026-12-22). Falta el recorrido con Supabase real y archivar |
 | 2 | `historial-de-precios` | CU-18, IN-3 | — | Pendiente |
 | 3 | `gestionar-proveedores` | CU-13, PP-1, PP-2 | — | Pendiente |
 

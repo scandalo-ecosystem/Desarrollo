@@ -1,0 +1,2 @@
+- [x] 1.1 Vencimiento por falta de uso en `ServicioAcceso` (web); Vitest.
+- [x] 1.2 Playwright con 9 y 11 minutos sin uso en Chromium, WebKit y celular.
