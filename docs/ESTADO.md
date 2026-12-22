@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 3, Ingesta de documentos (ID). Empezó el 2026-12-22, rama `iter-3-ingesta`.
 - **Último paso hecho:** `consultar-y-anular` archivado (2026-12-22): con él quedan construidos los 5 cambios de la iteración 3. Recorrido con backend y PostgreSQL reales y Storage simulado: detalle, filtros, anular, volver a cargar y anular con un precio posterior, en computadora y 360 px. Con 10.000 comprobantes, la lista responde en 16 ms y con todos los filtros en 49 ms (mediana en la PC). No se probó en un teléfono físico ni el PDF incrustado con un enlace de Supabase.
-- **Próximo paso:** publicar la iteración 3: PR abiertos, sigue el paso 4 de «Publicación de la iteración 3». El lector corre en la PC con `docker compose up -d` en `scandalo-ocr`, con un modelo gratuito: solo comprobantes ficticios. Nada se publica hasta terminar la iteración; antes de publicar V8 hay que correr `scandalo-backend/docs/rol-ocr.sql` en `scandalo-dev`. Migraciones desde V11.
+- **Próximo paso:** iteración 3 publicada como `v0.3.0`; siguen los pasos 5 y 6 de «Publicación de la iteración 3» (conectar el lector a `scandalo-dev` y probar en la web). El lector corre en la PC con `docker compose up -d` en `scandalo-ocr`, con un modelo gratuito: solo comprobantes ficticios. Migraciones desde V11.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -17,10 +17,10 @@ Cada paso se hace con el OK del usuario y en este orden.
 1. [x] (2026-12-22) **Rol del lector en `scandalo-dev`:** correr `scandalo-backend/docs/rol-ocr.sql` en el editor SQL de Supabase. Va antes que el backend: la migración V8 le da permisos solo si el rol ya existe.
 2. [x] (2026-12-22) **Contraseña del rol:** la pone el usuario, en una consulta aparte que no se guarda.
 3. [x] (2026-12-22) **Render, `scandalo-backend`:** comprobar que `SUPABASE_CLAVE_SECRETA` esté cargada (solo el nombre): sin ella no se guardan archivos. `OCR_URL` queda vacía, porque el lector corre en una PC.
-4. [ ] **Unir los PR:** backend, ocr, web y Desarrollo. Entre backend y web, esperar a que `/estado` responda y que estén aplicadas V8, V9 y V10.
+4. [x] (2026-12-22) **Unir los PR:** backend, ocr, web y Desarrollo. Entre backend y web, esperar a que `/estado` responda y que estén aplicadas V8, V9 y V10.
 5. [ ] **Lector contra `scandalo-dev`:** el usuario cambia `DB_URL` y `DB_CONTRASENA` en `scandalo-ocr/.env.secretos`, y se arranca con `docker compose up -d`. Mientras esté apagado, los comprobantes quedan «En proceso»; la carga a mano funciona igual.
 6. [ ] **Prueba rápida** en la web publicada con un comprobante ficticio: subir, revisar, confirmar, ver el PDF incrustado y anular. Después, en un teléfono físico.
-7. [ ] Etiquetas `v0.3.0` en los cuatro repositorios.
+7. [x] (2026-12-22) Etiquetas `v0.3.0` en los cuatro repositorios.
 
 Con el modelo gratuito de OpenRouter solo se suben comprobantes ficticios. En Render, `scandalo-ocr` publica la imagen sin docTR: sin variables arranca, usa 58 MB y no toma tareas (medido en la PC con 512 MB).
 
@@ -74,6 +74,7 @@ CP-05 y CP-06 incluyen platos (iteración 4), alertas (5) y stock (6): esas part
 | 0 | 2026-12-21 | 2026-12-21 | Un PR por repositorio: `Desarrollo`, `scandalo-backend`, `scandalo-ocr` y `scandalo-web`, todos el n.º 1 | `v0.0.0` | Repositorios y CI, 20 tablas con RLS, servicios desplegados en desarrollo, prueba técnica de OCR (I-09 no se cumple: OCR de desarrollo en la PC) |
 | 1 | 2026-12-21 | 2026-12-22 | `scandalo-backend` 7, `scandalo-web` 7 y `Desarrollo` 2 | `v0.1.0` | Seguridad y cuentas: registro, ingreso con correo y con Google, negocio, roles, plan y perfil. Después se sumó el acceso de desarrolladores a la versión de prueba |
 | 2 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 10, `scandalo-web` 10 y `Desarrollo` 4 | `v0.2.0` | Insumos con costo vigente, historial de precios con variación de 30 días y proveedores con sus insumos |
+| 3 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 11, `scandalo-ocr` 4, `scandalo-web` 11 y `Desarrollo` 5 | `v0.3.0` | Facturas y remitos: carga, lectura automática, revisión, carga a mano, detalle, anulación y gasto del mes |
 
 ## Matriz de trazabilidad (42 requisitos funcionales)
 
@@ -88,18 +89,18 @@ CP-05 y CP-06 incluyen platos (iteración 4), alertas (5) y stock (6): esas part
 | SG-7 | Perfil y baja de la cuenta | 1 | Hecho | ServicioPerfilTest, AdministradorCuentasSupabaseTest, PerfilIntegracionTest, perfil.spec, cu-06-perfil.e2e | Falta «eliminar el negocio» (iteración 6) |
 | SG-8 | Plan del negocio | 1 | En curso (control de plan hecho; ver y cambiar el plan en la iteración 6) | NegocioActivoTest, plan-avanzado.spec | |
 | SG-9 | Cierre de sesión | 1 | Hecho | SesionControllerTest, sesion.spec, cp-01-ingreso.e2e | |
-| ID-1 | Carga de comprobante | 3 | Construido (sin publicar) | `ComprobantesIntegracionTest`, `cp-03-cargar-comprobantes.e2e.ts` | |
-| ID-2 | Procesamiento automático | 3 | Construido (sin publicar) | `cp-04-lectura.e2e.ts` y pruebas de `scandalo-ocr` | Falta medir RNF-03 con DeepSeek y el lote P-04 |
-| ID-3 | Revisión y confirmación | 3 | Construido (sin publicar) | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e | |
-| ID-4 | Carga manual | 3 | Construido (sin publicar) | RevisionIntegracionTest, revisar.spec, cu-11-cargar-a-mano.e2e | |
-| ID-5 | Listado de comprobantes | 3 | Construido (sin publicar) | ConsultaIntegracionTest, detalle.spec, cp-06-anular.e2e | Falta revertir stock (iteración 6) y recalcular platos y alertas (4 y 5) |
-| PP-1 | Proveedores | 2 | Hecho | TelefonoTest, CuitTest, ProveedoresIntegracionTest, proveedores.spec, marco.spec, cu-13-proveedores.e2e | Crear desde un comprobante: construido, sin publicar |
-| PP-2 | Ingredientes por proveedor | 2 | Hecho | ProveedoresIntegracionTest, proveedores.spec, cu-13-proveedores.e2e | Completar sola al confirmar: construido, sin publicar |
+| ID-1 | Carga de comprobante | 3 | Publicado (falta probarlo en la web) | `ComprobantesIntegracionTest`, `cp-03-cargar-comprobantes.e2e.ts` | |
+| ID-2 | Procesamiento automático | 3 | Publicado (falta probarlo en la web) | `cp-04-lectura.e2e.ts` y pruebas de `scandalo-ocr` | Falta medir RNF-03 con DeepSeek y el lote P-04 |
+| ID-3 | Revisión y confirmación | 3 | Publicado (falta probarlo en la web) | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e | |
+| ID-4 | Carga manual | 3 | Publicado (falta probarlo en la web) | RevisionIntegracionTest, revisar.spec, cu-11-cargar-a-mano.e2e | |
+| ID-5 | Listado de comprobantes | 3 | Publicado (falta probarlo en la web) | ConsultaIntegracionTest, detalle.spec, cp-06-anular.e2e | Falta revertir stock (iteración 6) y recalcular platos y alertas (4 y 5) |
+| PP-1 | Proveedores | 2 | Hecho | TelefonoTest, CuitTest, ProveedoresIntegracionTest, proveedores.spec, marco.spec, cu-13-proveedores.e2e | Crear desde un comprobante: publicado con la iteración 3 |
+| PP-2 | Ingredientes por proveedor | 2 | Hecho | ProveedoresIntegracionTest, proveedores.spec, cu-13-proveedores.e2e | Completar sola al confirmar: publicado con la iteración 3 |
 | PP-3 | Armado de pedido (plan avanzado) | 6 | Pendiente | | |
 | PP-4 | Envío de pedido (plan avanzado) | 6 | Pendiente | | |
 | PP-5 | Recepción (plan avanzado) | 6 | Pendiente | | |
 | IN-1 | Ingredientes | 2 | Hecho | IngredientesIntegracionTest, DecimalesTest, insumos.spec, numeros.spec, cu-17-insumos.e2e |  |
-| IN-2 | Costo unitario vigente | 2 | En curso (ajuste manual hecho) | IngredientesIntegracionTest, insumos.spec, cu-17-insumos.e2e | Actualización por factura: construida, sin publicar |
+| IN-2 | Costo unitario vigente | 2 | En curso (ajuste manual hecho) | IngredientesIntegracionTest, insumos.spec, cu-17-insumos.e2e | Actualización por factura: publicada con la iteración 3 |
 | IN-3 | Historial de precios | 2 | Hecho | VariacionTest, HistorialIntegracionTest, historial.spec, insumos.spec, cu-18-historial.e2e |  |
 | IN-4 | Stock (plan avanzado) | 6 | Pendiente | | |
 | IN-5 | Ventas del día (plan avanzado) | 6 | Pendiente | | |
