@@ -17,8 +17,8 @@
 - **Orden:** 1) validar todo; 2) subir los archivos; 3) crear tareas y comprobantes en una transacción. Si falla 2 o 3, se borran los archivos ya subidos. Si también falla ese borrado, se registra la ruta en el log.
 - **Datos iniciales:** el comprobante nace con `estado = EN_PROCESO`, `origen = OCR`, el tipo y el proveedor elegidos y la misma `ruta_archivo` que su tarea. PDF o imagen sale de la extensión.
 - **Ver original:** el backend comprueba el negocio y devuelve un enlace firmado de Storage que vence a los 60 segundos.
-- **API:** `POST /comprobantes` (multipart: `archivos`, `tipo`, `proveedorId`; 202 con los identificadores), `GET /comprobantes?buscar=&estado=&pagina=` (de a 8, los más nuevos primero) y `GET /comprobantes/{id}/archivo`. Todas exigen Encargado.
-- **Aviso de avance:** la web muestra el porcentaje subido y vuelve a pedir la lista cada 5 segundos mientras haya alguno «En proceso» y la pestaña esté a la vista.
+- **API:** `POST /comprobantes` (multipart: `archivos`, `tipo`, `proveedorId`; 202 con los identificadores), `GET /comprobantes?buscar=&estado=&pagina=` (de a 8, los más nuevos primero) y `GET /comprobantes/{id}/archivo`. `GET /proveedores/activos` completa el desplegable de proveedores. Todas exigen Encargado.
+- **Aviso de avance:** la web muestra el porcentaje subido (Angular con `withXhr`: con `fetch` no se puede medir) y vuelve a pedir la lista cada 5 segundos mientras haya alguno «En proceso» y la pestaña esté a la vista.
 - **Cámara:** `<input type="file" accept="image/*" capture="environment">` en el celular; sin permisos ni bibliotecas. «Elegir archivo» pide solo JPG, PNG y PDF, con lo que el iPhone convierte sus fotos a JPG.
 - **Comprobante sin leer:** la lista muestra «Factura sin número» y la fecha y hora de carga.
 
