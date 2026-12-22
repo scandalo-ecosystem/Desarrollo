@@ -11,6 +11,6 @@
 
 ## 3. Cierre
 - [x] 3.1 Lint, pruebas, cobertura, build y Playwright en computadora y 360 px.
-- [ ] 3.2 PR con OK del usuario; cargar los correos en Supabase y prender la variable en Render.
-- [ ] 3.3 Prueba real en la versión publicada: correo autorizado, no autorizado y uno desactivado.
-- [ ] 3.4 `docs/ESTADO.md` y decisiones al día, archivar.
+- [x] 3.2 PR con OK del usuario; cargar los correos en Supabase y prender la variable en Render.
+- [x] 3.3 Prueba real en la versión publicada: correo autorizado, no autorizado y uno desactivado.
+- [x] 3.4 `docs/ESTADO.md` y decisiones al día, archivar.
