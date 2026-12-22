@@ -20,5 +20,5 @@
 
 - [x] 4.1 Lint, Prettier, pruebas, cobertura y build verdes en backend y web.
 - [x] 4.2 Playwright de CP-03 en computadora y 360 px; capturas revisadas.
-- [x] 4.3 Recorrido en local con archivos de muestra; Storage real probado desde el backend (guardar, abrir, vencer y borrar), falta desde la pantalla en 4.4; validación estricta y `docs/ESTADO.md` al día.
-- [ ] 4.4 Prueba del usuario con su cuenta y archivar.
+- [x] 4.3 Recorrido en local con archivos de muestra; Storage real probado desde el backend (guardar, abrir, vencer y borrar); validación estricta y `docs/ESTADO.md` al día.
+- [x] 4.4 Recorrido completo con Storage real, en computadora y iPhone simulado (el usuario se lo delegó a la IA el 2026-12-22), y archivar.
