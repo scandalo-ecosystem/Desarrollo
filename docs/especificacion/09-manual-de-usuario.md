@@ -63,8 +63,7 @@ La primera vez que se ingresa, Scandalo pide los datos del negocio (Figura 2):
 *Figura 3. Pantalla de ingreso.*
 
 - **1.** Tocar «Continuar con Google», o escribir el correo electrónico y la contraseña. «Mostrar» deja ver la contraseña escrita.
-- **2.** Marcar «Recordarme» para que la sesión siga abierta en ese dispositivo.
-- **3.** Tocar «Ingresar».
+- **2.** Tocar «Ingresar». La sesión queda abierta en ese dispositivo hasta que se cierre desde el perfil.
 
 Si el correo o la contraseña no son correctos, aparece «Correo o contraseña incorrectos.». **Después de 5 intentos fallidos seguidos, el ingreso se bloquea por 15 minutos**, como protección de la cuenta. Si se olvidó la contraseña, conviene recuperarla antes de seguir probando.
 
@@ -359,6 +358,4 @@ Para que la lectura de los comprobantes salga bien, la foto tiene que mostrar el
 
 ## 13. Conclusión
 
-Con este manual, cualquier persona del local puede usar Scandalo sin capacitación previa: crear la cuenta, cargar los comprobantes con una foto, controlar los costos de cada plato y decidir el precio de carta con datos actualizados. Los pasos siguen los casos de uso de Dominio y requerimientos, los mensajes son los definidos en sus requisitos y las pantallas son las del diseño en Figma.
-
-Es la última etapa de la Parte 2. El manual se actualiza junto con la aplicación: cuando una función o una pantalla cambie, se reemplazan los pasos y sus figuras.
+Con este manual, cualquier persona del local puede usar Scandalo sin capacitación previa: crear la cuenta, cargar los comprobantes con una foto, controlar los costos de cada plato y decidir el precio de carta con datos actualizados. Los pasos siguen los casos de uso de Dominio y requerimientos, los mensajes son los definidos en sus requisitos y las pantallas son las del diseño en Figma. Con este capítulo se completa la Parte 2 del proyecto.

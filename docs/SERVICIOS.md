@@ -29,6 +29,8 @@ La IA configura los servicios con **Claude in Chrome** (Claude Code iniciado con
 | Storage: bucket privado `comprobantes`, con límite de 10 MB por archivo y tipos JPG, PNG y PDF. | IA |
 | Storage: bucket privado `platos` para las fotos de los platos, con límite de 10 MB y tipos JPG y PNG. | IA |
 | Auth: correo con confirmación obligatoria; URL del sitio y de redirección a la URL de Vercel de desarrollo y a `http://localhost:4200`. | IA |
+| Auth: vigencia del enlace de recuperación de 1 hora (SG-4): Sign In / Providers → Email → «Email OTP expiration» = 3600 s. Comprobado el 2026-12-21; es el valor por defecto. | IA |
+| Clave secreta para eliminar cuentas (SG-7): Project Settings → API Keys → «Secret keys». El usuario la pega como `SUPABASE_CLAVE_SECRETA` en `scandalo-backend/.env.secretos` (git la ignora) y en Render → `scandalo-backend` → Environment. | Usuario |
 | Auth: proveedor Google con el ID de cliente (público) y el secreto (lo pega el usuario). | IA y usuario |
 | Auth: SMTP propio con Brevo (servidor y usuario: IA; clave: usuario). | IA y usuario |
 | Rol de PostgreSQL del backend con `bypassrls` y RLS activado sin políticas: se crean con las **migraciones**, no a mano. | IA (código) |
@@ -61,6 +63,8 @@ Límites del plan gratuito: 512 MB y 0,1 CPU por servicio, suspensión a los 15 
 | Cliente OAuth de tipo aplicación web con la URL de callback que indica Supabase. | IA |
 | Copiar el secreto del cliente en Supabase. | Usuario |
 
+**Configurado el 2026-12-22 (desarrollo):** proyecto `scandalo-dev`, público externo en modo de prueba. Cliente web «Supabase scandalo-dev», sin orígenes de JavaScript (el ingreso pasa por Supabase) y con la dirección de regreso `https://lwvkzkhgwtlrpqdwgtlt.supabase.co/auth/v1/callback`. En Supabase ya estaban permitidas `http://localhost:4200/**` y `https://scandalo-web.vercel.app/**`. Solo entran los correos de la lista de usuarios de prueba; abrirlo a todos es un paso previo a producción.
+
 ## 6. DeepSeek (IA)
 
 | Paso | Quién |
@@ -83,6 +87,6 @@ Límites del plan gratuito: 512 MB y 0,1 CPU por servicio, suspensión a los 15 
 | Servicio | Recurso | URL o identificador (público) | Fecha | Notas |
 |---|---|---|---|---|
 | Supabase | Organización «Scandalo» (Free) y proyecto `scandalo-dev`, São Paulo (sa-east-1), PostgreSQL 17 | ref `lwvkzkhgwtlrpqdwgtlt` · https://lwvkzkhgwtlrpqdwgtlt.supabase.co · pooler de sesión `aws-0-sa-east-1.pooler.supabase.com:5432` · clave pública `sb_publishable_Q-upi6tMg4m5QEFh0v3kLg_dMkzkVHj` | 2026-12-21 | Buckets privados `comprobantes` (10 MB; JPG, PNG, PDF) y `platos` (10 MB; JPG, PNG). Data API sin permisos automáticos ni RLS automático. Rol `scandalo_backend` creado con `scandalo-backend/docs/rol-backend.sql`; contraseña la puso el usuario. Auth sin configurar (iteración 1). |
-| Render | Servicio web `scandalo-backend` (Docker, Free, Virginia, chequeo `/estado`) | https://scandalo-backend.onrender.com | 2026-12-21 | Rama `iter-0-fundaciones` (pasar a `main` al hacer merge). Variables: `DB_URL`, `DB_USUARIO`, `CORS_ORIGENES` (IA) y `DB_CONTRASENA` (usuario). |
-| Render | Servicio web `scandalo-ocr` (Docker, Free, Virginia, chequeo `/estado`) | https://scandalo-ocr.onrender.com | 2026-12-21 | Rama `iter-0-fundaciones` (pasar a `main` al hacer merge). Sin variables todavía. La app de GitHub de Render ve todos los repositorios de la organización. |
-| Vercel | Proyecto `scandalo-web` (Hobby, cuenta personal del usuario) | https://scandalo-web.vercel.app | 2026-12-21 | Lo publica `.github/workflows/despliegue.yml` con la CLI. Secreto `VERCEL_TOKEN` en el repositorio `scandalo-web` (token `github-actions-scandalo-web`, vence el 2027-06-19). |
+| Render | Servicio web `scandalo-backend` (Docker, Free, Virginia, chequeo `/estado`) | https://scandalo-backend.onrender.com | 2026-12-21 | Rama `main` desde el 2026-12-21. Variables: `DB_URL`, `DB_USUARIO`, `CORS_ORIGENES` (IA) y `DB_CONTRASENA` (usuario). |
+| Render | Servicio web `scandalo-ocr` (Docker, Free, Virginia, chequeo `/estado`) | https://scandalo-ocr.onrender.com | 2026-12-21 | Rama `main` desde el 2026-12-21. Sin variables todavía. La app de GitHub de Render ve todos los repositorios de la organización. |
+| Vercel | Proyecto `scandalo-web` (Hobby, cuenta personal del usuario) | https://scandalo-web.vercel.app | 2026-12-21 | Lo publica `.github/workflows/despliegue.yml` con la CLI cuando el CI pasa en `main`. Secreto `VERCEL_TOKEN` en el repositorio `scandalo-web` (token `github-actions-scandalo-web`, vence el 2027-06-19). |

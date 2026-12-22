@@ -4,10 +4,11 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** ninguna. La 0 (Fundaciones) se cerró el 2026-12-21; la próxima es la 1 (Seguridad y cuentas, SG), según `docs/METODOLOGIA.md`.
-- **Último paso hecho:** paso 6, cierre de la iteración 0 (2026-12-21): merge de los 4 PR a `main`, Render en `main` y etiqueta `v0.0.0`.
-- **Próximo paso:** planificar la iteración 1 (SG): rama `iter-1-seguridad`, lista de cambios de OpenSpec y medición de la RAM del backend. En la iteración 3 el OCR de desarrollo corre en la PC con Docker.
-- **Bloqueos:** — (Docker Desktop tiene que estar abierto para los pasos 3 y 4).
+- **Iteración en curso:** 1, Seguridad y cuentas (SG). Empezó el 2026-12-21, rama `iter-1-seguridad` en los 4 repositorios.
+- **Último paso hecho:** `perfil-y-baja-de-la-cuenta` terminado y archivado (2026-12-22). Prueba real: con la cuenta del usuario, nombre, resumen diario, contraseña, datos personales y bloqueo por único Dueño; con una cuenta de prueba sin negocio, la baja completa (borrada de Supabase, fila anónima, token anterior y renovación rechazados con 401). La prueba encontró y se corrigió un error 500 cuando `/me` y `/me/perfil` creaban el usuario a la vez.
+- **Próximo paso:** revisión y merge de los PR de la iteración 1: scandalo-backend/pull/7 (primero, con las variables ya cargadas en Render), scandalo-web/pull/7 y Desarrollo/pull/2. Los 7 cambios están hechos y archivados. En la iteración 6 hay que sumar «eliminar el negocio» (SG-7). Con el merge de la iteración: cargar en Render `SUPABASE_URL`, `SUPABASE_CLAVE_PUBLICA`, `WEB_URL` y `SUPABASE_CLAVE_SECRETA` (esta la carga el usuario) y leer en los logs la memoria del backend.
+- **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
+- **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta); el ingreso con Google, un cliente OAuth de Google (lo crea el usuario, cambio 7).
 
 ## Agentes trabajando
 
@@ -15,11 +16,14 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Agente (modelo) | Cambio de OpenSpec | Repositorios | Rama o worktree | Desde | Notas |
 |---|---|---|---|---|---|
+| Claude Code (Opus 5.5) | iteración 1 (`registro-con-correo` y siguientes) | workspace, backend, web | `iter-1-seguridad` | 2026-12-21 | Reserva las migraciones V5 en adelante de la iteración 1 |
 
 ## Consultas al usuario
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-21 | Nota (sin decisión pendiente): los correos de verificación salen con la plantilla en inglés de Supabase. Se pasan a español al configurar Brevo (consulta de abajo). | — | — |
+| 2026-12-21 | **Correos de verificación y recuperación:** Arquitectura pide Brevo como SMTP de Supabase. El correo que trae Supabase solo entrega a las direcciones del equipo del proyecto y 2 por hora. | 1) El usuario crea la cuenta gratuita de Brevo; la IA genera la clave SMTP y configura Supabase (recomendada). 2) Seguir con el correo de Supabase hasta el cambio 5 y configurar Brevo después. | |
 | 2026-12-21 | **Supuesto I-09 no se cumple:** docTR no entra en la instancia gratuita de Render (512 MB, 0,1 CPU); muere por memoria con la primera foto, también achicada a 1000 px y también con OnnxTR (mismos modelos en ONNX Runtime). Con 2 GB y 1 CPU anda bien (O-02 y R-03 OK). No hace falta hasta la iteración 3. | 1) En desarrollo, el OCR corre en la computadora de un integrante con Docker y el servicio de Render queda como esqueleto; es la salida que prevé I-09 y no suma costo (recomendada). 2) Pasar `scandalo-ocr` a Render Standard (2 GB) durante el desarrollo: sube el CAPEX. 3) Aparte: usar OnnxTR en lugar de docTR con PyTorch (mismos modelos; pico de 1 GB en vez de 1,5 GB, carga en 1,5 s y imagen más chica), lo que cambia una decisión del stack. | 2026-12-21: opción 1. En desarrollo el OCR corre en la PC con Docker; OnnxTR no se adopta. |
 | 2026-12-21 | Render Free no muestra la memoria del servicio (pide plan pago). El backend arrancó en 67 s y no se cayó con 512 MB, pero falta el número de RAM. | 1) Medirla con un endpoint de Actuator o un log de la JVM en la iteración 1 (recomendada). 2) Aceptar «no se cayó» como evidencia. | 2026-12-21: opción 1. Se mide en la iteración 1. |
 
@@ -29,7 +33,7 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 | Supuesto | Qué se midió | Qué se propone |
 |---|---|---|
-| | | |
+| I-09 | docTR muere por memoria en 512 MB y 0,1 CPU (prueba-tecnica-ocr, 2026-12-21). | Respondido: en desarrollo el OCR corre en la PC con Docker. |
 
 ## Plan de la iteración en curso
 
@@ -37,11 +41,15 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | Preparación (sin cambio de OpenSpec) | — | — | Hecho 2026-12-21 |
-| 2 | `repositorios-y-ci` | RNF-09, P-01, P-03 | — | Hecho 2026-12-21, archivado |
-| 3 | `prueba-tecnica-ocr` | RNF-02, R1 | — | Hecho 2026-12-21, archivado |
-| 4 | `esquema-inicial` | 20 tablas, RNF-11, RNF-12 | CP-12.3 (base de prueba) | Hecho 2026-12-21, archivado |
-| 5 | `despliegue-desarrollo` | — | CP-12.3 (base real) | Hecho 2026-12-21, archivado |
+| 1 | `registro-con-correo` | CU-01 (S-1), SG-1, SG-1.1, SG-1.3 | — | Hecho 2026-12-21, archivado |
+| 2 | `ingreso-con-correo` | CU-02, SG-3, SG-3.1, SG-3.2, SG-9 | CP-01.1 a CP-01.6 | Hecho 2026-12-21, archivado |
+| 3 | `alta-del-negocio` | CU-04, SG-2 | CP-12.1, CP-12.2 | Hecho 2026-12-21, archivado |
+| 4 | `seleccion-de-negocio-y-plan` | SG-5, SG-8 | CP-01.7 | Hecho 2026-12-21, archivado |
+| 5 | `recuperar-contrasena` | CU-03, SG-4 | — | Hecho 2026-12-21, archivado |
+| 6 | `perfil-y-baja-de-la-cuenta` | CU-06, CU-07, SG-7 | — | Hecho 2026-12-22, archivado |
+| 7 | `ingreso-con-google` | CU-01 (S-2), CU-02 (S-1), SG-1.2, SG-1.4 | CP-02 | Hecho 2026-12-22, archivado |
+
+El menú lateral y la estructura de la web entran con el cambio 3, que es el primero con pantallas internas. SG-6 (usuarios del negocio) va en la iteración 6. La RAM del backend se mide en el cambio 2 (consulta respondida).
 
 ## Historial de iteraciones
 
@@ -53,15 +61,15 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | RF | Nombre | Iter. | Estado | Pruebas | PR |
 |---|---|---|---|---|---|
-| SG-1 | Registro | 1 | Pendiente | | |
-| SG-2 | Alta del negocio | 1 | Pendiente | | |
-| SG-3 | Inicio de sesión | 1 | Pendiente | | |
-| SG-4 | Recuperación de contraseña | 1 | Pendiente | | |
-| SG-5 | Selección de negocio | 1 | Pendiente | | |
+| SG-1 | Registro | 1 | Hecho | ConsentimientoIntegracionTest, google.spec, cp-02-google.e2e, ReglaContrasenaTest, ServicioRegistroTest, RegistroControllerTest, registro.spec | |
+| SG-2 | Alta del negocio | 1 | Hecho | CuitTest, ServicioNegociosTest, RepositorioNegociosTest, NegociosControllerTest, AislamientoEntreNegociosTest, alta-negocio.spec, cu-04-alta-negocio.e2e | |
+| SG-3 | Inicio de sesión | 1 | Hecho | google.spec, cp-02-google.e2e, sin-servicio.e2e, RegistroIntentosTest, ServicioSesionTest, SesionControllerTest, ValidacionTokenTest, cp-01-ingreso.e2e | |
+| SG-4 | Recuperación de contraseña | 1 | Hecho | ServicioRecuperacionTest, RecuperacionControllerTest, ClienteAuthSupabaseTest, recuperar.spec, nueva-contrasena.spec, cu-03-recuperar-contrasena.e2e | |
+| SG-5 | Selección de negocio | 1 | Hecho | NegocioActivoTest, servicio-negocios.spec, elegir-negocio.spec, marco.spec, cp-01-7-elegir-negocio.e2e | |
 | SG-6 | Usuarios del negocio (plan avanzado) | 6 | Pendiente | | |
-| SG-7 | Perfil y baja de la cuenta | 1 | Pendiente | | |
-| SG-8 | Plan del negocio | 1 | Pendiente | | |
-| SG-9 | Cierre de sesión | 1 | Pendiente | | |
+| SG-7 | Perfil y baja de la cuenta | 1 | Hecho | ServicioPerfilTest, AdministradorCuentasSupabaseTest, PerfilIntegracionTest, perfil.spec, cu-06-perfil.e2e | Falta «eliminar el negocio» (iteración 6) |
+| SG-8 | Plan del negocio | 1 | En curso (control de plan hecho; ver y cambiar el plan en la iteración 6) | NegocioActivoTest, plan-avanzado.spec | |
+| SG-9 | Cierre de sesión | 1 | Hecho | SesionControllerTest, sesion.spec, cp-01-ingreso.e2e | |
 | ID-1 | Carga de comprobante | 3 | Pendiente | | |
 | ID-2 | Procesamiento automático | 3 | Pendiente | | |
 | ID-3 | Revisión y confirmación | 3 | Pendiente | | |
