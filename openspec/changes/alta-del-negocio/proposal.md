@@ -13,7 +13,7 @@ Con la cuenta y la sesión listas, falta el espacio de trabajo: todo en Scandalo
 - **Estructura de la web:** marco con el menú lateral de la Figura 4 (logo, negocios del usuario con el activo marcado, «Administración» con las secciones y, al pie, nombre, rol y el botón para cerrar sesión). En el celular, barra inferior con Inicio, Facturas, Menú y Alertas (Manual, sección 4).
 - Después de ingresar: sin negocios → `/alta-negocio`; con negocios → el Dashboard del primero. `/inicio` provisoria desaparece.
 
-**Para aprobar (la especificación no los fija):**
+**Aprobados por el usuario el 2026-12-21 (la especificación no los fija):**
 1. **Mensajes de error:** nombre vacío «Escribí el nombre del negocio.»; CUIT inválido «El CUIT no es válido. Revisá los 11 números.»; nombre de más de 120 caracteres «El nombre puede tener hasta 120 caracteres.»
 2. **Monedas para elegir:** Pesos argentinos (ARS) y Dólares estadounidenses (USD). La columna admite cualquier código de 3 letras; si se suma otra moneda después, no hace falta migración.
 3. **Secciones que todavía no existen** (Insumos, Proveedores, Menú, Facturas, Reportes y alertas): aparecen en el menú como en Figma y abren una página con «Esta sección todavía no está disponible.», que cada iteración reemplaza. Alternativa: mostrarlas recién cuando se construyan.
