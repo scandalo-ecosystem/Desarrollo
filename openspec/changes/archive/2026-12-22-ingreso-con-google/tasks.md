@@ -19,5 +19,5 @@
 ## 4. Cierre
 - [x] 4.1 Lint, Prettier, pruebas, cobertura y build verdes en los dos repositorios.
 - [x] 4.2 Playwright con las respuestas de Supabase simuladas: CP-02.1 a CP-02.3 y cancelar, en computadora y 360 px.
-- [ ] 4.3 Prueba real de CP-02 con una cuenta de Google del usuario, y del correo registrado sin verificar.
-- [ ] 4.4 `openspec validate --strict`, `docs/ESTADO.md` y matriz al día, archivar.
+- [x] 4.3 Prueba real de CP-02 con una cuenta de Google del usuario, y del correo registrado sin verificar.
+- [x] 4.4 `openspec validate --strict`, `docs/ESTADO.md` y matriz al día, archivar.
