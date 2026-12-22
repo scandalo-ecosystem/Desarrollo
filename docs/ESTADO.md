@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** 3, Ingesta de documentos (ID). Empezó el 2026-12-22, rama `iter-3-ingesta`.
-- **Último paso hecho:** `revisar-y-confirmar` archivado (2026-12-22). Recorrido de la foto al precio nuevo con backend, PostgreSQL y OCR reales, e IA y Storage simulados: factura, remito y factura repetida, en computadora y 360 px. No se probó en un teléfono físico ni el PDF incrustado con un enlace de Supabase.
-- **Próximo paso:** OK del usuario a la propuesta `cargar-a-mano` (CU-11, ID-4). El lector corre en la PC con `docker compose up -d` en `scandalo-ocr`, con un modelo gratuito: solo comprobantes ficticios. Nada se publica hasta terminar la iteración; antes de publicar V8 hay que correr `scandalo-backend/docs/rol-ocr.sql` en `scandalo-dev`. Migraciones desde V10.
+- **Último paso hecho:** `cargar-a-mano` archivado (2026-12-22). Recorrido con backend y PostgreSQL reales y Storage simulado: factura con borrador, repetida, en un solo paso, una «Con error» y un remito, en computadora y 360 px. No se probó en un teléfono físico ni el PDF incrustado con un enlace de Supabase.
+- **Próximo paso:** proponer `consultar-y-anular` (CU-12, ID-5, CP-06), el último de la iteración. El lector corre en la PC con `docker compose up -d` en `scandalo-ocr`, con un modelo gratuito: solo comprobantes ficticios. Nada se publica hasta terminar la iteración; antes de publicar V8 hay que correr `scandalo-backend/docs/rol-ocr.sql` en `scandalo-dev`. Migraciones desde V10.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -48,7 +48,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 1 | `cargar-comprobantes` | CU-08, ID-1, ID-5 (lista) | CP-03 | Archivado (2026-12-22) |
 | 2 | `leer-comprobantes` | CU-09, ID-2 | CP-04 | Terminado y archivado. Probado con Storage real e IA real gratuita; RNF-03 se mide con DeepSeek y el lote P-04 |
 | 3 | `revisar-y-confirmar` | CU-10, ID-3, IN-2 (por factura), PP-2 | CP-05 | Terminado y archivado (2026-12-22). Platos y alertas de CP-05 se completan en las iteraciones 4 y 5 |
-| 4 | `cargar-a-mano` | CU-11, ID-4, ID-2.1, ID-2.2 | CP-04.4 | Propuesta lista, espera el OK |
+| 4 | `cargar-a-mano` | CU-11, ID-4, ID-2.1, ID-2.2 | CP-04.4 | Terminado y archivado (2026-12-22) |
 | 5 | `consultar-y-anular` | CU-12, ID-5 (detalle, filtros, gasto y anulación) | CP-06 | Pendiente |
 
 CP-05 y CP-06 incluyen platos (iteración 4), alertas (5) y stock (6): esas partes se completan en su iteración. El lote de 50 comprobantes reales (P-04) para medir precisión y tiempos lo arma el equipo.
@@ -77,7 +77,7 @@ CP-05 y CP-06 incluyen platos (iteración 4), alertas (5) y stock (6): esas part
 | ID-1 | Carga de comprobante | 3 | Construido (sin publicar) | `ComprobantesIntegracionTest`, `cp-03-cargar-comprobantes.e2e.ts` | |
 | ID-2 | Procesamiento automático | 3 | Construido (sin publicar) | `cp-04-lectura.e2e.ts` y pruebas de `scandalo-ocr` | Falta medir RNF-03 con DeepSeek y el lote P-04 |
 | ID-3 | Revisión y confirmación | 3 | Construido (sin publicar) | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e | |
-| ID-4 | Carga manual | 3 | Pendiente | | |
+| ID-4 | Carga manual | 3 | Construido (sin publicar) | RevisionIntegracionTest, revisar.spec, cu-11-cargar-a-mano.e2e | |
 | ID-5 | Listado de comprobantes | 3 | Pendiente | | |
 | PP-1 | Proveedores | 2 | Hecho | TelefonoTest, CuitTest, ProveedoresIntegracionTest, proveedores.spec, marco.spec, cu-13-proveedores.e2e | Crear desde un comprobante: construido, sin publicar |
 | PP-2 | Ingredientes por proveedor | 2 | Hecho | ProveedoresIntegracionTest, proveedores.spec, cu-13-proveedores.e2e | Completar sola al confirmar: construido, sin publicar |

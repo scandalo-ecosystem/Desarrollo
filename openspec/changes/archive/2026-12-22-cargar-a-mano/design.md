@@ -18,7 +18,7 @@
 - **El servicio OCR no lo pisa:** una tarea con error definitivo no vuelve a la cola.
 - **Web:** `/facturas/nueva?tipo=REMITO` usa `RevisarPage` sin el panel de imagen y con el título «Cargar factura» o «Cargar remito». Empieza con un ítem vacío. Después del primer borrador, la dirección pasa a `/facturas/:id/revisar`, para que otro guardado no cree un duplicado.
 - **Textos:** sin archivo no se habla de «datos leídos» ni de «lectura». «Crear proveedor» está siempre a mano.
-- **Descripción del ítem:** es el nombre del insumo elegido.
+- **Descripción del ítem:** es el nombre del insumo elegido. Al elegirlo se propone su unidad. Un renglón en blanco no se guarda ni impide confirmar.
 
 ## Risks / Trade-offs
 
