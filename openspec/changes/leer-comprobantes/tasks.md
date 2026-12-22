@@ -26,5 +26,5 @@
 
 - [x] 6.1 Lint, pruebas, cobertura y build verdes en ocr, backend y web.
 - [ ] 6.2 Recorrido en local con el contenedor de 2 GB y las muestras; tiempos y memoria anotados. Hecho con Storage simulado: falta repetir la descarga con Storage real, cuando el usuario cargue la clave en `scandalo-ocr/.env.secretos`.
-- [ ] 6.3 Con la clave de DeepSeek: lectura real de las muestras y ajuste de las instrucciones.
+- [x] 6.3 Con un modelo gratuito de OpenRouter en lugar de DeepSeek (pedido del usuario): lectura real de las muestras y ajuste de las instrucciones.
 - [ ] 6.4 Validación estricta, `docs/ESTADO.md` al día y archivar.
