@@ -12,7 +12,7 @@ Una misma cuenta puede trabajar en varios negocios, con un rol en cada uno (supu
 - **Plan y rol en el backend (SG-8, SG-5):** `NegocioActivo` suma `exigirPlanAvanzado()` y `exigirRol(rol mínimo)`, con Dueño ⊃ Encargado ⊃ Cocinero. Los servicios de las iteraciones siguientes los llaman antes de operar y responden 403 (CP-11.3).
 - **Plan en la web (SG-8):** componente reutilizable con la etiqueta «Plan avanzado» y el aviso de función bloqueada para un negocio con plan básico (Manual 2.2). Lo usan las pantallas de pedidos, stock y reportes; acá se construye y se prueba.
 
-**Para aprobar (la especificación no los fija):**
+**Aprobados por el usuario el 2026-12-21 (la especificación no los fija):**
 1. **Pantalla para elegir:** título «Elegí el negocio» y «Trabajás en más de un negocio. Elegí con cuál empezar; después podés cambiar desde el menú.», con cada negocio, tu rol y su plan.
 2. **Agregar negocio:** el enlace «Agregar negocio» en el menú y en la pantalla para elegir; el formulario es el del alta sin «Paso 2 de 2», con el título «Agregá un negocio». Alternativa: no sumarlo y que un segundo negocio llegue solo por invitación (iteración 6).
 3. **Aviso del plan:** «Esta función es del plan avanzado. El Dueño puede cambiar el plan del negocio.» (Manual 12: «Función del plan avanzado»). La API responde 403 con el mismo texto.

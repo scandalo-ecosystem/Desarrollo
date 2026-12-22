@@ -63,4 +63,7 @@ Las dejó el paquete v1 y la IA las confirma con el usuario antes de aplicarlas,
 - **2026-12-21 — `Rol` y `Plan` en `comun.dominio`,** porque los usan todos los módulos; `Rubro`, `Moneda` y `Cuit` en `sg.dominio`. El rubro se valida en el dominio, sin CHECK nuevo en la base.
 - **2026-12-21 — Barra superior en el celular** con el logo, el negocio activo y el botón para cerrar sesión, como en Figma 05; el botón ocupa el lugar de la campana hasta que existan Alertas (iteración 5) y Perfil (cambio 6).
 - **2026-12-21 — Firefox de Playwright no abre en la PC de desarrollo** («spawn UNKNOWN», Windows bloquea el ejecutable). Chromium, WebKit y 360 px pasan en local; los tres motores corren en el CI de Linux en cada PR.
+- **2026-12-21 — Selección de negocio y plan: textos aprobados por el usuario.** «Elegí el negocio» con «Trabajás en más de un negocio. Elegí con cuál empezar; después podés cambiar desde el menú.»; «Agregar negocio» con el título «Agregá un negocio»; aviso del plan «Esta función es del plan avanzado. El Dueño puede cambiar el plan del negocio.»; aviso de rol «Tu rol no permite hacer esto.»; al recargar se mantiene el negocio, la lista aparece solo al ingresar.
+- **2026-12-21 — Rol y plan se exigen en el servicio** con `NegocioActivo.exigirRol(minimo)` y `exigirPlanAvanzado()` (403), no con `@PreAuthorize`. `Rol.alcanza` usa el orden del enum (DUENO, ENCARGADO, COCINERO).
+- **2026-12-21 — Componente `app-plan-avanzado`** para envolver las funciones del plan avanzado en la web; el backend las bloquea igual.
 
