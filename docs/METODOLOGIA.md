@@ -34,6 +34,7 @@ El orden sigue las dependencias del modelo de datos y ataca primero el riesgo ma
 
 ## 3. Ciclo de una iteración
 
+0. **Issues.** Revisar los abiertos en GitHub, en los cuatro repositorios, y resolverlos antes de empezar (`Closes #n` en el PR). Los que no, anotarlos en `ESTADO.md` con el motivo.
 1. **Explorar.** Leer en la especificación los RF, los CU detallados, los diagramas de secuencia, las tablas que se tocan, las pantallas de Figma y los CP del módulo. Revisar `DECISIONES-DESARROLLO.md`.
 2. **Planificar.** Anotar en `ESTADO.md` la lista de cambios de la iteración, en orden, con los CU, RF y CP de cada uno. Crear la propuesta del primero con `/openspec-propose`: los criterios de aceptación (mensajes y valores textuales del RF) y los CP van como escenarios. Validarla y **pedir el OK** al usuario. Las propuestas siguientes se escriben al llegar a cada cambio; piden OK solo si traen decisiones nuevas.
 3. **Rama.** Una rama por iteración en cada repositorio que se toque, incluido `scandalo-workspace`, donde está `openspec/`: `iter-3-ingesta`. Si es muy grande, una rama por CU: `iter-3/cu-10-confirmar`.
@@ -73,6 +74,7 @@ El orden sigue las dependencias del modelo de datos y ataca primero el riesgo ma
 ## 6. Ramas, revisiones y versiones
 
 - `main` está protegida: solo entra por PR con el CI verde y el OK del usuario.
+- En cada merge se revisan los commits que entran: autor, contenido, secretos y especificación.
 - Nunca `push --force` sobre `main`. En las ramas propias, solo si hace falta y avisando.
 - Versiones con etiquetas `v0.<iteración>.0` al cerrar cada iteración.
 

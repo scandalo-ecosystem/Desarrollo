@@ -100,6 +100,8 @@ Si una de estas decisiones no se puede cumplir (por ejemplo, por un límite de m
    - `docs/ESTADO.md` al día, incluida tu fila en «Agentes trabajando»;
    - commits subidos;
    - el usuario avisado.
+7. **Antes de empezar una iteración, revisá los issues abiertos de los cuatro repositorios** (`gh issue list`): resolvé los que correspondan, cerralos desde el PR (`Closes #n`) y anotá en `docs/ESTADO.md` cuáles quedan y por qué. Recién después seguí con la iteración.
+8. **En cada merge, revisá los commits que entran** (`git log origin/main..<rama>`): quién los hizo, qué cambian, que no traigan secretos ni atribución a una IA y que respeten la especificación. Si hay algo de un compañero que no viste, leelo y probalo antes de unirlo.
 
 ## 5. Reglas por área
 
@@ -186,7 +188,7 @@ Si una de estas decisiones no se puede cumplir (por ejemplo, por un límite de m
   - **Guardas de ruta** por rol y plan. Son solo experiencia: el backend vuelve a controlar.
 - **Pantallas:**
   - Siguen `docs/pantallas/` (Figma) y los pasos del Manual de usuario.
-  - Menú lateral: Dashboard, Facturas, Insumos, Menú, Proveedores, Reportes y alertas.
+  - Menú lateral: Dashboard, Menú, Insumos, Proveedores, Facturas, Reportes y alertas.
   - Textos y mensajes **tal cual** la especificación.
 - **Diseño adaptable:** en el celular se usa la cámara desde el navegador para fotografiar comprobantes.
 - **Sin cálculos:** costos y márgenes los calcula el backend. La web solo formatea (pesos argentinos, separador de miles con punto y decimales con coma).
