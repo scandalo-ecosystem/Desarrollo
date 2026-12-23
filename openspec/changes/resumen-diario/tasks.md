@@ -11,12 +11,12 @@
 
 ## 3. Servicios
 
-- [ ] 3.1 Cuenta gratuita de Brevo y remitente verificado (usuario).
+- [x] 3.1 Cuenta gratuita de Brevo y remitente verificado (usuario).
 - [ ] 3.2 Clave de Brevo en Render y en la PC (usuario); `docs/SERVICIOS.md`.
 - [ ] 3.3 Tarea programada en Supabase que despierta al backend (IA, con el OK del usuario).
 
 ## 4. Verificación
 
-- [ ] 4.1 Lint, formato, pruebas, cobertura y build verdes en backend y web.
+- [x] 4.1 Lint, formato, pruebas, cobertura y build verdes en backend y web.
 - [ ] 4.2 Correo real a la dirección del usuario: llega, se lee bien en computadora y celular, y el botón abre la bandeja.
 - [ ] 4.3 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar.
