@@ -23,7 +23,7 @@ En el plan avanzado, el sistema SHALL mostrar el stock actual de cada insumo en 
 
 #### Scenario: Cocinero (CP-11)
 - **WHEN** el Cocinero abre Insumos
-- **THEN** ve el stock de cada uno, sin precios, y no puede cambiarlo desde esa pantalla
+- **THEN** ve el stock de cada uno, sin precios, y en cada insumo puede «Registrar merma» y «Hacer recuento», pero no editarlo ni eliminarlo
 
 ### Requirement: IN-4 Stock inicial
 El sistema SHALL permitir al Dueño y al Encargado cargar cuánto hay de un insumo que todavía no tiene movimientos.
