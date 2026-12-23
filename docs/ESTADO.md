@@ -4,12 +4,12 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** ninguna. Publicadas la 4 (`v0.4.0`) y las mejoras pedidas por el equipo (`v0.4.1`, 2026-12-22). Sigue la 5, Alertas y notificaciones (AN).
+- **Iteración en curso:** la **5, Alertas y notificaciones (AN)**, en la rama `iter-5-alertas` (desde el 2026-12-23). Publicadas la 4 (`v0.4.0`) y las mejoras del equipo (`v0.4.1`).
 - **Último paso hecho:** cambio `mejoras-del-equipo` (2026-12-22): categorías propias, gasto del mes sobre lo facturado, alta de negocio, orden del menú, modo oscuro arriba, colores y página pública. Backend PR 13 (migración V12), web PR 26 y Desarrollo PR 8.
 - **Issues de GitHub (revisados el 2026-12-22, solo hay en `scandalo-web`):** resueltos 14, 15, 16, 17, 19, 20, 21 y 24. Quedan abiertos el **22** (falta que el equipo redacte los Términos y la Privacidad; el consentimiento al registrarse y las páginas ya están) y el **23** (compartir un negocio entre usuarios: es SG-6, iteración 6, y necesita Brevo para las invitaciones).
 - **Accesos del equipo (2026-12-22):** los seis integrantes son administradores de los cuatro repositorios. Supabase: invitados los otros cinco con el rol Developer; cada uno tiene que aceptar el correo. **Render y Vercel no admiten miembros en el plan gratuito.** No hace falta entrar para publicar el backend: Render publica solo lo que se une a `main`. En la web, Vercel puede rechazar el despliegue si el último commit de `main` es de un compañero (`TEAM_ACCESS_REQUIRED`): por ahora el merge lo hace el usuario.
 - **Página pública:** faltan los datos de contacto y las redes, que tiene que dar el equipo.
-- **Próximo paso:** revisar los issues abiertos y planificar la iteración 5 en una rama nueva desde `main`. Antes hace falta Brevo como SMTP de Supabase, porque la 5 manda correos.
+- **Próximo paso:** OK del usuario a la propuesta `generar-alertas` y construirla. Brevo hace falta recién en el cambio 4.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -82,17 +82,16 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de cada cambio (requisitos, escenarios y tareas) está en `openspec/changes/`; acá no se repite.
 
-**Iteración 4: Platos y costeo.** Las anteriores quedaron en `main` (sus cambios están en `openspec/changes/archive/`). Cada cambio se propone recién cuando el anterior está terminado.
+**Iteración 5: Alertas y notificaciones.** Issues revisados el 2026-12-23: siguen abiertos el 22 y el 23, sin novedades. Cada cambio se propone cuando el anterior está terminado.
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | `armar-escandallo`: platos, receta, costo y precio sugerido, foto y duplicado | CU-21, PC-1, PC-2, PC-3, IN-7 | CP-07, CP-08.1, 08.2, 08.5 y 08.6 | Hecho, archivado |
-| 2 | `fijar-precio-de-carta`: simulador, margen real, food cost y platos con menor y mayor margen | CU-23, PC-5 | CP-08.3, CP-08.4 | Hecho, archivado |
-| 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Hecho (2026-12-22) |
-| 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 | Hecho (2026-12-22) |
-| 5 | `importar-carta`: lectura del menú con revisión | CU-24, PC-6 | — | Hecho (2026-12-22) |
+| 1 | `generar-alertas`: aumento de precio y margen en riesgo, bandeja, contador y roles | CU-26, CU-27, AN-1, AN-2, AN-5 | CP-09, CP-11.4 | Propuesto (2026-12-23), espera el OK |
+| 2 | `alertas-de-comprobantes`: aviso al terminar la lectura o con error; lo genera el lector (CU-09, paso 7), que necesita permiso sobre `ALERTAS` | CU-26, AN-1 | — | Pendiente |
+| 3 | `configurar-alertas`: umbral y avisos activos | CU-28, AN-4 | CP-09 | Pendiente |
+| 4 | `resumen-diario`: correo con las críticas nuevas. Necesita Brevo. El backend gratuito se duerme: falta decidir quién lo despierta a las 08:00 | CU-26, AN-3 | — | Pendiente |
 
-CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al llegar al cambio 5.
+La alerta de stock bajo va en la iteración 6, junto con el stock.
 
 ## Historial de iteraciones
 
