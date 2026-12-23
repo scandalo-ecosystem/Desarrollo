@@ -7,7 +7,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 - **Iteración en curso:** la **4, Platos y costeo (PC)**. La 3 está publicada como `v0.3.0` (2026-12-22).
 - **Último paso hecho:** `consultar-recetas` terminado y archivado (2026-12-22). Pruebas verdes (543 de backend, 266 de web y 159 de punta a punta; dos de Google fallaron en WebKit con la PC cargada y pasaron 15 de 15 al repetirlas; Firefox lo cubre el CI). Recorrido en Chrome con el rol Cocinero puesto a mano en la base local, en claro, en oscuro y a 360 px; el rol ya volvió a Dueño. No está publicado: la iteración 4 se publica completa. **Al publicar, falta medir en la nube el recálculo de 200 platos** (0,5 s en local).
 - **Modo oscuro:** lo sumó Julián en la web (scandalo-web, PR 18, 2026-12-22). Ya está en `iter-4-platos`, con Menú y el escandallo pasados a los colores del tema y el encabezado del celular corregido (el PR se unió con 5 pruebas de celular en rojo: el botón nuevo no entraba). **No está publicado:** Vercel bloqueó el despliegue de `main` porque el autor del commit no tiene acceso al equipo (`TEAM_ACCESS_REQUIRED`).
-- **Próximo paso:** proponer el cambio 5 y último, `importar-carta` (la carta desde una foto o un PDF).
+- **Próximo paso:** la propuesta del cambio 5 y último, `importar-carta`, está escrita y validada. Falta el visto bueno del usuario a sus consultas; después se construye.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -45,6 +45,9 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-22 | **`importar-carta`: platos que ya existen.** | 1) Marcarlos «Ya lo tenés», sin importarlos ni cambiarles el precio (recomendada). 2) Actualizarles el precio. | Pendiente. |
+| 2026-12-22 | **`importar-carta`: categoría y platos con varios precios.** | 1) La IA sugiere la categoría y cada precio es un plato (recomendada). 2) Todo en «Otros» y un solo precio por plato. | Pendiente. |
+| 2026-12-22 | **`importar-carta`: quién, cuántos archivos y qué se guarda.** | 1) Solo el Dueño, un archivo por vez, y se borra al confirmar o descartar; sin precio también se importa (recomendada). 2) Varias fotos juntas o conservar el archivo. | Pendiente. |
 | 2026-12-22 | **`consultar-recetas`: qué platos ve el Cocinero.** | 1) Solo los activos; los que no tienen receta, con «Sin receta» (recomendada). 2) Todos, también los inactivos. | Opción 1 (2026-12-22). |
 | 2026-12-22 | **`consultar-recetas`: merma en la receta del Cocinero.** | 1) Mostrar también la cantidad limpia (recomendada). 2) Solo la cantidad que se toma. | Opción 1 (2026-12-22). |
 | 2026-12-22 | **`consultar-recetas`: orden de los insumos.** | 1) Alfabético, para no revelar cuál cuesta más (recomendada). 2) Por peso en el costo, como el escandallo. | Opción 1 (2026-12-22). |
@@ -85,7 +88,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 2 | `fijar-precio-de-carta`: simulador, margen real, food cost y platos con menor y mayor margen | CU-23, PC-5 | CP-08.3, CP-08.4 | Hecho, archivado |
 | 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Hecho (2026-12-22) |
 | 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 | Hecho (2026-12-22) |
-| 5 | `importar-carta`: lectura del menú con revisión | CU-24, PC-6 | — | Pendiente |
+| 5 | `importar-carta`: lectura del menú con revisión | CU-24, PC-6 | — | Propuesto, espera el visto bueno |
 
 CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al llegar al cambio 5.
 
