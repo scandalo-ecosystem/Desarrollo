@@ -13,7 +13,7 @@
 
 - [x] 3.1 Cuenta gratuita de Brevo y remitente verificado (usuario).
 - [x] 3.2 Clave de Brevo en Render y en la PC (usuario); `docs/SERVICIOS.md`.
-- [ ] 3.3 Tarea programada en Supabase que despierta al backend (IA, con el OK del usuario).
+- [x] 3.3 Tarea programada en Supabase que despierta al backend (IA, con el OK del usuario).
 
 ## 4. Verificación
 
