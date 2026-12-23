@@ -9,7 +9,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 - **Issues de GitHub (revisados el 2026-12-22, solo hay en `scandalo-web`):** resueltos 14, 15, 16, 17, 19, 20, 21 y 24. Quedan abiertos el **22** (falta que el equipo redacte los Términos y la Privacidad; el consentimiento al registrarse y las páginas ya están) y el **23** (compartir un negocio entre usuarios: es SG-6, iteración 6, y necesita Brevo para las invitaciones).
 - **Accesos del equipo (2026-12-22):** los seis integrantes son administradores de los cuatro repositorios. Supabase: invitados los otros cinco con el rol Developer; cada uno tiene que aceptar el correo. **Render y Vercel no admiten miembros en el plan gratuito.** No hace falta entrar para publicar el backend: Render publica solo lo que se une a `main`. En la web, Vercel puede rechazar el despliegue si el último commit de `main` es de un compañero (`TEAM_ACCESS_REQUIRED`): por ahora el merge lo hace el usuario.
 - **Página pública:** faltan los datos de contacto y las redes, que tiene que dar el equipo.
-- **Próximo paso:** construir `configurar-alertas` (CU-28, AN-4) cuando el usuario apruebe la propuesta. `generar-alertas` y `alertas-de-comprobantes` están archivados y se recorrieron en Chrome el 2026-12-23. El código está en las ramas `iter-5-alertas` de backend (V13 y V14), ocr y web, sin PR ni publicar. **Al publicar:** backend, comprobar V14 en la base publicada, reconstruir el lector (`docker compose up -d --build` desde `main`) y después la web; con el lector nuevo y sin V14 no se guarda ninguna factura.
+- **Próximo paso:** proponer `resumen-diario` (AN-3), el último de la iteración 5. `generar-alertas`, `alertas-de-comprobantes` y `configurar-alertas` están archivados y se recorrieron en Chrome el 2026-12-23. El código está en las ramas `iter-5-alertas` de backend (V13 y V14), ocr y web, sin PR ni publicar. **Al publicar:** backend, comprobar V14 en la base publicada, reconstruir el lector (`docker compose up -d --build` desde `main`) y después la web; con el lector nuevo y sin V14 no se guarda ninguna factura.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -47,7 +47,7 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
-| 2026-12-23 | **`configurar-alertas`: mínimo del umbral, efecto hacia atrás e interruptores de stock y resumen.** | 1) Mínimo 1%; el cambio vale de ahí en adelante; stock y resumen aparecen cuando existan (recomendada). 2) Permitir 0%, cerrar las alertas al desactivar o mostrar los dos interruptores bloqueados. | Pendiente. |
+| 2026-12-23 | **`configurar-alertas`: mínimo del umbral, efecto hacia atrás e interruptores de stock y resumen.** | 1) Mínimo 1%; el cambio vale de ahí en adelante; stock y resumen aparecen cuando existan (recomendada). 2) Permitir 0%, cerrar las alertas al desactivar o mostrar los dos interruptores bloqueados. | Opción 1 (2026-12-23). |
 | 2026-12-22 | **`importar-carta`: platos que ya existen.** | 1) Marcarlos «Ya lo tenés», sin importarlos ni cambiarles el precio (recomendada). 2) Actualizarles el precio. | Opción 1 (2026-12-22). |
 | 2026-12-22 | **`importar-carta`: categoría y platos con varios precios.** | 1) La IA sugiere la categoría y cada precio es un plato (recomendada). 2) Todo en «Otros» y un solo precio por plato. | Opción 1 (2026-12-22). |
 | 2026-12-22 | **`importar-carta`: quién, cuántos archivos y qué se guarda.** | 1) Solo el Dueño, un archivo por vez, y se borra al confirmar o descartar; sin precio también se importa (recomendada). 2) Varias fotos juntas o conservar el archivo. | Opción 1 (2026-12-22). |
@@ -89,7 +89,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 |---|---|---|---|---|
 | 1 | `generar-alertas`: aumento de precio y margen en riesgo, bandeja, contador y roles | CU-26, CU-27, AN-1, AN-2, AN-5 | CP-09, CP-11.4 | Archivado (2026-12-23) |
 | 2 | `alertas-de-comprobantes`: aviso al terminar la lectura o con error; lo genera el lector (CU-09, paso 7), que necesita permiso sobre `ALERTAS` | CU-26, AN-1 | — | Archivado (2026-12-23) |
-| 3 | `configurar-alertas`: umbral y avisos activos | CU-28, AN-4 | CP-09 | Propuesto (2026-12-23), espera el OK |
+| 3 | `configurar-alertas`: umbral y avisos activos | CU-28, AN-4 | CP-09 | Archivado (2026-12-23) |
 | 4 | `resumen-diario`: correo con las críticas nuevas. Necesita Brevo. El backend gratuito se duerme: falta decidir quién lo despierta a las 08:00 | CU-26, AN-3 | — | Pendiente |
 
 La alerta de stock bajo va en la iteración 6, junto con el stock.
@@ -144,7 +144,7 @@ La alerta de stock bajo va en la iteración 6, junto con el stock.
 | AN-1 | Generación de alertas | 5 | En curso | AlertaNuevaTest, AlertasIntegracionTest, RecalculoIntegracionTest, IngredientesIntegracionTest, test_avisos, test_cola | Faltan las de stock (iteración 6) |
 | AN-2 | Bandeja de alertas | 5 | Hecho | AlertasIntegracionTest, alertas.spec, marco.spec, cp-09-alertas.e2e | |
 | AN-3 | Resumen por correo | 5 | Pendiente | | |
-| AN-4 | Configuración | 5 | Pendiente | | |
+| AN-4 | Configuración | 5 | En curso | AlertasIntegracionTest, configurar.spec, cp-09-alertas.e2e | Faltan los interruptores de resumen diario (cambio 4) y de stock (iteración 6) |
 | AN-5 | Alertas por rol | 5 | Hecho | AlertasIntegracionTest, alertas.spec, marco.spec, cp-09-alertas.e2e | |
 | RD-1 | Dashboard | 7 | Pendiente | | |
 | RD-2 | Evolución de costos y márgenes (plan avanzado) | 7 | Pendiente | | |
