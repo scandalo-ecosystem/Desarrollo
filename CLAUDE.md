@@ -62,6 +62,8 @@ Si una de estas decisiones no se puede cumplir (por ejemplo, un límite de memor
 4. Los commits y PR van sin línea de coautoría ni atribución a Claude (nada de `Co-Authored-By`). Cada commit y cada prueba nombran el requisito: `feat(PC): calcula el precio sugerido (PC-3, CP-08.2)`.
 5. Nada está terminado hasta que las pruebas pasan, la app corre y lo viste funcionar en el navegador.
 6. Al terminar la sesión: `docs/ESTADO.md` al día, commits subidos y el usuario avisado.
+7. **Antes de empezar una iteración, revisá los issues abiertos de los cuatro repositorios** (`gh issue list`): resolvé los que correspondan, cerralos desde el PR (`Closes #n`) y anotá en `docs/ESTADO.md` cuáles quedan y por qué. Recién después seguí con la iteración.
+8. **En cada merge, revisá los commits que entran** (`git log origin/main..<rama>`): quién los hizo, qué cambian, que no traigan secretos ni atribución a una IA y que respeten la especificación. Si hay algo de un compañero que no viste, leelo y probalo antes de unirlo.
 
 ## 5. Permisos y avisos al celular
 

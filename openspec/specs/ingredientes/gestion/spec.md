@@ -7,7 +7,7 @@ Insumos de cada negocio con su categoría, su unidad y su costo vigente, que usa
 ## Requirements
 
 ### Requirement: IN-1 Alta y edición de ingredientes
-El sistema SHALL permitir al Dueño y al Encargado dar de alta y modificar ingredientes con nombre (obligatorio, hasta 120 caracteres), categoría (carnes, pescados, lácteos, verduras, huevos, aceites, despensa, bebidas u otros), unidad de medida (kg, g, L, ml o unidad), costo unitario opcional y, en el plan avanzado, stock mínimo y stock deseado. Si no se elige una categoría, SHALL quedar en otros.
+El sistema SHALL permitir al Dueño y al Encargado dar de alta y modificar ingredientes con nombre (obligatorio, hasta 120 caracteres), categoría (de base o propia del negocio), unidad de medida (kg, g, L, ml o unidad), costo unitario opcional y, en el plan avanzado, stock mínimo y stock deseado. Si no se elige una categoría, SHALL quedar en otros.
 
 #### Scenario: Alta con precio
 - **WHEN** el Encargado crea «Queso mozzarella», Lácteos, kg, $ 6.330
@@ -39,6 +39,23 @@ El sistema SHALL permitir al Dueño y al Encargado dar de alta y modificar ingre
 #### Scenario: Stock en el plan básico
 - **WHEN** en el plan básico llega una solicitud con stock mínimo o deseado
 - **THEN** el sistema responde 403 y la pantalla no muestra esos campos
+
+#### Scenario: Categorías de base
+- **WHEN** se abre la lista de categorías
+- **THEN** ofrece Carnes, Pescados y mariscos, Fiambres, Lácteos, Huevos, Frutas y verduras, Harinas y pastas, Especias y condimentos, Aceites, Almacén, Bebidas, las propias del negocio y Otros
+
+#### Scenario: Categoría propia
+- **WHEN** se elige «Nueva categoría…» y se escribe «Frutos secos»
+- **THEN** el insumo queda en esa categoría y el negocio la puede volver a elegir y filtrar
+- **AND** otro negocio no la ve
+
+#### Scenario: Categoría que ya existe
+- **WHEN** se escribe «FRUTOS SECOS» o «especias y CONDIMENTOS»
+- **THEN** se usa la que ya existe, sin distinguir mayúsculas ni acentos
+
+#### Scenario: Categoría inválida
+- **WHEN** el nombre está vacío o pasa los 40 caracteres
+- **THEN** no se guarda y se ve «Escribí el nombre de la categoría.» o «El nombre de la categoría puede tener hasta 40 caracteres.»
 
 ### Requirement: IN-1 Eliminación de ingredientes
 El sistema SHALL permitir eliminar un ingrediente que no esté en ningún plato ni tenga compras registradas. Si está en algún plato, SHALL avisar en cuáles.
