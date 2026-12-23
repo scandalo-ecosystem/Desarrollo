@@ -1,13 +1,13 @@
 ## 1. Backend
 
-- [ ] 1.1 Migración V15 y consulta de destinatarios y alertas, con pruebas de rol, preferencias, varios negocios, resueltas y otro negocio (AN-3, AN-5, CP-12).
-- [ ] 1.2 Tarea programada: hora argentina, una vez por día, dos servidores a la vez, falla y reintento, tope diario; pruebas con reloj fijo.
-- [ ] 1.3 `CanalCorreo` y `CorreoBrevo`, con textos escapados y sin direcciones en el registro; pruebas con servidor simulado.
-- [ ] 1.4 `resumen` en `GET` y `PUT /alertas/configuracion` (AN-4).
+- [x] 1.1 Migración V15 y consulta de destinatarios y alertas, con pruebas de rol, preferencias, varios negocios, resueltas y otro negocio (AN-3, AN-5, CP-12).
+- [x] 1.2 Tarea programada: hora argentina, una vez por día, dos servidores a la vez, falla y reintento, tope diario; pruebas con reloj fijo.
+- [x] 1.3 `CanalCorreo` y `CorreoBrevo`, con textos escapados y sin direcciones en el registro; pruebas con servidor simulado.
+- [x] 1.4 `resumen` en `GET` y `PUT /alertas/configuracion` (AN-4).
 
 ## 2. Pantallas (web)
 
-- [ ] 2.1 Interruptor «Resumen diario por correo» en «Configurar alertas»; Vitest y Playwright en computadora y 360 px.
+- [x] 2.1 Interruptor «Resumen diario por correo» en «Configurar alertas»; Vitest y Playwright en computadora y 360 px.
 
 ## 3. Servicios
 
