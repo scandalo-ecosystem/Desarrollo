@@ -5,9 +5,9 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** la **4, Platos y costeo (PC)**. La 3 está publicada como `v0.3.0` (2026-12-22).
-- **Último paso hecho:** `importar-carta` terminado y archivado (2026-12-22): los 5 cambios de la iteración 4 están hechos. Pruebas verdes: 559 de backend, 114 del lector, 281 de web y 168 de punta a punta (6 de WebKit fallaron con la PC cargada y pasaron al repetirlas; Firefox lo cubre el CI). Recorrido en local con backend, OCR e IA reales, una carta ficticia de dos columnas, en claro, en oscuro y a 360 px; Storage y el ingreso fueron simulados. **No está publicado:** la iteración 4 se publica completa. **Al publicar:** medir en la nube el recálculo de 200 platos (0,5 s en local) y probar la importación con el Storage real.
-- **Modo oscuro:** lo sumó Julián en la web (scandalo-web, PR 18, 2026-12-22). Ya está en `iter-4-platos`, con Menú y el escandallo pasados a los colores del tema y el encabezado del celular corregido (el PR se unió con 5 pruebas de celular en rojo: el botón nuevo no entraba). **No está publicado:** Vercel bloqueó el despliegue de `main` porque el autor del commit no tiene acceso al equipo (`TEAM_ACCESS_REQUIRED`).
-- **Próximo paso:** publicar la iteración 4 como `v0.4.0`, con el visto bueno del usuario para unir a `main`. Orden: backend, lector (`docker compose up -d --build` en `scandalo-ocr`, rama `iter-4-platos`), web y este repositorio. Si la web sale antes que el lector, las cartas quedan «leyendo».
+- **Último paso hecho:** iteración 4 publicada (2026-12-22): backend (PR 12, migración V11 aplicada), lector (PR 5, contenedor reconstruido desde `main`) y web (PR 25, desplegada en Vercel). CI verde en los tres. Recálculo de 200 platos con 10 insumos: 1,6 a 1,8 s en la PC con las condiciones de Render (0,1 CPU, 512 MB y 120 ms de red hasta la base); no se midió en la nube, porque hay que cargar 200 platos de prueba en la base del equipo.
+- **Modo oscuro:** lo sumó Julián en la web (scandalo-web, PR 18, 2026-12-22) y salió con la iteración 4. Vercel rechaza el despliegue de `main` si el autor del último commit no tiene acceso al equipo (`TEAM_ACCESS_REQUIRED`): falta resolverlo para que un compañero pueda publicar.
+- **Próximo paso:** probar la importación de la carta en la web publicada, con el Storage real (el usuario tiene que ingresar). Con eso, unir este repositorio, etiquetar `v0.4.0` y planificar la iteración 5.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -17,7 +17,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 - Tablas `platos`, `plato_items` e `historial_costos_plato` (V3) y bucket privado `platos`. El paquete `pc` del backend está vacío y la ruta `menu` de la web muestra «próximamente».
 - `Unidad` (conversión), `ServicioCostos` (único lugar por donde cambia un precio: `ajustar`, `registrarCompra` y `anularCompra`), `Porcentajes`, y la rosca compartida `marco/rosca.ts` para «Composición del costo».
 - El recálculo va por evento de Spring (Observador). Es `CostosCambiados`: lo publica `ServicioCostos` una vez por operación, dentro de la misma transacción, y lo escucha `ServicioRecalculo`; las alertas (iteración 5) se suman ahí. RNF: 200 platos en menos de 5 s.
-- `TAREAS_OCR` ya acepta el tipo `MENU`, y el lector lo lee desde la rama `iter-4-platos`; el publicado todavía toma solo `COMPROBANTE`.
+- `TAREAS_OCR` ya acepta el tipo `MENU`, y el lector lo lee (publicado el 2026-12-22).
 
 **Pendientes que no frenan la iteración 4**
 - Probar en un teléfono físico, y la carga a mano (ID-4) en la web publicada.
@@ -100,6 +100,7 @@ CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al lleg
 | 1 | 2026-12-21 | 2026-12-22 | `scandalo-backend` 7, `scandalo-web` 7 y `Desarrollo` 2 | `v0.1.0` | Seguridad y cuentas: registro, ingreso con correo y con Google, negocio, roles, plan y perfil. Después se sumó el acceso de desarrolladores a la versión de prueba |
 | 2 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 10, `scandalo-web` 10 y `Desarrollo` 4 | `v0.2.0` | Insumos con costo vigente, historial de precios con variación de 30 días y proveedores con sus insumos |
 | 3 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 11, `scandalo-ocr` 4, `scandalo-web` 11 y `Desarrollo` 5 | `v0.3.0` | Facturas y remitos: carga, lectura automática, revisión, carga a mano, detalle, anulación y gasto del mes |
+| 4 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 12, `scandalo-ocr` 5, `scandalo-web` 25 y `Desarrollo` | `v0.4.0` | Platos y costeo: escandallo, precio de carta, recálculo, recetas para el Cocinero e importación de la carta |
 
 ## Matriz de trazabilidad (42 requisitos funcionales)
 
