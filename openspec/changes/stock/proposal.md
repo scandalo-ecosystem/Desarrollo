@@ -23,7 +23,7 @@ Solo en el plan avanzado:
    - **B:** sumar siempre y corregir a mano con un recuento.
 3. **El stock puede quedar en negativo.** Pasa al anular una compra que ya se usó. Se permite y se muestra en rojo: impedirlo no dejaría anular una factura mal cargada. Se corrige con un recuento (próximo cambio).
 4. **Plan básico.** Las compras no mueven el stock. Si el negocio venía del avanzado, el stock y sus movimientos quedan para consulta, con la fecha del último, y las alertas de stock abiertas se cierran. Anular una compra que había sumado stock sí lo descuenta.
-5. **El Cocinero ve cuánto hay**, sin precios ni comprobantes: lo necesita para registrar mermas (Dominio, tabla 6.1). No recibe la alerta, como ya está definido para las demás.
+5. **El Cocinero ve cuánto hay**, sin precios ni comprobantes: lo necesita para registrar mermas (Dominio, tabla de permisos por rol). No recibe la alerta, como ya está definido para las demás.
 
 **Queda afuera:** mermas y recuentos (`ajustes-y-mermas`), ventas (`ventas-del-dia`) y el botón «Armar pedido» de la alerta (`armar-y-enviar-pedidos`); hasta entonces dice «Ver insumo». Tampoco el texto «Lácteos del Sur reparte el jueves» de Figma 13: no hay ninguna columna con los días de reparto.
 
