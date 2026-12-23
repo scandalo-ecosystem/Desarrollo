@@ -16,7 +16,7 @@
 - **Las correcciones son movimientos `SALIDA_VENTA` con cantidad positiva** y la misma `venta_id`. No se borra ni se modifica ningún movimiento (RNF-12), y no hace falta un tipo nuevo.
 - **Cantidad por unidad:** cantidad bruta ÷ porciones de la receta, convertida a la unidad del insumo (IN-7). Se multiplica antes de dividir y se redondea al final a 3 decimales, una vez por insumo y venta.
 - **Total visto:** cada plato viaja con el total que veía el usuario. Si otro lo cambió, 409 con el vigente y no se guarda nada. Un doble envío no descuenta dos veces.
-- **Todo o nada:** una solicitud trae solo los platos que cambiaron y se guarda en una transacción, en bloque. Primero se bloquean los insumos, en `ORDEN_DE_BLOQUEO`, y después las ventas.
+- **Todo o nada:** una solicitud trae solo los platos que cambiaron y se guarda en una transacción, en bloque. Primero se bloquean los insumos, en `ORDEN_DE_BLOQUEO`, y después los platos, que ordenan las cargas de un mismo plato. Si en el medio una receta sumó un insumo, 409 y se guarda de nuevo.
 - **Lugar en el código:** el caso de uso es de Ingredientes (tabla de módulos), pero necesita las recetas. Para no crear una dependencia circular, el servicio va en Platos y usa `ServicioStock`; la ruta es la de Arquitectura.
 - **La fecha se controla en la hora de Argentina**, como el resto del sistema: ni futura ni de más de 7 días. El movimiento lleva la hora real de carga, para que la lista siga ordenada por su stock resultante.
 - **Platos que se ofrecen:** los activos, y los inactivos que ya tengan ventas ese día, para poder corregirlas.
