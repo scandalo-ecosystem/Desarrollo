@@ -5,9 +5,9 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** la **4, Platos y costeo (PC)**. La 3 está publicada como `v0.3.0` (2026-12-22).
-- **Último paso hecho:** `recalcular-platos` terminado y archivado (2026-12-22). Pruebas verdes (540 de backend, 256 de web y 156 de punta a punta; Firefox lo cubre el CI) y recorrido en Chrome: con una factura de carne a $ 9.000 la milanesa pasó de $ 3.820 a $ 3.940, y al anularla volvió a $ 3.820. 200 platos de 10 ingredientes: 0,5 s en local; falta medirlo en la nube al publicar. No está publicado: la iteración 4 sale completa.
+- **Último paso hecho:** `consultar-recetas` terminado y archivado (2026-12-22). Pruebas verdes (543 de backend, 266 de web y 159 de punta a punta; dos de Google fallaron en WebKit con la PC cargada y pasaron 15 de 15 al repetirlas; Firefox lo cubre el CI). Recorrido en Chrome con el rol Cocinero puesto a mano en la base local, en claro, en oscuro y a 360 px; el rol ya volvió a Dueño. No está publicado: la iteración 4 se publica completa. **Al publicar, falta medir en la nube el recálculo de 200 platos** (0,5 s en local).
 - **Modo oscuro:** lo sumó Julián en la web (scandalo-web, PR 18, 2026-12-22). Ya está en `iter-4-platos`, con Menú y el escandallo pasados a los colores del tema y el encabezado del celular corregido (el PR se unió con 5 pruebas de celular en rojo: el botón nuevo no entraba). **No está publicado:** Vercel bloqueó el despliegue de `main` porque el autor del commit no tiene acceso al equipo (`TEAM_ACCESS_REQUIRED`).
-- **Próximo paso:** la propuesta del cambio 4, `consultar-recetas`, está escrita y validada. Falta el visto bueno del usuario a sus consultas; después se construye.
+- **Próximo paso:** proponer el cambio 5 y último, `importar-carta` (la carta desde una foto o un PDF).
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -45,9 +45,9 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
-| 2026-12-22 | **`consultar-recetas`: qué platos ve el Cocinero.** | 1) Solo los activos; los que no tienen receta, con «Sin receta» (recomendada). 2) Todos, también los inactivos. | Pendiente. |
-| 2026-12-22 | **`consultar-recetas`: merma en la receta del Cocinero.** | 1) Mostrar también la cantidad limpia (recomendada). 2) Solo la cantidad que se toma. | Pendiente. |
-| 2026-12-22 | **`consultar-recetas`: orden de los insumos.** | 1) Alfabético, para no revelar cuál cuesta más (recomendada). 2) Por peso en el costo, como el escandallo. | Pendiente. |
+| 2026-12-22 | **`consultar-recetas`: qué platos ve el Cocinero.** | 1) Solo los activos; los que no tienen receta, con «Sin receta» (recomendada). 2) Todos, también los inactivos. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`consultar-recetas`: merma en la receta del Cocinero.** | 1) Mostrar también la cantidad limpia (recomendada). 2) Solo la cantidad que se toma. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`consultar-recetas`: orden de los insumos.** | 1) Alfabético, para no revelar cuál cuesta más (recomendada). 2) Por peso en el costo, como el escandallo. | Opción 1 (2026-12-22). |
 | 2026-12-22 | **Los cambios de un compañero no se publican solos en Vercel** (bloquea por el autor del último commit). | 1) Sus PR a `main` los une el usuario (recomendada; hay que comprobar que alcance). 2) Invitar al compañero al equipo de Vercel: puede pedir un plan pago. | Pendiente. |
 | 2026-12-22 | **`recalcular-platos`: si falla el recálculo de los platos.** | 1) Todo o nada: tampoco cambia el precio (recomendada). 2) El precio cambia y los platos se recalculan después. | Opción 1 (2026-12-22). |
 | 2026-12-22 | **`recalcular-platos`: qué compara la variación de 30 días del costo de un plato.** | 1) El costo de hoy con el de hace 30 días, por cualquier motivo, como en Insumos (recomendada). 2) Solo los cambios por precio, sin los de la receta. | Opción 1 (2026-12-22). |
@@ -84,7 +84,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 1 | `armar-escandallo`: platos, receta, costo y precio sugerido, foto y duplicado | CU-21, PC-1, PC-2, PC-3, IN-7 | CP-07, CP-08.1, 08.2, 08.5 y 08.6 | Hecho, archivado |
 | 2 | `fijar-precio-de-carta`: simulador, margen real, food cost y platos con menor y mayor margen | CU-23, PC-5 | CP-08.3, CP-08.4 | Hecho, archivado |
 | 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Hecho (2026-12-22) |
-| 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 | Propuesto, espera el visto bueno |
+| 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 | Hecho (2026-12-22) |
 | 5 | `importar-carta`: lectura del menú con revisión | CU-24, PC-6 | — | Pendiente |
 
 CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al llegar al cambio 5.
@@ -134,7 +134,7 @@ CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al lleg
 | PC-4 | Recálculo automático | 4 | Hecho | RecalculoIntegracionTest, revisar.spec, detalle.spec, escandallo.spec, cp-05-revisar.e2e, cp-06-anular.e2e, cu-21-platos.e2e | Las alertas de margen son de la iteración 5 |
 | PC-5 | Fijación del precio de carta | 4 | Hecho | MargenTest (CP-08.3 y 08.4), PlatosIntegracionTest, `cu-21-platos.e2e.ts` | |
 | PC-6 | Importar la carta desde un menú | 4 | Pendiente | | |
-| PC-7 | Consulta de recetas | 4 | Pendiente | | |
+| PC-7 | Consulta de recetas | 4 | Hecho | PlatosIntegracionTest (CP-11.1, CP-11.2), receta.spec, menu.spec, cu-21-platos.e2e | Usable cuando se pueda invitar a un Cocinero (SG-6, iteración 6) |
 | AN-1 | Generación de alertas | 5 | Pendiente | | |
 | AN-2 | Bandeja de alertas | 5 | Pendiente | | |
 | AN-3 | Resumen por correo | 5 | Pendiente | | |
