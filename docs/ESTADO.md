@@ -4,12 +4,12 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** ninguna. La **5, Alertas y notificaciones (AN)**, se publicó el 2026-12-23 (`v0.5.0`). Sigue la **6**.
+- **Iteración en curso:** la **6, Plan avanzado** (ramas `iter-6-plan-avanzado` en `scandalo-web` y Desarrollo). La 5 se publicó el 2026-12-23 (`v0.5.0`).
 - **Último paso hecho:** publicación de la iteración 5 (2026-12-23): backend PR 14 (V13, V14 y V15 aplicadas en la base publicada), lector reconstruido desde `main` (ocr PR 7), web PR 27 y Desarrollo PR 9. Las alertas se recorrieron en la web publicada: aviso de aumento, contador del menú, platos afectados y configuración.
-- **Issues de GitHub (revisados el 2026-12-22, solo hay en `scandalo-web`):** resueltos 14, 15, 16, 17, 19, 20, 21 y 24. Quedan abiertos el **22** (falta que el equipo redacte los Términos y la Privacidad; el consentimiento al registrarse y las páginas ya están) y el **23** (compartir un negocio entre usuarios: es SG-6, iteración 6, y necesita Brevo para las invitaciones).
+- **Issues de GitHub (revisados el 2026-12-23, solo hay en `scandalo-web`):** el **28** (logo en modo oscuro) está resuelto en la rama de la iteración 6 y se cierra con su PR. Quedan abiertos el **22** (falta que el equipo redacte los Términos y la Privacidad; hay que nombrar a Brevo por el resumen diario y las invitaciones) y el **23** (compartir un negocio: es el cambio 1 de la iteración 6).
 - **Accesos del equipo (2026-12-22):** los seis integrantes son administradores de los cuatro repositorios. Supabase: invitados los otros cinco con el rol Developer; cada uno tiene que aceptar el correo. **Render y Vercel no admiten miembros en el plan gratuito.** No hace falta entrar para publicar el backend: Render publica solo lo que se une a `main`. En la web, Vercel puede rechazar el despliegue si el último commit de `main` es de un compañero (`TEAM_ACCESS_REQUIRED`): por ahora el merge lo hace el usuario.
 - **Página pública:** faltan los datos de contacto y las redes, que tiene que dar el equipo.
-- **Próximo paso:** 1) comprobar el primer resumen diario enviado desde Render, el 2026-12-24 a las 08:00, en un teléfono y con su botón. Para que salga, quedó una alerta crítica de prueba **sin resolver** en NachoTest («Arroz largo fino aumentó 21,6%»); 2) después, volver el arroz a $ 1.850 y marcar la alerta como resuelta; 3) revisar los issues y proponer la iteración 6 (stock, usuarios y reportes, según `METODOLOGIA.md`). Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
+- **Próximo paso:** 1) comprobar el primer resumen diario enviado desde Render, el 2026-12-24 a las 08:00, en un teléfono y con su botón. Para que salga, quedó una alerta crítica de prueba **sin resolver** en NachoTest («Arroz largo fino aumentó 21,6%»); 2) después, volver el arroz a $ 1.850 y marcar la alerta como resuelta; 3) construir `usuarios-del-negocio` cuando el usuario apruebe la propuesta. Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -47,6 +47,7 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-23 | **`usuarios-del-negocio`: límite, correo invitado, segundo Dueño, corte del acceso y correos de verificación.** | 1) Las pendientes cuentan en los 5; solo acepta el correo invitado; se puede nombrar otro Dueño; quitar el acceso vale en el momento; correos de verificación por Brevo (recomendada). 2) Lo mismo, con los correos de verificación para después: solo aceptan quienes entren con Google o ya tengan cuenta. | |
 | 2026-12-23 | **`resumen-diario`: quién despierta al backend a las 08:00.** | 1) Una tarea programada en Supabase que llama a `/estado`, gratis y sin otra cuenta (recomendada). 2) Un servicio externo. 3) Nadie: sale con la primera visita del día. | Opción 1 (2026-12-23). |
 | 2026-12-23 | **`resumen-diario`: contenido, columna y remitente.** | 1) Un correo por persona, sin precios, solo si hay críticas nuevas; columna `USUARIOS.resumen_enviado_at`; sin dominio propio por ahora (recomendada). 2) Comprar un dominio para que no cambie el remitente. | Opción 1 (2026-12-23). |
 | 2026-12-23 | **`configurar-alertas`: mínimo del umbral, efecto hacia atrás e interruptores de stock y resumen.** | 1) Mínimo 1%; el cambio vale de ahí en adelante; stock y resumen aparecen cuando existan (recomendada). 2) Permitir 0%, cerrar las alertas al desactivar o mostrar los dos interruptores bloqueados. | Opción 1 (2026-12-23). |
@@ -85,16 +86,17 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de cada cambio (requisitos, escenarios y tareas) está en `openspec/changes/`; acá no se repite.
 
-**Iteración 5: Alertas y notificaciones.** Issues revisados el 2026-12-23: siguen abiertos el 22 y el 23, sin novedades. Cada cambio se propone cuando el anterior está terminado.
+**Iteración 6: Plan avanzado.** Issues revisados el 2026-12-23. Cada cambio se propone cuando el anterior está terminado.
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | `generar-alertas`: aumento de precio y margen en riesgo, bandeja, contador y roles | CU-26, CU-27, AN-1, AN-2, AN-5 | CP-09, CP-11.4 | Archivado (2026-12-23) |
-| 2 | `alertas-de-comprobantes`: aviso al terminar la lectura o con error; lo genera el lector (CU-09, paso 7), que necesita permiso sobre `ALERTAS` | CU-26, AN-1 | — | Archivado (2026-12-23) |
-| 3 | `configurar-alertas`: umbral y avisos activos | CU-28, AN-4 | CP-09 | Archivado (2026-12-23) |
-| 4 | `resumen-diario`: correo con las críticas nuevas. | CU-26, AN-3 | — | Archivado (2026-12-23) |
-
-La alerta de stock bajo va en la iteración 6, junto con el stock.
+| 1 | `usuarios-del-negocio`: invitaciones, roles y accesos (issue 23) | CU-05, SG-6 | CP-12 | Propuesta, espera el OK |
+| 2 | `configurar-negocio`: datos, plan y eliminar el negocio | SG-7, SG-8 | CP-11.3 | Pendiente |
+| 3 | `stock`: stock actual, mínimo y deseado, entrada por compra, reversión y alerta de stock bajo | IN-4, AN-1, AN-4, ID-5 | CP-05.1, CP-06.1 | Pendiente |
+| 4 | `ajustes-y-mermas`: pérdidas y recuentos, también del Cocinero | CU-20, IN-6 | — | Pendiente |
+| 5 | `ventas-del-dia`: unidades vendidas y salida de stock | CU-19, IN-5 | — | Pendiente |
+| 6 | `armar-y-enviar-pedidos`: pedido sugerido, WhatsApp y correo | CU-14, CU-15, PP-3, PP-4 | CP-10 | Pendiente |
+| 7 | `recibir-pedidos`: recepción con el comprobante y diferencias | CU-16, PP-5 | — | Pendiente |
 
 ## Historial de iteraciones
 
