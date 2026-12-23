@@ -4,12 +4,12 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** ninguna. La **5, Alertas y notificaciones (AN)**, se publicó el 2026-12-23 (`v0.5.0`). Sigue la **6**.
-- **Último paso hecho:** publicación de la iteración 5 (2026-12-23): backend PR 14 (V13, V14 y V15 aplicadas en la base publicada), lector reconstruido desde `main` (ocr PR 7), web PR 27 y Desarrollo PR 9.
-- **Issues de GitHub (revisados el 2026-12-22, solo hay en `scandalo-web`):** resueltos 14, 15, 16, 17, 19, 20, 21 y 24. Quedan abiertos el **22** (falta que el equipo redacte los Términos y la Privacidad; el consentimiento al registrarse y las páginas ya están) y el **23** (compartir un negocio entre usuarios: es SG-6, iteración 6, y necesita Brevo para las invitaciones).
+- **Iteración en curso:** ninguna. La **6, Plan avanzado**, se publicó el 2026-12-23 (`v0.6.0`). Sigue la **7, Reportes y dashboard**, según `docs/METODOLOGIA.md`, con el OK del usuario.
+- **Último paso hecho:** publicación de la iteración 6 (2026-12-23): backend PR 15 (V16 y V17 aplicadas en la base publicada), web PR 29, ocr PR 8 (solo pruebas; el lector no se reconstruyó) y Desarrollo PR 10. Comprobado en la versión publicada: el servidor responde, las rutas nuevas piden sesión y el logo sale sin recuadro en modo oscuro. **Falta** recorrer las funciones nuevas con una cuenta ingresada.
+- **Issues de GitHub (revisados el 2026-12-23, solo hay en `scandalo-web`):** el **28** (logo en modo oscuro) y el **23** (compartir un negocio) se cerraron con el PR 29. Queda abierto el **22**: falta que el equipo redacte los Términos y la Privacidad; hay que nombrar a Brevo por el resumen diario, las invitaciones y los pedidos.
 - **Accesos del equipo (2026-12-22):** los seis integrantes son administradores de los cuatro repositorios. Supabase: invitados los otros cinco con el rol Developer; cada uno tiene que aceptar el correo. **Render y Vercel no admiten miembros en el plan gratuito.** No hace falta entrar para publicar el backend: Render publica solo lo que se une a `main`. En la web, Vercel puede rechazar el despliegue si el último commit de `main` es de un compañero (`TEAM_ACCESS_REQUIRED`): por ahora el merge lo hace el usuario.
 - **Página pública:** faltan los datos de contacto y las redes, que tiene que dar el equipo.
-- **Próximo paso:** 1) recorrer las alertas en la web publicada con el usuario ingresado; 2) comprobar el primer resumen diario enviado desde Render, a partir del 2026-12-24 a las 08:00 (solo sale si hay críticas nuevas), en un teléfono y con su botón; 3) revisar los issues y proponer la iteración 6 (stock, usuarios y reportes, según `METODOLOGIA.md`). Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
+- **Próximo paso:** 1) comprobar el primer resumen diario enviado desde Render, el 2026-12-24 a las 08:00, en un teléfono y con su botón. Para que salga, quedó una alerta crítica de prueba **sin resolver** en NachoTest («Arroz largo fino aumentó 21,6%»); 2) después, volver el arroz a $ 1.850 y marcar la alerta como resuelta; 3) con el OK del usuario, empezar la iteración 7, que no depende de los dos primeros. Mientras la web pida el acceso de desarrolladores, los invitados a un negocio tienen que estar en la lista de desarrolladores. Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -47,6 +47,13 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-23 | **`armar-y-enviar-pedidos`: pedido de WhatsApp que no se mandó, respuesta del proveedor, insumo sin stock deseado, borradores y tope de correos.** | 1) «No lo mandé» vuelve el pedido a Borrador; la respuesta va al correo de quien lo envió; se sugiere hasta el mínimo; el borrador se cambia y se elimina, el enviado no; hasta 20 pedidos por correo por día y negocio (recomendada). 2) Queda Enviado sin vuelta atrás; «No respondas a este mensaje»; cantidad vacía; los borradores no se eliminan; sin tope. | Aprobada la 1 (2026-12-23). |
+| 2026-12-23 | **`recibir-pedidos`: a qué pedido corresponde el comprobante, entregas incompletas, anulación y pedidos que no llegan.** | 1) Se pregunta en la revisión, con sugerencia; el primer comprobante completa el pedido y muestra lo que faltó; anular lo devuelve a Enviado; a los 30 días deja de avisar (recomendada). 2) Se vincula solo; sigue abierto hasta que llegue todo; queda Recibido; se ofrece siempre. | Aprobada la 1 (2026-12-23). |
+| 2026-12-23 | **`ventas-del-dia`: dónde se carga, total del día, días anteriores, insumos sin registrar y platos sin receta.** | 1) Botón en Menú; se anota el total del día y se puede corregir (la migración V17 permite 0 en `VENTAS.cantidad`, que hoy exige más de cero); hasta 7 días atrás; los insumos sin registrar no se descuentan; un plato sin receta se anota con aviso (recomendada). 2) Botón en Insumos, sumar cada carga sin corregir ni cambiar la base, solo hoy, descontar igual o no dejar anotar. | Opción 1 en los cinco puntos (2026-12-23). |
+| 2026-12-23 | **`ajustes-y-mermas`: dónde se registra, motivos, merma mayor que el stock y errores.** | 1) Menú de cada insumo, de a uno; motivo de lista en la merma y opcional en el recuento; avisar y permitir el negativo; corregir con un recuento (recomendada). 2) Pantalla para varios insumos, motivo siempre obligatorio, impedir el negativo o poder anular la merma. | Opción 1 en los cuatro puntos (2026-12-23). |
+| 2026-12-23 | **`stock`: con cuánto arranca, factura y remito de la misma compra, negativo, plan básico y Cocinero.** | 1) «Sin registrar» hasta cargar el stock actual o comprar; preguntar si la mercadería ya entró; permitir negativo; en básico, solo consulta; el Cocinero ve cantidades (recomendada). 2) Arrancar en 0 y sumar siempre los dos comprobantes. | Opción 1 en los cinco puntos (2026-12-23). |
+| 2026-12-23 | **`configurar-negocio`: personas al pasar al básico, pago, moneda, eliminación y descarga.** | 1) Al pasar al básico queda solo quien hizo el cambio; el plan cambia sin controlar el pago; la moneda no convierte montos; eliminar es definitivo; antes se puede bajar un ZIP con planillas (recomendada). 2) Accesos en pausa, o descarga recién en la iteración 7. | Opción 1 en los cinco puntos (2026-12-23). |
+| 2026-12-23 | **`usuarios-del-negocio`: límite, correo invitado, segundo Dueño, corte del acceso y correos de verificación.** | 1) Las pendientes cuentan en los 5; solo acepta el correo invitado; se puede nombrar otro Dueño; quitar el acceso vale en el momento; correos de verificación por Brevo (recomendada). 2) Lo mismo, con los correos de verificación para después: solo aceptan quienes entren con Google o ya tengan cuenta. |  Opción 1 (2026-12-23) |
 | 2026-12-23 | **`resumen-diario`: quién despierta al backend a las 08:00.** | 1) Una tarea programada en Supabase que llama a `/estado`, gratis y sin otra cuenta (recomendada). 2) Un servicio externo. 3) Nadie: sale con la primera visita del día. | Opción 1 (2026-12-23). |
 | 2026-12-23 | **`resumen-diario`: contenido, columna y remitente.** | 1) Un correo por persona, sin precios, solo si hay críticas nuevas; columna `USUARIOS.resumen_enviado_at`; sin dominio propio por ahora (recomendada). 2) Comprar un dominio para que no cambie el remitente. | Opción 1 (2026-12-23). |
 | 2026-12-23 | **`configurar-alertas`: mínimo del umbral, efecto hacia atrás e interruptores de stock y resumen.** | 1) Mínimo 1%; el cambio vale de ahí en adelante; stock y resumen aparecen cuando existan (recomendada). 2) Permitir 0%, cerrar las alertas al desactivar o mostrar los dos interruptores bloqueados. | Opción 1 (2026-12-23). |
@@ -85,16 +92,17 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de cada cambio (requisitos, escenarios y tareas) está en `openspec/changes/`; acá no se repite.
 
-**Iteración 5: Alertas y notificaciones.** Issues revisados el 2026-12-23: siguen abiertos el 22 y el 23, sin novedades. Cada cambio se propone cuando el anterior está terminado.
+**Iteración 6: Plan avanzado.** Issues revisados el 2026-12-23. Cada cambio se propone cuando el anterior está terminado.
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | `generar-alertas`: aumento de precio y margen en riesgo, bandeja, contador y roles | CU-26, CU-27, AN-1, AN-2, AN-5 | CP-09, CP-11.4 | Archivado (2026-12-23) |
-| 2 | `alertas-de-comprobantes`: aviso al terminar la lectura o con error; lo genera el lector (CU-09, paso 7), que necesita permiso sobre `ALERTAS` | CU-26, AN-1 | — | Archivado (2026-12-23) |
-| 3 | `configurar-alertas`: umbral y avisos activos | CU-28, AN-4 | CP-09 | Archivado (2026-12-23) |
-| 4 | `resumen-diario`: correo con las críticas nuevas. | CU-26, AN-3 | — | Archivado (2026-12-23) |
-
-La alerta de stock bajo va en la iteración 6, junto con el stock.
+| 1 | `usuarios-del-negocio`: invitaciones, roles y accesos (issue 23) | CU-05, SG-6 | CP-12 | Publicado (2026-12-23) |
+| 2 | `configurar-negocio`: datos, plan y eliminar el negocio | SG-7, SG-8 | CP-11.3 | Publicado (2026-12-23) |
+| 3 | `stock`: stock actual, mínimo y deseado, entrada por compra, reversión y alerta de stock bajo | IN-4, AN-1, AN-4, ID-3, ID-5 | CP-05.1, CP-06.1 | Publicado (2026-12-23) |
+| 4 | `ajustes-y-mermas`: pérdidas y recuentos, también del Cocinero | CU-20, IN-6 | — | Publicado (2026-12-23) |
+| 5 | `ventas-del-dia`: unidades vendidas y salida de stock | CU-19, IN-5 | — | Publicado (2026-12-23) |
+| 6 | `armar-y-enviar-pedidos`: pedido sugerido, WhatsApp y correo | CU-14, CU-15, PP-3, PP-4 | CP-10 | Publicado (2026-12-23); correo real recibido |
+| 7 | `recibir-pedidos`: recepción con el comprobante y diferencias | CU-16, PP-5 | — | Publicado (2026-12-23) |
 
 ## Historial de iteraciones
 
@@ -105,6 +113,8 @@ La alerta de stock bajo va en la iteración 6, junto con el stock.
 | 2 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 10, `scandalo-web` 10 y `Desarrollo` 4 | `v0.2.0` | Insumos con costo vigente, historial de precios con variación de 30 días y proveedores con sus insumos |
 | 3 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 11, `scandalo-ocr` 4, `scandalo-web` 11 y `Desarrollo` 5 | `v0.3.0` | Facturas y remitos: carga, lectura automática, revisión, carga a mano, detalle, anulación y gasto del mes |
 | 4 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 12, `scandalo-ocr` 5, `scandalo-web` 25 y `Desarrollo` 7 | `v0.4.0` | Platos y costeo: escandallo, precio de carta, recálculo, recetas para el Cocinero e importación de la carta |
+| 5 | 2026-12-23 | 2026-12-23 | `scandalo-backend` 14, `scandalo-ocr` 7, `scandalo-web` 27 y `Desarrollo` 9 | `v0.5.0` | Alertas y notificaciones: bandeja, configuración, avisos de comprobantes y resumen diario por correo |
+| 6 | 2026-12-23 | 2026-12-23 | `scandalo-backend` 15, `scandalo-web` 29, `scandalo-ocr` 8 y `Desarrollo` 10 | `v0.6.0` | Plan avanzado: usuarios e invitaciones, configuración del negocio, stock, mermas y recuentos, ventas del día y pedidos a proveedores con su recepción |
 
 ## Matriz de trazabilidad (42 requisitos funcionales)
 
@@ -115,26 +125,26 @@ La alerta de stock bajo va en la iteración 6, junto con el stock.
 | SG-3 | Inicio de sesión | 1 | Hecho | google.spec, cp-02-google.e2e, sin-servicio.e2e, RegistroIntentosTest, ServicioSesionTest, SesionControllerTest, ValidacionTokenTest, cp-01-ingreso.e2e | |
 | SG-4 | Recuperación de contraseña | 1 | Hecho | ServicioRecuperacionTest, RecuperacionControllerTest, ClienteAuthSupabaseTest, recuperar.spec, nueva-contrasena.spec, cu-03-recuperar-contrasena.e2e | |
 | SG-5 | Selección de negocio | 1 | Hecho | NegocioActivoTest, servicio-negocios.spec, elegir-negocio.spec, marco.spec, cp-01-7-elegir-negocio.e2e | |
-| SG-6 | Usuarios del negocio (plan avanzado) | 6 | Pendiente | | |
-| SG-7 | Perfil y baja de la cuenta | 1 | Hecho | ServicioPerfilTest, AdministradorCuentasSupabaseTest, PerfilIntegracionTest, perfil.spec, cu-06-perfil.e2e | Falta «eliminar el negocio» (iteración 6) |
-| SG-8 | Plan del negocio | 1 | En curso (control de plan hecho; ver y cambiar el plan en la iteración 6) | NegocioActivoTest, plan-avanzado.spec | |
+| SG-6 | Usuarios del negocio (plan avanzado) | 6 | Hecho | EquipoIntegracionTest (CU-05, CP-11.3, CP-12), CorreoInvitacionTest, usuarios.spec, invitacion.spec, cu-05-usuarios.e2e | El límite de 5 cuenta las invitaciones pendientes |
+| SG-7 | Perfil y baja de la cuenta | 1 | Hecho | ServicioPerfilTest, AdministradorCuentasSupabaseTest, PerfilIntegracionTest, ConfiguracionNegocioIntegracionTest, CsvTest, perfil.spec, configuracion.spec, cu-06-perfil.e2e, sg-8-configurar-negocio.e2e | Eliminar y descargar el negocio: se publicó con la iteración 6 |
+| SG-8 | Plan del negocio | 1 y 6 | Hecho | NegocioActivoTest, ConfiguracionNegocioIntegracionTest, plan-avanzado.spec, configuracion.spec, sg-8-configurar-negocio.e2e | |
 | SG-9 | Cierre de sesión | 1 | Hecho | SesionControllerTest, sesion.spec, cp-01-ingreso.e2e | |
 | ID-1 | Carga de comprobante | 3 | Hecho | `ComprobantesIntegracionTest`, `cp-03-cargar-comprobantes.e2e.ts` | |
 | ID-2 | Procesamiento automático | 3 | Hecho | `cp-04-lectura.e2e.ts` y pruebas de `scandalo-ocr` | Falta medir RNF-03 con DeepSeek y el lote P-04 |
-| ID-3 | Revisión y confirmación | 3 | Hecho | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e | |
+| ID-3 | Revisión y confirmación | 3 | Hecho | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e, StockIntegracionTest, in-4-stock.e2e | La entrada de stock se publicó con la iteración 6 |
 | ID-4 | Carga manual | 3 | Hecho (falta probarlo en la web publicada) | RevisionIntegracionTest, revisar.spec, cu-11-cargar-a-mano.e2e | |
-| ID-5 | Listado de comprobantes | 3 | Hecho | ConsultaIntegracionTest, detalle.spec, cp-06-anular.e2e | Falta revertir stock (iteración 6) y las alertas (5) |
+| ID-5 | Listado de comprobantes | 3 | Hecho | ConsultaIntegracionTest, StockIntegracionTest, detalle.spec, cp-06-anular.e2e, in-4-stock.e2e | La reversión de stock se publicó con la iteración 6 |
 | PP-1 | Proveedores | 2 | Hecho | TelefonoTest, CuitTest, ProveedoresIntegracionTest, proveedores.spec, marco.spec, cu-13-proveedores.e2e | Crear desde un comprobante: publicado con la iteración 3 |
 | PP-2 | Ingredientes por proveedor | 2 | Hecho | ProveedoresIntegracionTest, proveedores.spec, cu-13-proveedores.e2e | Completar sola al confirmar: publicado con la iteración 3 |
-| PP-3 | Armado de pedido (plan avanzado) | 6 | Pendiente | | |
-| PP-4 | Envío de pedido (plan avanzado) | 6 | Pendiente | | |
-| PP-5 | Recepción (plan avanzado) | 6 | Pendiente | | |
+| PP-3 | Armado de pedido (plan avanzado) | 6 | Hecho | PedidosIntegracionTest, pedido.spec, proveedores.spec, alertas.spec, cp-10-pedidos.e2e | |
+| PP-4 | Envío de pedido (plan avanzado) | 6 | Hecho | PedidosIntegracionTest, CorreoBrevoTest, pedido.spec, cp-10-pedidos.e2e | Correo real recibido |
+| PP-5 | Recepción (plan avanzado) | 6 | Hecho | RecepcionIntegracionTest, revisar.spec, pedido.spec, detalle.spec, cu-16-recibir-pedido.e2e | |
 | IN-1 | Ingredientes | 2 | Hecho | IngredientesIntegracionTest, DecimalesTest, insumos.spec, numeros.spec, cu-17-insumos.e2e |  |
 | IN-2 | Costo unitario vigente | 2 | Hecho | IngredientesIntegracionTest, insumos.spec, cu-17-insumos.e2e | Actualización por factura: publicada con la iteración 3 |
 | IN-3 | Historial de precios | 2 | Hecho | VariacionTest, HistorialIntegracionTest, historial.spec, insumos.spec, cu-18-historial.e2e |  |
-| IN-4 | Stock (plan avanzado) | 6 | Pendiente | | |
-| IN-5 | Ventas del día (plan avanzado) | 6 | Pendiente | | |
-| IN-6 | Ajustes y mermas (plan avanzado) | 6 | Pendiente | | |
+| IN-4 | Stock (plan avanzado) | 6 | Hecho | StockIntegracionTest, stock-insumo.spec, insumos.spec, revisar.spec, in-4-stock.e2e |  |
+| IN-5 | Ventas del día (plan avanzado) | 6 | Hecho | VentasIntegracionTest, EsquemaIntegracionTest, ventas.spec, stock-insumo.spec, cu-19-ventas.e2e | Migración V17 |
+| IN-6 | Ajustes y mermas (plan avanzado) | 6 | Hecho | AjustesIntegracionTest, ajuste-stock.spec, stock-insumo.spec, insumos.spec, in-4-stock.e2e | De a un insumo por vez |
 | IN-7 | Conversión de unidades | 2 | Hecho | UnidadTest, EscandalloTest (CP-08.5) | La usan los comprobantes (3) y las recetas (4) |
 | PC-1 | Platos | 4 | Hecho | PlatosIntegracionTest, menu.spec, escandallo.spec, cu-21-platos.e2e | |
 | PC-2 | Escandallo | 4 | Hecho | EscandalloTest, PlatosIntegracionTest, escandallo.spec, cu-21-platos.e2e (CP-07) | |
@@ -142,11 +152,11 @@ La alerta de stock bajo va en la iteración 6, junto con el stock.
 | PC-4 | Recálculo automático | 4 | Hecho | RecalculoIntegracionTest, revisar.spec, detalle.spec, escandallo.spec, cp-05-revisar.e2e, cp-06-anular.e2e, cu-21-platos.e2e | Las alertas de margen son de la iteración 5 |
 | PC-5 | Fijación del precio de carta | 4 | Hecho | MargenTest (CP-08.3 y 08.4), PlatosIntegracionTest, `cu-21-platos.e2e.ts` | |
 | PC-6 | Importar la carta desde un menú | 4 | Hecho | CartasIntegracionTest, test_cola, test_asistente, test_controles, importar.spec, cu-24-importar-carta.e2e | |
-| PC-7 | Consulta de recetas | 4 | Hecho | PlatosIntegracionTest (CP-11.1, CP-11.2), receta.spec, menu.spec, cu-21-platos.e2e | Usable cuando se pueda invitar a un Cocinero (SG-6, iteración 6) |
-| AN-1 | Generación de alertas | 5 | En curso | AlertaNuevaTest, AlertasIntegracionTest, RecalculoIntegracionTest, IngredientesIntegracionTest, test_avisos, test_cola | Faltan las de stock (iteración 6) |
+| PC-7 | Consulta de recetas | 4 | Hecho | PlatosIntegracionTest (CP-11.1, CP-11.2), receta.spec, menu.spec, cu-21-platos.e2e | Comprobado con un Cocinero invitado (SG-6) |
+| AN-1 | Generación de alertas | 5 y 6 | Hecho | AlertaNuevaTest, AlertasIntegracionTest, RecalculoIntegracionTest, IngredientesIntegracionTest, StockIntegracionTest, test_avisos, test_cola | Las de stock se publicaron con la iteración 6 |
 | AN-2 | Bandeja de alertas | 5 | Hecho | AlertasIntegracionTest, alertas.spec, marco.spec, cp-09-alertas.e2e | |
 | AN-3 | Resumen por correo | 5 | Hecho | ResumenTest, ResumenIntegracionTest, CorreoBrevoTest | Correo real entregado el 2026-12-23 desde la PC; falta comprobar el primero desde Render |
-| AN-4 | Configuración | 5 | En curso | AlertasIntegracionTest, configurar.spec, cp-09-alertas.e2e | Falta el interruptor de stock (iteración 6) |
+| AN-4 | Configuración | 5 y 6 | Hecho | AlertasIntegracionTest, StockIntegracionTest, configurar.spec, cp-09-alertas.e2e | El interruptor de stock se publicó con la iteración 6 |
 | AN-5 | Alertas por rol | 5 | Hecho | AlertasIntegracionTest, alertas.spec, marco.spec, cp-09-alertas.e2e | |
 | RD-1 | Dashboard | 7 | Pendiente | | |
 | RD-2 | Evolución de costos y márgenes (plan avanzado) | 7 | Pendiente | | |

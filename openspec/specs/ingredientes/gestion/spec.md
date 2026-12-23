@@ -29,8 +29,8 @@ El sistema SHALL permitir al Dueño y al Encargado dar de alta y modificar ingre
 - **AND** otro negocio sí puede crear su «Limón»
 
 #### Scenario: Cambio de unidad
-- **WHEN** se cambia la unidad de un insumo que tiene precios o está en una receta
-- **THEN** el sistema responde 409 con «No se puede cambiar la unidad porque el insumo ya tiene precios o está en una receta.»
+- **WHEN** se cambia la unidad de un insumo que tiene precios o está en una receta o en un pedido
+- **THEN** el sistema responde 409 con «No se puede cambiar la unidad porque el insumo ya tiene precios o está en una receta o en un pedido.»
 
 #### Scenario: Stock en el plan avanzado
 - **WHEN** en el plan avanzado se cargan stock mínimo 5 y stock deseado 3

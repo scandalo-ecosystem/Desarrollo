@@ -18,7 +18,7 @@ El Dueño SHALL poder cambiar el porcentaje de aumento que genera una alerta, en
 - **THEN** no se guarda y se ve «Ingresá un porcentaje entre 1 y 100, con hasta 2 decimales.»
 
 ### Requirement: AN-4 Activar y desactivar avisos
-El Dueño SHALL poder activar y desactivar los avisos de aumento de precio y de margen en riesgo, activos por defecto. Los de comprobantes SHALL estar siempre activos.
+El Dueño SHALL poder activar y desactivar los avisos de aumento de precio, de margen en riesgo y, en el plan avanzado, de stock bajo, activos por defecto. Los de comprobantes SHALL estar siempre activos.
 
 #### Scenario: Desactivar
 - **WHEN** desactiva los avisos de margen y un plato queda debajo de su objetivo
@@ -35,6 +35,14 @@ El Dueño SHALL poder activar y desactivar los avisos de aumento de precio y de 
 #### Scenario: Comprobantes
 - **WHEN** el Dueño mira «Facturas y remitos» en el panel
 - **THEN** dice «Siempre activos» y no se puede desactivar
+
+#### Scenario: Stock debajo del mínimo
+- **WHEN** el Dueño desactiva «Stock debajo del mínimo» y un insumo queda debajo de su mínimo
+- **THEN** no se genera alerta de stock
+
+#### Scenario: Stock en el plan básico
+- **WHEN** el negocio tiene plan básico
+- **THEN** «Stock debajo del mínimo» se ve bloqueado, con la etiqueta «Plan avanzado», y conserva su valor
 
 #### Scenario: Falla al guardar
 - **WHEN** se toca un interruptor y no se puede guardar
