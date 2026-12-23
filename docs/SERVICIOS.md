@@ -80,7 +80,7 @@ Límites del plan gratuito: 512 MB y 0,1 CPU por servicio, suspensión a los 15 
 |---|---|
 | Crear la cuenta gratuita (300 correos por día) y verificar el correo remitente. | Usuario |
 | Generar una clave **API** con acceso restringido a «Emails transaccionales» y guardarla en la PC con `scandalo-backend/docs/guardar-clave-brevo.ps1` y en Render (`BREVO_API_KEY`, `CORREO_REMITENTE`). Render gratuito bloquea SMTP, por eso el backend usa la API web. | Usuario |
-| Clave SMTP para el correo de Supabase Auth, si se decide usarlo. | Usuario |
+| Clave SMTP «supabase-auth» para el correo de Supabase Auth (hecho el 2026-12-23): servidor `smtp-relay.brevo.com`, puerto 587, remitente «Scandalo» `scandalo.avisos@gmail.com`. No es la clave API. Verificación y recuperación usan los HTML de `scandalo-backend/docs/correos-supabase/`; si se cambian ahí, hay que pegarlos también en Authentication > Emails. | Usuario (clave) e IA (resto) |
 | Plantillas de verificación, recuperación, invitación y resumen diario de alertas, con los textos del Manual. | IA |
 
 ## 8. Registro de servicios configurados
