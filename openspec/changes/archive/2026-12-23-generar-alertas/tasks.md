@@ -18,5 +18,5 @@
 
 - [x] 3.1 Lint, formato, pruebas, cobertura y build verdes en backend y web.
 - [x] 3.2 Playwright en computadora y 360 px (CP-09, CP-11.4).
-- [ ] 3.3 Recorrido en local: subir un precio, ver las alertas, corregir el precio de carta y ver que se resuelve.
-- [ ] 3.4 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar.
+- [x] 3.3 Recorrido en local: subir un precio, ver las alertas, corregir el precio de carta y ver que se resuelve.
+- [x] 3.4 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar.
