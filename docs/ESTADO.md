@@ -120,7 +120,7 @@ CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al lleg
 | IN-5 | Ventas del día (plan avanzado) | 6 | Pendiente | | |
 | IN-6 | Ajustes y mermas (plan avanzado) | 6 | Pendiente | | |
 | IN-7 | Conversión de unidades | 2 | Hecho | UnidadTest, EscandalloTest (CP-08.5) | La usan los comprobantes (3) y las recetas (4) |
-| PC-1 | Platos | 4 | En curso | PlatosIntegracionTest, menu.spec, escandallo.spec, cu-21-platos.e2e | Falta el precio de carta (cambio 2) |
+| PC-1 | Platos | 4 | Hecho | PlatosIntegracionTest, menu.spec, escandallo.spec, cu-21-platos.e2e | |
 | PC-2 | Escandallo | 4 | Hecho | EscandalloTest, PlatosIntegracionTest, escandallo.spec, cu-21-platos.e2e (CP-07) | |
 | PC-3 | Cálculo del costo y del precio | 4 | Hecho | EscandalloTest, MargenTest (CP-08), PlatosIntegracionTest | |
 | PC-4 | Recálculo automático | 4 | Pendiente | | |
