@@ -138,3 +138,5 @@ Las dejó el paquete v1 y la IA las confirma con el usuario antes de aplicarlas,
 - **2026-12-22 — Un insumo, varios tamaños** (issue 19): el litro y el bidón de aceite son el mismo insumo, con precio por litro. La presentación se elige al revisar la factura.
 - **2026-12-22 — Página pública en `/`** (issue 24), fuera de la puerta de desarrolladores: solo presenta el producto. El registro y el ingreso siguen detrás de la puerta.
 - **2026-12-22 — Dos reglas nuevas del usuario:** revisar los commits en cada merge y resolver los issues abiertos antes de cada iteración (`CLAUDE.md`, `AGENTS.md` y `METODOLOGIA.md`).
+- **2026-12-23 — Alertas** (aprobado por el usuario): una sola alerta abierta por insumo y una por plato, que se actualiza en lugar de repetirse; se resuelven solas cuando el problema desaparece; el margen se revisa cada vez que cambia, no solo por un precio; «leída» y «resuelta» valen para todo el negocio.
+- **2026-12-23 — Cerrar sesión en el celular** pasa a «Mi perfil» y la campana ocupa su lugar arriba, como estaba previsto (2026-12-21). El botón aparece aunque el perfil no cargue.
