@@ -17,5 +17,5 @@
 
 - [x] 3.1 Lint, formato, pruebas, cobertura y build verdes.
 - [x] 3.2 Recorrido en Chrome con un negocio de prueba local, sin mandar mensajes a nadie.
-- [ ] 3.3 Un correo real de prueba, a una dirección que indique el usuario.
-- [ ] 3.4 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar.
+- [x] 3.3 Un correo real de prueba, a una dirección que indique el usuario.
+- [x] 3.4 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar.
