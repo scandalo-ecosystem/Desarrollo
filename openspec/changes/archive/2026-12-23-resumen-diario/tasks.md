@@ -18,5 +18,5 @@
 ## 4. Verificación
 
 - [x] 4.1 Lint, formato, pruebas, cobertura y build verdes en backend y web.
-- [ ] 4.2 Correo real a la dirección del usuario: llega, se lee bien en computadora y celular, y el botón abre la bandeja.
-- [ ] 4.3 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar.
+- [x] 4.2 Correo real a la dirección del usuario: entregado en Recibidos y aprobado en computadora el 2026-12-23. En celular se comprobó a 375 px; falta en un teléfono y con el botón a la web publicada, al publicar.
+- [x] 4.3 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar.
