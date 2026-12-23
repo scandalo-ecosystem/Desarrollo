@@ -47,6 +47,7 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-23 | **`configurar-negocio`: personas al pasar al básico, pago, moneda, eliminación y descarga.** | 1) Al pasar al básico queda solo quien hizo el cambio; el plan cambia sin controlar el pago; la moneda no convierte montos; eliminar es definitivo; antes se puede bajar un ZIP con planillas (recomendada). 2) Accesos en pausa, o descarga recién en la iteración 7. | Pendiente. |
 | 2026-12-23 | **`usuarios-del-negocio`: límite, correo invitado, segundo Dueño, corte del acceso y correos de verificación.** | 1) Las pendientes cuentan en los 5; solo acepta el correo invitado; se puede nombrar otro Dueño; quitar el acceso vale en el momento; correos de verificación por Brevo (recomendada). 2) Lo mismo, con los correos de verificación para después: solo aceptan quienes entren con Google o ya tengan cuenta. |  Opción 1 (2026-12-23) |
 | 2026-12-23 | **`resumen-diario`: quién despierta al backend a las 08:00.** | 1) Una tarea programada en Supabase que llama a `/estado`, gratis y sin otra cuenta (recomendada). 2) Un servicio externo. 3) Nadie: sale con la primera visita del día. | Opción 1 (2026-12-23). |
 | 2026-12-23 | **`resumen-diario`: contenido, columna y remitente.** | 1) Un correo por persona, sin precios, solo si hay críticas nuevas; columna `USUARIOS.resumen_enviado_at`; sin dominio propio por ahora (recomendada). 2) Comprar un dominio para que no cambie el remitente. | Opción 1 (2026-12-23). |
@@ -91,7 +92,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
 | 1 | `usuarios-del-negocio`: invitaciones, roles y accesos (issue 23) | CU-05, SG-6 | CP-12 | Hecho en la rama, sin publicar (2026-12-23) |
-| 2 | `configurar-negocio`: datos, plan y eliminar el negocio | SG-7, SG-8 | CP-11.3 | Pendiente |
+| 2 | `configurar-negocio`: datos, plan y eliminar el negocio | SG-7, SG-8 | CP-11.3 | Propuesta lista, espera el OK |
 | 3 | `stock`: stock actual, mínimo y deseado, entrada por compra, reversión y alerta de stock bajo | IN-4, AN-1, AN-4, ID-5 | CP-05.1, CP-06.1 | Pendiente |
 | 4 | `ajustes-y-mermas`: pérdidas y recuentos, también del Cocinero | CU-20, IN-6 | — | Pendiente |
 | 5 | `ventas-del-dia`: unidades vendidas y salida de stock | CU-19, IN-5 | — | Pendiente |
