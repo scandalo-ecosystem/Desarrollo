@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** la **4, Platos y costeo (PC)**. La 3 está publicada como `v0.3.0` (2026-12-22).
 - **Último paso hecho:** `fijar-precio-de-carta` terminado y archivado (2026-12-22). Pruebas verdes (528 de backend, 251 de web y 153 de punta a punta) y recorrido en Chrome con la milanesa: a $ 12.500 da 69,4% y al simular $ 13.500, 71,7% y food cost 28,3%. No está publicado: la iteración 4 sale completa.
-- **Próximo paso:** proponer el cambio 3, `recalcular-platos` (recálculo al cambiar un precio y variación de 30 días).
+- **Próximo paso:** la propuesta del cambio 3, `recalcular-platos`, está escrita y validada. Falta el visto bueno del usuario a sus consultas; después se construye.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -44,6 +44,9 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-22 | **`recalcular-platos`: si falla el recálculo de los platos.** | 1) Todo o nada: tampoco cambia el precio (recomendada). 2) El precio cambia y los platos se recalculan después. | Pendiente. |
+| 2026-12-22 | **`recalcular-platos`: qué compara la variación de 30 días del costo de un plato.** | 1) El costo de hoy con el de hace 30 días, por cualquier motivo, como en Insumos (recomendada). 2) Solo los cambios por precio, sin los de la receta. | Pendiente. |
+| 2026-12-22 | **`recalcular-platos`: aviso en «Revisar» y «Anular».** | 1) Cuántos platos y hasta 5 nombres (recomendada). 2) La frase de Figma, sin nombres. | Pendiente. |
 | 2026-12-22 | **`fijar-precio-de-carta`: fecha «Actualizado» del precio de carta.** Figma la muestra y no hay columna para guardarla. | 1) Agregar `PLATOS.precio_carta_at` con una migración (recomendada). 2) No mostrar la fecha. | 2026-12-22: opción 1. |
 | 2026-12-22 | **`fijar-precio-de-carta`: color del margen.** Figma pinta en verde un 64,8% con objetivo 65%; CP-09.4 lo considera en riesgo. | 1) Los cortes de las alertas: verde si llega al objetivo, naranja hasta 10 puntos menos, rojo más abajo (recomendada). 2) Una tolerancia en verde, a definir. | 2026-12-22: opción 1. |
 | 2026-12-22 | **`fijar-precio-de-carta`: precio menor que el costo.** La especificación no dice si se admite. | 1) Se acepta, con el margen negativo en rojo (recomendada). 2) Se rechaza. | 2026-12-22: opción 1. |
@@ -75,7 +78,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 |---|---|---|---|---|
 | 1 | `armar-escandallo`: platos, receta, costo y precio sugerido, foto y duplicado | CU-21, PC-1, PC-2, PC-3, IN-7 | CP-07, CP-08.1, 08.2, 08.5 y 08.6 | Hecho, archivado |
 | 2 | `fijar-precio-de-carta`: simulador, margen real, food cost y platos con menor y mayor margen | CU-23, PC-5 | CP-08.3, CP-08.4 | Hecho, archivado |
-| 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Pendiente |
+| 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Propuesto, espera el visto bueno |
 | 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 | Pendiente |
 | 5 | `importar-carta`: lectura del menú con revisión | CU-24, PC-6 | — | Pendiente |
 
