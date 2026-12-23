@@ -15,7 +15,7 @@
 
 ## 3. Servicios
 
-- [ ] 3.1 Si se aprueba la opción A: clave SMTP de Brevo (usuario), Supabase Auth con ese servidor y correos en español (IA); `docs/SERVICIOS.md`.
+- [x] 3.1 Si se aprueba la opción A: clave SMTP de Brevo (usuario), Supabase Auth con ese servidor y correos en español (IA); `docs/SERVICIOS.md`.
 
 ## 4. Verificación
 
