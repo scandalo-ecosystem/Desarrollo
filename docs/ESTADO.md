@@ -4,42 +4,20 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** ninguna abierta. La 3 (Ingesta de documentos) está cerrada y publicada como `v0.3.0` (2026-12-22). Sigue la **4, Platos y costeo (PC)**, sin empezar.
-- **Último paso hecho:** la iteración 3, probada en la web publicada con una factura ficticia (2026-12-22): subir, leer en 21 s, revisar, confirmar (muzzarella de 7.000 a 7.420), ver el PDF incrustado y anular (volvió a 7.000).
-- **Próximo paso:** «Retomar acá», abajo.
+- **Iteración en curso:** ninguna. La **4, Platos y costeo (PC)**, está publicada como `v0.4.0` (2026-12-22). Sigue la 5, Alertas y notificaciones (AN).
+- **Último paso hecho:** iteración 4 publicada (2026-12-22): backend (PR 12, migración V11 aplicada), lector (PR 5, contenedor reconstruido desde `main`) y web (PR 25, desplegada en Vercel). CI verde en los tres. Recálculo de 200 platos con 10 insumos: 1,6 a 1,8 s en la PC con las condiciones de Render (0,1 CPU, 512 MB y 120 ms de red hasta la base); no se midió en la nube, porque hay que cargar 200 platos de prueba en la base del equipo. **Importación probada en la web publicada, con Storage e IA reales:** foto de la carta ficticia, 20 platos en 18 s de lectura, con nombres (sin algún acento), categorías y precios correctos; se crearon, la tarea se borró al confirmar y después se eliminaron los 20 platos de prueba.
+- **Modo oscuro:** lo sumó Julián en la web (scandalo-web, PR 18, 2026-12-22) y salió con la iteración 4. Vercel rechaza el despliegue de `main` si el autor del último commit no tiene acceso al equipo (`TEAM_ACCESS_REQUIRED`): falta resolverlo para que un compañero pueda publicar.
+- **Próximo paso:** planificar la iteración 5 en una rama nueva desde `main`. Antes hace falta Brevo como SMTP de Supabase, porque la 5 manda correos.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
-## Retomar acá: iteración 4, Platos y costeo
-
-**Quien retome no programa nada todavía.** Primero hace el plan y la primera propuesta, y pide el OK del usuario (`docs/METODOLOGIA.md`, sección 3, pasos 1 y 2).
-
-1. **Preparar.** `git fetch` en los cuatro repositorios. En `Desarrollo` ya existe la rama `iter-4-platos`; crearla desde `origin/main` en `scandalo-backend` y `scandalo-web`, y en `scandalo-ocr` recién al llegar a la importación del menú. Anotarse en «Agentes trabajando» y reservar las migraciones desde **V11**.
-2. **Preguntar al usuario** si probó en su celular (sacar una foto y revisarla) y si vio algo mal. Lo que falle se corrige antes de empezar la iteración.
-3. **Leer:** PC-1 a PC-7, CU-21 a CU-25 y la figura 10 en Dominio; PLATOS, PLATO_ITEMS e HISTORIAL_COSTOS_PLATO en el esquema; CP-05 a CP-09 y CP-11 en Arquitectura; la sección 8 del Manual; las pantallas `09 Menú` y `10 Escandallo de un plato`.
-4. **Anotar el plan** en «Plan de la iteración en curso» y escribir con `/openspec-propose` solo la primera propuesta.
-
-**Orden sugerido de los cambios** (a confirmar al planificar):
-
-| Orden | Cambio | CU / RF | CP |
-|---|---|---|---|
-| 1 | `armar-escandallo`: alta, edición, baja, duplicado y foto del plato; receta y cálculo del costo y del precio sugerido | CU-21, PC-1, PC-2, PC-3, IN-7 | CP-07, CP-08 |
-| 2 | `fijar-precio-de-carta`: simulador, margen real y food cost | CU-23, PC-5 | CP-08.3, CP-08.4 |
-| 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; nombra los platos afectados en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos) |
-| 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 |
-| 5 | `importar-carta`: lectura del menú con revisión | CU-24, PC-6 | — |
+## Notas para la iteración 4
 
 **Lo que ya existe y conviene aprovechar**
 - Tablas `platos`, `plato_items` e `historial_costos_plato` (V3) y bucket privado `platos`. El paquete `pc` del backend está vacío y la ruta `menu` de la web muestra «próximamente».
 - `Unidad` (conversión), `ServicioCostos` (único lugar por donde cambia un precio: `ajustar`, `registrarCompra` y `anularCompra`), `Porcentajes`, y la rosca compartida `marco/rosca.ts` para «Composición del costo».
-- El recálculo va por evento de Spring (Observador). Todavía no hay ninguno: se publica desde `ServicioCostos`, dentro de la misma transacción. RNF: 200 platos en menos de 5 s.
-- `TAREAS_OCR` ya acepta el tipo `MENU`, pero la cola del lector solo toma `COMPROBANTE` (`cola.py`).
-
-**Dudas para llevar en la propuesta, con opciones y una recomendada**
-- El margen objetivo es obligatorio en la tabla y solo lo fija el Dueño (Manual 2 y 8.1), pero el plato también lo crea el Encargado (CU-21): falta definir con qué margen nace.
-- `historial_costos_plato` y `ventas` impiden borrar un plato que ya tiene historial: definir cuándo se elimina y cuándo se propone marcarlo inactivo.
-- Un insumo sin precio en la receta: definir cómo se muestra el costo del plato.
-- La pantalla dice «Actualizado» junto al precio de carta y no hay columna para esa fecha: ver si alcanza con el historial.
+- El recálculo va por evento de Spring (Observador). Es `CostosCambiados`: lo publica `ServicioCostos` una vez por operación, dentro de la misma transacción, y lo escucha `ServicioRecalculo`; las alertas (iteración 5) se suman ahí. RNF: 200 platos en menos de 5 s.
+- `TAREAS_OCR` ya acepta el tipo `MENU`, y el lector lo lee (publicado el 2026-12-22).
 
 **Pendientes que no frenan la iteración 4**
 - Probar en un teléfono físico, y la carga a mano (ID-4) en la web publicada.
@@ -62,12 +40,27 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Agente (modelo) | Cambio de OpenSpec | Repositorios | Rama o worktree | Desde | Notas |
 |---|---|---|---|---|---|
-| — | Nadie en este momento | — | — | — | Próxima migración libre: V11 |
 
 ## Consultas al usuario
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
+| 2026-12-22 | **`importar-carta`: platos que ya existen.** | 1) Marcarlos «Ya lo tenés», sin importarlos ni cambiarles el precio (recomendada). 2) Actualizarles el precio. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`importar-carta`: categoría y platos con varios precios.** | 1) La IA sugiere la categoría y cada precio es un plato (recomendada). 2) Todo en «Otros» y un solo precio por plato. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`importar-carta`: quién, cuántos archivos y qué se guarda.** | 1) Solo el Dueño, un archivo por vez, y se borra al confirmar o descartar; sin precio también se importa (recomendada). 2) Varias fotos juntas o conservar el archivo. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`consultar-recetas`: qué platos ve el Cocinero.** | 1) Solo los activos; los que no tienen receta, con «Sin receta» (recomendada). 2) Todos, también los inactivos. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`consultar-recetas`: merma en la receta del Cocinero.** | 1) Mostrar también la cantidad limpia (recomendada). 2) Solo la cantidad que se toma. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`consultar-recetas`: orden de los insumos.** | 1) Alfabético, para no revelar cuál cuesta más (recomendada). 2) Por peso en el costo, como el escandallo. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **Los cambios de un compañero no se publican solos en Vercel** (bloquea por el autor del último commit). | 1) Sus PR a `main` los une el usuario (recomendada; hay que comprobar que alcance). 2) Invitar al compañero al equipo de Vercel: puede pedir un plan pago. | Pendiente. |
+| 2026-12-22 | **`recalcular-platos`: si falla el recálculo de los platos.** | 1) Todo o nada: tampoco cambia el precio (recomendada). 2) El precio cambia y los platos se recalculan después. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`recalcular-platos`: qué compara la variación de 30 días del costo de un plato.** | 1) El costo de hoy con el de hace 30 días, por cualquier motivo, como en Insumos (recomendada). 2) Solo los cambios por precio, sin los de la receta. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`recalcular-platos`: aviso en «Revisar» y «Anular».** | 1) Cuántos platos y hasta 5 nombres (recomendada). 2) La frase de Figma, sin nombres. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`fijar-precio-de-carta`: fecha «Actualizado» del precio de carta.** Figma la muestra y no hay columna para guardarla. | 1) Agregar `PLATOS.precio_carta_at` con una migración (recomendada). 2) No mostrar la fecha. | 2026-12-22: opción 1. |
+| 2026-12-22 | **`fijar-precio-de-carta`: color del margen.** Figma pinta en verde un 64,8% con objetivo 65%; CP-09.4 lo considera en riesgo. | 1) Los cortes de las alertas: verde si llega al objetivo, naranja hasta 10 puntos menos, rojo más abajo (recomendada). 2) Una tolerancia en verde, a definir. | 2026-12-22: opción 1. |
+| 2026-12-22 | **`fijar-precio-de-carta`: precio menor que el costo.** La especificación no dice si se admite. | 1) Se acepta, con el margen negativo en rojo (recomendada). 2) Se rechaza. | 2026-12-22: opción 1. |
+| 2026-12-22 | **`armar-escandallo`: margen objetivo de un plato que crea el Encargado.** CU-21 se lo pide, pero la tabla 6.1 solo deja que lo fije el Dueño, y la columna es obligatoria. | 1) Nace con 65% y lo ajusta el Dueño (recomendada). 2) El Encargado lo elige al crear y después solo lo cambia el Dueño. | 2026-12-22: opción 1. |
+| 2026-12-22 | **`armar-escandallo`: insumo sin precio en una receta.** | 1) «Costo incompleto», sin precio sugerido (recomendada). 2) Sumar solo los que tienen precio y avisar. | 2026-12-22: opción 1. |
+| 2026-12-22 | **`armar-escandallo`: eliminar un plato con historial de costos.** Todo plato guardado con costo lo tiene. | 1) Se elimina con su historial, salvo que tenga ventas (recomendada). 2) Solo se puede marcar inactivo. | 2026-12-22: opción 1. |
 | 2026-12-22 | **Cuenta de DeepSeek** para que la IA interprete los comprobantes (cambio 2). Cargar saldo es un pago: Costos estima USD 0,69 por mes con 10 locales. | 1) El usuario crea la cuenta y carga el mínimo ahora que el cambio 2 está construido con el doble de prueba (recomendada). 2) Seguir con el cambio 3 y crearla después. **Por ahora se usa un modelo gratuito de OpenRouter (2026-12-22)**; DeepSeek hace falta para comprobantes reales. | |
 | 2026-12-22 | **En el celular no hay cómo llegar a Insumos ni a Proveedores:** el Manual (sección 4) fija la barra inferior en Inicio, Facturas, Menú y Alertas. Hoy solo se entra escribiendo la dirección. | 1) Sumar los accesos en el selector de arriba, sin tocar la barra (recomendada). 2) Agregar «Más» a la barra. 3) Dejarlo solo para computadora. | 2026-12-22: opción 1, hecha en `gestionar-proveedores`. |
 | 2026-12-21 | Nota (sin decisión pendiente): los correos de verificación salen con la plantilla en inglés de Supabase. Se pasan a español al configurar Brevo (consulta de abajo). | — | — |
@@ -87,17 +80,17 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de cada cambio (requisitos, escenarios y tareas) está en `openspec/changes/`; acá no se repite.
 
-**Iteración 3: Ingesta de documentos (cerrada).** Las anteriores quedaron en `main` (sus cambios están en `openspec/changes/archive/`).
+**Iteración 4: Platos y costeo.** Las anteriores quedaron en `main` (sus cambios están en `openspec/changes/archive/`). Cada cambio se propone recién cuando el anterior está terminado.
 
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
-| 1 | `cargar-comprobantes` | CU-08, ID-1, ID-5 (lista) | CP-03 | Archivado (2026-12-22) |
-| 2 | `leer-comprobantes` | CU-09, ID-2 | CP-04 | Terminado y archivado. Probado con Storage real e IA real gratuita; RNF-03 se mide con DeepSeek y el lote P-04 |
-| 3 | `revisar-y-confirmar` | CU-10, ID-3, IN-2 (por factura), PP-2 | CP-05 | Terminado y archivado (2026-12-22). Platos y alertas de CP-05 se completan en las iteraciones 4 y 5 |
-| 4 | `cargar-a-mano` | CU-11, ID-4, ID-2.1, ID-2.2 | CP-04.4 | Terminado y archivado (2026-12-22) |
-| 5 | `consultar-y-anular` | CU-12, ID-5 (detalle, filtros, gasto y anulación) | CP-06 | Terminado y archivado (2026-12-22) |
+| 1 | `armar-escandallo`: platos, receta, costo y precio sugerido, foto y duplicado | CU-21, PC-1, PC-2, PC-3, IN-7 | CP-07, CP-08.1, 08.2, 08.5 y 08.6 | Hecho, archivado |
+| 2 | `fijar-precio-de-carta`: simulador, margen real, food cost y platos con menor y mayor margen | CU-23, PC-5 | CP-08.3, CP-08.4 | Hecho, archivado |
+| 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Hecho (2026-12-22) |
+| 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 | Hecho (2026-12-22) |
+| 5 | `importar-carta`: lectura del menú con revisión | CU-24, PC-6 | — | Hecho (2026-12-22) |
 
-CP-05 y CP-06 incluyen platos (iteración 4), alertas (5) y stock (6): esas partes se completan en su iteración. El lote de 50 comprobantes reales (P-04) para medir precisión y tiempos lo arma el equipo.
+CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al llegar al cambio 5.
 
 ## Historial de iteraciones
 
@@ -107,6 +100,7 @@ CP-05 y CP-06 incluyen platos (iteración 4), alertas (5) y stock (6): esas part
 | 1 | 2026-12-21 | 2026-12-22 | `scandalo-backend` 7, `scandalo-web` 7 y `Desarrollo` 2 | `v0.1.0` | Seguridad y cuentas: registro, ingreso con correo y con Google, negocio, roles, plan y perfil. Después se sumó el acceso de desarrolladores a la versión de prueba |
 | 2 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 10, `scandalo-web` 10 y `Desarrollo` 4 | `v0.2.0` | Insumos con costo vigente, historial de precios con variación de 30 días y proveedores con sus insumos |
 | 3 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 11, `scandalo-ocr` 4, `scandalo-web` 11 y `Desarrollo` 5 | `v0.3.0` | Facturas y remitos: carga, lectura automática, revisión, carga a mano, detalle, anulación y gasto del mes |
+| 4 | 2026-12-22 | 2026-12-22 | `scandalo-backend` 12, `scandalo-ocr` 5, `scandalo-web` 25 y `Desarrollo` 7 | `v0.4.0` | Platos y costeo: escandallo, precio de carta, recálculo, recetas para el Cocinero e importación de la carta |
 
 ## Matriz de trazabilidad (42 requisitos funcionales)
 
@@ -125,7 +119,7 @@ CP-05 y CP-06 incluyen platos (iteración 4), alertas (5) y stock (6): esas part
 | ID-2 | Procesamiento automático | 3 | Hecho | `cp-04-lectura.e2e.ts` y pruebas de `scandalo-ocr` | Falta medir RNF-03 con DeepSeek y el lote P-04 |
 | ID-3 | Revisión y confirmación | 3 | Hecho | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e | |
 | ID-4 | Carga manual | 3 | Hecho (falta probarlo en la web publicada) | RevisionIntegracionTest, revisar.spec, cu-11-cargar-a-mano.e2e | |
-| ID-5 | Listado de comprobantes | 3 | Hecho | ConsultaIntegracionTest, detalle.spec, cp-06-anular.e2e | Falta revertir stock (iteración 6) y recalcular platos y alertas (4 y 5) |
+| ID-5 | Listado de comprobantes | 3 | Hecho | ConsultaIntegracionTest, detalle.spec, cp-06-anular.e2e | Falta revertir stock (iteración 6) y las alertas (5) |
 | PP-1 | Proveedores | 2 | Hecho | TelefonoTest, CuitTest, ProveedoresIntegracionTest, proveedores.spec, marco.spec, cu-13-proveedores.e2e | Crear desde un comprobante: publicado con la iteración 3 |
 | PP-2 | Ingredientes por proveedor | 2 | Hecho | ProveedoresIntegracionTest, proveedores.spec, cu-13-proveedores.e2e | Completar sola al confirmar: publicado con la iteración 3 |
 | PP-3 | Armado de pedido (plan avanzado) | 6 | Pendiente | | |
@@ -137,14 +131,14 @@ CP-05 y CP-06 incluyen platos (iteración 4), alertas (5) y stock (6): esas part
 | IN-4 | Stock (plan avanzado) | 6 | Pendiente | | |
 | IN-5 | Ventas del día (plan avanzado) | 6 | Pendiente | | |
 | IN-6 | Ajustes y mermas (plan avanzado) | 6 | Pendiente | | |
-| IN-7 | Conversión de unidades | 2 | En curso (cálculo hecho) | UnidadTest | La usan los comprobantes (3) y las recetas (4) |
-| PC-1 | Platos | 4 | Pendiente | | |
-| PC-2 | Escandallo | 4 | Pendiente | | |
-| PC-3 | Cálculo del costo y del precio | 4 | Pendiente | | |
-| PC-4 | Recálculo automático | 4 | Pendiente | | |
-| PC-5 | Fijación del precio de carta | 4 | Pendiente | | |
-| PC-6 | Importar la carta desde un menú | 4 | Pendiente | | |
-| PC-7 | Consulta de recetas | 4 | Pendiente | | |
+| IN-7 | Conversión de unidades | 2 | Hecho | UnidadTest, EscandalloTest (CP-08.5) | La usan los comprobantes (3) y las recetas (4) |
+| PC-1 | Platos | 4 | Hecho | PlatosIntegracionTest, menu.spec, escandallo.spec, cu-21-platos.e2e | |
+| PC-2 | Escandallo | 4 | Hecho | EscandalloTest, PlatosIntegracionTest, escandallo.spec, cu-21-platos.e2e (CP-07) | |
+| PC-3 | Cálculo del costo y del precio | 4 | Hecho | EscandalloTest, MargenTest (CP-08), PlatosIntegracionTest | |
+| PC-4 | Recálculo automático | 4 | Hecho | RecalculoIntegracionTest, revisar.spec, detalle.spec, escandallo.spec, cp-05-revisar.e2e, cp-06-anular.e2e, cu-21-platos.e2e | Las alertas de margen son de la iteración 5 |
+| PC-5 | Fijación del precio de carta | 4 | Hecho | MargenTest (CP-08.3 y 08.4), PlatosIntegracionTest, `cu-21-platos.e2e.ts` | |
+| PC-6 | Importar la carta desde un menú | 4 | Hecho | CartasIntegracionTest, test_cola, test_asistente, test_controles, importar.spec, cu-24-importar-carta.e2e | |
+| PC-7 | Consulta de recetas | 4 | Hecho | PlatosIntegracionTest (CP-11.1, CP-11.2), receta.spec, menu.spec, cu-21-platos.e2e | Usable cuando se pueda invitar a un Cocinero (SG-6, iteración 6) |
 | AN-1 | Generación de alertas | 5 | Pendiente | | |
 | AN-2 | Bandeja de alertas | 5 | Pendiente | | |
 | AN-3 | Resumen por correo | 5 | Pendiente | | |
