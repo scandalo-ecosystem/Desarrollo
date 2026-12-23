@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** la **4, Platos y costeo (PC)**. La 3 está publicada como `v0.3.0` (2026-12-22).
-- **Último paso hecho:** `armar-escandallo` terminado y archivado (2026-12-22). Todas las pruebas verdes y recorrido en el navegador con Supabase real: la milanesa de CP-08 da $ 3.820 y $ 10.914,29, y su foto se guarda y se ve desde el bucket `platos`. No está publicado: la iteración 4 sale completa.
-- **Próximo paso:** la propuesta del cambio 2, `fijar-precio-de-carta`, está escrita y validada. Falta el visto bueno del usuario a sus consultas; después se construye.
+- **Último paso hecho:** `fijar-precio-de-carta` terminado y archivado (2026-12-22). Pruebas verdes (528 de backend, 251 de web y 153 de punta a punta) y recorrido en Chrome con la milanesa: a $ 12.500 da 69,4% y al simular $ 13.500, 71,7% y food cost 28,3%. No está publicado: la iteración 4 sale completa.
+- **Próximo paso:** proponer el cambio 3, `recalcular-platos` (recálculo al cambiar un precio y variación de 30 días).
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -44,9 +44,9 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
-| 2026-12-22 | **`fijar-precio-de-carta`: fecha «Actualizado» del precio de carta.** Figma la muestra y no hay columna para guardarla. | 1) Agregar `PLATOS.precio_carta_at` con una migración (recomendada). 2) No mostrar la fecha. | Pendiente. |
-| 2026-12-22 | **`fijar-precio-de-carta`: color del margen.** Figma pinta en verde un 64,8% con objetivo 65%; CP-09.4 lo considera en riesgo. | 1) Los cortes de las alertas: verde si llega al objetivo, naranja hasta 10 puntos menos, rojo más abajo (recomendada). 2) Una tolerancia en verde, a definir. | Pendiente. |
-| 2026-12-22 | **`fijar-precio-de-carta`: precio menor que el costo.** La especificación no dice si se admite. | 1) Se acepta, con el margen negativo en rojo (recomendada). 2) Se rechaza. | Pendiente. |
+| 2026-12-22 | **`fijar-precio-de-carta`: fecha «Actualizado» del precio de carta.** Figma la muestra y no hay columna para guardarla. | 1) Agregar `PLATOS.precio_carta_at` con una migración (recomendada). 2) No mostrar la fecha. | 2026-12-22: opción 1. |
+| 2026-12-22 | **`fijar-precio-de-carta`: color del margen.** Figma pinta en verde un 64,8% con objetivo 65%; CP-09.4 lo considera en riesgo. | 1) Los cortes de las alertas: verde si llega al objetivo, naranja hasta 10 puntos menos, rojo más abajo (recomendada). 2) Una tolerancia en verde, a definir. | 2026-12-22: opción 1. |
+| 2026-12-22 | **`fijar-precio-de-carta`: precio menor que el costo.** La especificación no dice si se admite. | 1) Se acepta, con el margen negativo en rojo (recomendada). 2) Se rechaza. | 2026-12-22: opción 1. |
 | 2026-12-22 | **`armar-escandallo`: margen objetivo de un plato que crea el Encargado.** CU-21 se lo pide, pero la tabla 6.1 solo deja que lo fije el Dueño, y la columna es obligatoria. | 1) Nace con 65% y lo ajusta el Dueño (recomendada). 2) El Encargado lo elige al crear y después solo lo cambia el Dueño. | 2026-12-22: opción 1. |
 | 2026-12-22 | **`armar-escandallo`: insumo sin precio en una receta.** | 1) «Costo incompleto», sin precio sugerido (recomendada). 2) Sumar solo los que tienen precio y avisar. | 2026-12-22: opción 1. |
 | 2026-12-22 | **`armar-escandallo`: eliminar un plato con historial de costos.** Todo plato guardado con costo lo tiene. | 1) Se elimina con su historial, salvo que tenga ventas (recomendada). 2) Solo se puede marcar inactivo. | 2026-12-22: opción 1. |
@@ -74,7 +74,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
 |---|---|---|---|---|
 | 1 | `armar-escandallo`: platos, receta, costo y precio sugerido, foto y duplicado | CU-21, PC-1, PC-2, PC-3, IN-7 | CP-07, CP-08.1, 08.2, 08.5 y 08.6 | Hecho, archivado |
-| 2 | `fijar-precio-de-carta`: simulador, margen real, food cost y platos con menor y mayor margen | CU-23, PC-5 | CP-08.3, CP-08.4 | Propuesto, espera el visto bueno |
+| 2 | `fijar-precio-de-carta`: simulador, margen real, food cost y platos con menor y mayor margen | CU-23, PC-5 | CP-08.3, CP-08.4 | Hecho, archivado |
 | 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Pendiente |
 | 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 | Pendiente |
 | 5 | `importar-carta`: lectura del menú con revisión | CU-24, PC-6 | — | Pendiente |
@@ -122,9 +122,9 @@ CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al lleg
 | IN-7 | Conversión de unidades | 2 | Hecho | UnidadTest, EscandalloTest (CP-08.5) | La usan los comprobantes (3) y las recetas (4) |
 | PC-1 | Platos | 4 | En curso | PlatosIntegracionTest, menu.spec, escandallo.spec, cu-21-platos.e2e | Falta el precio de carta (cambio 2) |
 | PC-2 | Escandallo | 4 | Hecho | EscandalloTest, PlatosIntegracionTest, escandallo.spec, cu-21-platos.e2e (CP-07) | |
-| PC-3 | Cálculo del costo y del precio | 4 | En curso | EscandalloTest (CP-08.1, 08.2, 08.5 y 08.6), PlatosIntegracionTest | Falta el margen real (CP-08.3 y 08.4, cambio 2) |
+| PC-3 | Cálculo del costo y del precio | 4 | Hecho | EscandalloTest, MargenTest (CP-08), PlatosIntegracionTest | |
 | PC-4 | Recálculo automático | 4 | Pendiente | | |
-| PC-5 | Fijación del precio de carta | 4 | Pendiente | | |
+| PC-5 | Fijación del precio de carta | 4 | Hecho | MargenTest (CP-08.3 y 08.4), PlatosIntegracionTest, `cu-21-platos.e2e.ts` | |
 | PC-6 | Importar la carta desde un menú | 4 | Pendiente | | |
 | PC-7 | Consulta de recetas | 4 | Pendiente | | |
 | AN-1 | Generación de alertas | 5 | Pendiente | | |

@@ -18,7 +18,7 @@
 - **Listado:** cada tarjeta suma `precioCarta`, `margenReal` y `nivel`. `GET /platos` acepta `orden=margen_asc` o `margen_desc`, que deja solo los platos con margen; «Ver todos» lo combina con el filtro de activos. El orden sale de la base y el valor mostrado, del dominio.
 - **Paneles:** `GET /platos/margenes` devuelve `{menores, mayores}` en una sola consulta. Con menos de 6 platos se reparten: los menores toman la mitad, redondeada hacia arriba. Si falla, el Menú funciona igual sin los paneles.
 - **Historial:** se agrega un renglón cuando cambia el costo por porción o el precio de carta, siempre que haya costo. `margen_real_pct` es `numeric(5,2)`: un margen por debajo de −999,99% se guarda con ese tope; en pantalla se ve el real.
-- **Bloqueos:** aplicar el precio bloquea los insumos y después el plato, el orden de siempre.
+- **Bloqueos:** aplicar el precio bloquea solo el plato. No hace falta bloquear los insumos: si uno cambia a la vez, el recálculo (cambio 3) espera al plato y agrega su renglón después.
 - **Validación:** precio mayor que cero y dentro de `numeric(14,2)`. La base admite 0, pero con 0 no hay margen.
 
 ## Risks / Trade-offs
