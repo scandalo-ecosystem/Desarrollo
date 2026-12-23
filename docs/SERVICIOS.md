@@ -79,7 +79,8 @@ Límites del plan gratuito: 512 MB y 0,1 CPU por servicio, suspensión a los 15 
 | Paso | Quién |
 |---|---|
 | Crear la cuenta gratuita (300 correos por día) y verificar el correo remitente. | Usuario |
-| Generar la clave SMTP y pegarla en Supabase y en Render. | Usuario |
+| Generar una clave **API** con acceso restringido a «Emails transaccionales» y guardarla en la PC con `scandalo-backend/docs/guardar-clave-brevo.ps1` y en Render (`BREVO_API_KEY`, `CORREO_REMITENTE`). Render gratuito bloquea SMTP, por eso el backend usa la API web. | Usuario |
+| Clave SMTP para el correo de Supabase Auth, si se decide usarlo. | Usuario |
 | Plantillas de verificación, recuperación, invitación y resumen diario de alertas, con los textos del Manual. | IA |
 
 ## 8. Registro de servicios configurados
@@ -87,6 +88,8 @@ Límites del plan gratuito: 512 MB y 0,1 CPU por servicio, suspensión a los 15 
 | Servicio | Recurso | URL o identificador (público) | Fecha | Notas |
 |---|---|---|---|---|
 | Supabase | Organización «Scandalo» (Free) y proyecto `scandalo-dev`, São Paulo (sa-east-1), PostgreSQL 17 | ref `lwvkzkhgwtlrpqdwgtlt` · https://lwvkzkhgwtlrpqdwgtlt.supabase.co · pooler de sesión `aws-0-sa-east-1.pooler.supabase.com:5432` · clave pública `sb_publishable_Q-upi6tMg4m5QEFh0v3kLg_dMkzkVHj` | 2026-12-21 | Buckets privados `comprobantes` (10 MB; JPG, PNG, PDF) y `platos` (10 MB; JPG, PNG). Data API sin permisos automáticos ni RLS automático. Rol `scandalo_backend` creado con `scandalo-backend/docs/rol-backend.sql`; contraseña la puso el usuario. Rol `scandalo_ocr` creado el 2026-12-22 con `scandalo-backend/docs/rol-ocr.sql`; la contraseña la pone el usuario. Auth sin configurar (iteración 1). |
-| Render | Servicio web `scandalo-backend` (Docker, Free, Virginia, chequeo `/estado`) | https://scandalo-backend.onrender.com | 2026-12-21 | Rama `main` desde el 2026-12-21. Variables: `DB_URL`, `DB_USUARIO`, `CORS_ORIGENES` (IA) y `DB_CONTRASENA` (usuario). |
+| Render | Servicio web `scandalo-backend` (Docker, Free, Virginia, chequeo `/estado`) | https://scandalo-backend.onrender.com | 2026-12-21 | Rama `main` desde el 2026-12-21. Variables: `DB_URL`, `DB_USUARIO`, `CORS_ORIGENES` (IA) y `DB_CONTRASENA` (usuario). Desde el 2026-12-23: `CORREO_REMITENTE` (IA) y `BREVO_API_KEY` (usuario). |
 | Render | Servicio web `scandalo-ocr` (Docker, Free, Virginia, chequeo `/estado`) | https://scandalo-ocr.onrender.com | 2026-12-21 | Rama `main` desde el 2026-12-21. Sin variables a propósito: publica la imagen sin docTR y no lee comprobantes (la lectura corre en una PC). La app de GitHub de Render ve todos los repositorios de la organización. |
 | Vercel | Proyecto `scandalo-web` (Hobby, cuenta personal del usuario) | https://scandalo-web.vercel.app | 2026-12-21 | Lo publica `.github/workflows/despliegue.yml` con la CLI cuando el CI pasa en `main`. Secreto `VERCEL_TOKEN` en el repositorio `scandalo-web` (token `github-actions-scandalo-web`, vence el 2027-06-19). |
+| Brevo | Cuenta «Scandalo» (plan Gratis, 300 correos por día), clave API `scandalo-backend` | https://app.brevo.com | 2026-12-23 | La creó el usuario. Clave solo para emails transaccionales; vence el 2027-12-23 o tras 90 días sin uso. Remitente verificado `scandalo.avisos@gmail.com`, cuenta de Gmail del proyecto creada por el usuario. Sin dominio propio, Brevo cambia lo que va después de la @. Con `scandalo.com.ar` se podría usar `avisos@scandalo.com.ar` y mostrar el logo como foto. Bloqueo de IP desconocidas para claves API: desactivado, como viene. |
+| Supabase | Tarea programada `despertar-backend` (`pg_cron` y `pg_net`) | `GET https://scandalo-backend.onrender.com/estado`, 11:00 y 11:10 UTC (08:00 y 08:10 de Argentina) | 2026-12-23 | Script y cómo sacarla: `scandalo-backend/docs/despertar-backend.sql`. Sin claves. Si cambia la dirección del backend, hay que cambiarla también acá. |

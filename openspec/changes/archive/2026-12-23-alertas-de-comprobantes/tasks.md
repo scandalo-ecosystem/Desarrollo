@@ -1,0 +1,22 @@
+## 1. Backend
+
+- [x] 1.1 Migración V14 y prueba de que el rol del lector puede crear alertas y no borrarlas.
+- [x] 1.2 Eventos de comprobante resuelto y eliminado; cierre de la alerta, con pruebas de confirmar, descartar, cargar a mano y otro negocio (AN-1, CP-12).
+- [x] 1.3 Tipo `OCR_PENDIENTE` visible para Dueño y Encargado (AN-5).
+
+## 2. Lector
+
+- [x] 2.1 Pruebas que fallan: leída, sin total, remito, no es factura, tercer intento, trabada, releída y carta (AN-1, CU-09).
+- [x] 2.2 Creación del aviso en la misma transacción y textos.
+
+## 3. Pantallas (web)
+
+- [x] 3.1 Tarjeta, botón y filtro en la bandeja; Vitest (AN-2).
+- [x] 3.2 Contador al terminar una lectura.
+
+## 4. Verificación
+
+- [x] 4.1 Lint, formato, pruebas, cobertura y build verdes en los tres repositorios.
+- [x] 4.2 Playwright en computadora y 360 px.
+- [x] 4.3 Recorrido en local con un comprobante ficticio y un lector aparte: aviso, revisión y cierre.
+- [x] 4.4 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar.
