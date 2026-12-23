@@ -5,8 +5,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 ## Ahora
 
 - **Iteración en curso:** la **4, Platos y costeo (PC)**. La 3 está publicada como `v0.3.0` (2026-12-22).
-- **Último paso hecho:** `fijar-precio-de-carta` terminado y archivado (2026-12-22). Pruebas verdes (528 de backend, 251 de web y 153 de punta a punta) y recorrido en Chrome con la milanesa: a $ 12.500 da 69,4% y al simular $ 13.500, 71,7% y food cost 28,3%. No está publicado: la iteración 4 sale completa.
-- **Próximo paso:** la propuesta del cambio 3, `recalcular-platos`, está escrita y validada. Falta el visto bueno del usuario a sus consultas; después se construye.
+- **Último paso hecho:** `recalcular-platos` terminado y archivado (2026-12-22). Pruebas verdes (540 de backend, 256 de web y 156 de punta a punta; Firefox lo cubre el CI) y recorrido en Chrome: con una factura de carne a $ 9.000 la milanesa pasó de $ 3.820 a $ 3.940, y al anularla volvió a $ 3.820. 200 platos de 10 ingredientes: 0,5 s en local; falta medirlo en la nube al publicar. No está publicado: la iteración 4 sale completa.
+- **Próximo paso:** proponer el cambio 4, `consultar-recetas` (el Cocinero ve las recetas).
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -15,7 +15,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 **Lo que ya existe y conviene aprovechar**
 - Tablas `platos`, `plato_items` e `historial_costos_plato` (V3) y bucket privado `platos`. El paquete `pc` del backend está vacío y la ruta `menu` de la web muestra «próximamente».
 - `Unidad` (conversión), `ServicioCostos` (único lugar por donde cambia un precio: `ajustar`, `registrarCompra` y `anularCompra`), `Porcentajes`, y la rosca compartida `marco/rosca.ts` para «Composición del costo».
-- El recálculo va por evento de Spring (Observador). Todavía no hay ninguno: se publica desde `ServicioCostos`, dentro de la misma transacción. RNF: 200 platos en menos de 5 s.
+- El recálculo va por evento de Spring (Observador). Es `CostosCambiados`: lo publica `ServicioCostos` una vez por operación, dentro de la misma transacción, y lo escucha `ServicioRecalculo`; las alertas (iteración 5) se suman ahí. RNF: 200 platos en menos de 5 s.
 - `TAREAS_OCR` ya acepta el tipo `MENU`, pero la cola del lector solo toma `COMPROBANTE` (`cola.py`).
 
 **Pendientes que no frenan la iteración 4**
@@ -44,9 +44,9 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 
 | Fecha | Consulta | Opciones (recomendada primero) | Respuesta |
 |---|---|---|---|
-| 2026-12-22 | **`recalcular-platos`: si falla el recálculo de los platos.** | 1) Todo o nada: tampoco cambia el precio (recomendada). 2) El precio cambia y los platos se recalculan después. | Pendiente. |
-| 2026-12-22 | **`recalcular-platos`: qué compara la variación de 30 días del costo de un plato.** | 1) El costo de hoy con el de hace 30 días, por cualquier motivo, como en Insumos (recomendada). 2) Solo los cambios por precio, sin los de la receta. | Pendiente. |
-| 2026-12-22 | **`recalcular-platos`: aviso en «Revisar» y «Anular».** | 1) Cuántos platos y hasta 5 nombres (recomendada). 2) La frase de Figma, sin nombres. | Pendiente. |
+| 2026-12-22 | **`recalcular-platos`: si falla el recálculo de los platos.** | 1) Todo o nada: tampoco cambia el precio (recomendada). 2) El precio cambia y los platos se recalculan después. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`recalcular-platos`: qué compara la variación de 30 días del costo de un plato.** | 1) El costo de hoy con el de hace 30 días, por cualquier motivo, como en Insumos (recomendada). 2) Solo los cambios por precio, sin los de la receta. | Opción 1 (2026-12-22). |
+| 2026-12-22 | **`recalcular-platos`: aviso en «Revisar» y «Anular».** | 1) Cuántos platos y hasta 5 nombres (recomendada). 2) La frase de Figma, sin nombres. | Opción 1 (2026-12-22). |
 | 2026-12-22 | **`fijar-precio-de-carta`: fecha «Actualizado» del precio de carta.** Figma la muestra y no hay columna para guardarla. | 1) Agregar `PLATOS.precio_carta_at` con una migración (recomendada). 2) No mostrar la fecha. | 2026-12-22: opción 1. |
 | 2026-12-22 | **`fijar-precio-de-carta`: color del margen.** Figma pinta en verde un 64,8% con objetivo 65%; CP-09.4 lo considera en riesgo. | 1) Los cortes de las alertas: verde si llega al objetivo, naranja hasta 10 puntos menos, rojo más abajo (recomendada). 2) Una tolerancia en verde, a definir. | 2026-12-22: opción 1. |
 | 2026-12-22 | **`fijar-precio-de-carta`: precio menor que el costo.** La especificación no dice si se admite. | 1) Se acepta, con el margen negativo en rojo (recomendada). 2) Se rechaza. | 2026-12-22: opción 1. |
@@ -78,7 +78,7 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 |---|---|---|---|---|
 | 1 | `armar-escandallo`: platos, receta, costo y precio sugerido, foto y duplicado | CU-21, PC-1, PC-2, PC-3, IN-7 | CP-07, CP-08.1, 08.2, 08.5 y 08.6 | Hecho, archivado |
 | 2 | `fijar-precio-de-carta`: simulador, margen real, food cost y platos con menor y mayor margen | CU-23, PC-5 | CP-08.3, CP-08.4 | Hecho, archivado |
-| 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Propuesto, espera el visto bueno |
+| 3 | `recalcular-platos`: al ajustar un precio, confirmar o anular un comprobante; variación de 30 días; nombra los platos en «Revisar» y «Anular» | CU-22, PC-4 | CP-05 y CP-06 (platos), R-02 | Hecho (2026-12-22) |
 | 4 | `consultar-recetas`: vista del Cocinero sin costos ni precios | CU-25, PC-7 | CP-11.1, CP-11.2 | Pendiente |
 | 5 | `importar-carta`: lectura del menú con revisión | CU-24, PC-6 | — | Pendiente |
 
@@ -110,7 +110,7 @@ CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al lleg
 | ID-2 | Procesamiento automático | 3 | Hecho | `cp-04-lectura.e2e.ts` y pruebas de `scandalo-ocr` | Falta medir RNF-03 con DeepSeek y el lote P-04 |
 | ID-3 | Revisión y confirmación | 3 | Hecho | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e | |
 | ID-4 | Carga manual | 3 | Hecho (falta probarlo en la web publicada) | RevisionIntegracionTest, revisar.spec, cu-11-cargar-a-mano.e2e | |
-| ID-5 | Listado de comprobantes | 3 | Hecho | ConsultaIntegracionTest, detalle.spec, cp-06-anular.e2e | Falta revertir stock (iteración 6) y recalcular platos y alertas (4 y 5) |
+| ID-5 | Listado de comprobantes | 3 | Hecho | ConsultaIntegracionTest, detalle.spec, cp-06-anular.e2e | Falta revertir stock (iteración 6) y las alertas (5) |
 | PP-1 | Proveedores | 2 | Hecho | TelefonoTest, CuitTest, ProveedoresIntegracionTest, proveedores.spec, marco.spec, cu-13-proveedores.e2e | Crear desde un comprobante: publicado con la iteración 3 |
 | PP-2 | Ingredientes por proveedor | 2 | Hecho | ProveedoresIntegracionTest, proveedores.spec, cu-13-proveedores.e2e | Completar sola al confirmar: publicado con la iteración 3 |
 | PP-3 | Armado de pedido (plan avanzado) | 6 | Pendiente | | |
@@ -126,7 +126,7 @@ CP-09 (alertas) es de la iteración 5. En `scandalo-ocr` la rama se crea al lleg
 | PC-1 | Platos | 4 | Hecho | PlatosIntegracionTest, menu.spec, escandallo.spec, cu-21-platos.e2e | |
 | PC-2 | Escandallo | 4 | Hecho | EscandalloTest, PlatosIntegracionTest, escandallo.spec, cu-21-platos.e2e (CP-07) | |
 | PC-3 | Cálculo del costo y del precio | 4 | Hecho | EscandalloTest, MargenTest (CP-08), PlatosIntegracionTest | |
-| PC-4 | Recálculo automático | 4 | Pendiente | | |
+| PC-4 | Recálculo automático | 4 | Hecho | RecalculoIntegracionTest, revisar.spec, detalle.spec, escandallo.spec, cp-05-revisar.e2e, cp-06-anular.e2e, cu-21-platos.e2e | Las alertas de margen son de la iteración 5 |
 | PC-5 | Fijación del precio de carta | 4 | Hecho | MargenTest (CP-08.3 y 08.4), PlatosIntegracionTest, `cu-21-platos.e2e.ts` | |
 | PC-6 | Importar la carta desde un menú | 4 | Pendiente | | |
 | PC-7 | Consulta de recetas | 4 | Pendiente | | |

@@ -13,13 +13,13 @@
 
 - **Evento:** `CostosCambiados(negocioId, insumos)`, en `in`. `pc` lo escucha con `@EventListener`, que corre en el momento y dentro de la misma transacción. Alternativa descartada: después del commit; más rápido para el usuario, pero un error dejaría platos viejos sin que nadie se entere.
 - **Un solo evento por operación, al final,** cuando ya están bloqueados y cambiados todos los insumos. Uno por insumo recalcularía varias veces el mismo plato y podría trabarse con alguien que guarda una receta. Por eso `registrarCompra` pasa a recibir todos los precios de la factura juntos. Los insumos cuyo precio no cambia no entran en el evento; si no cambia ninguno, no se publica.
-- **Orden de los bloqueos:** insumos y después platos, los dos por `id`: es el orden que ya usa guardar un plato.
+- **Orden de los bloqueos:** insumos y después platos, los dos por `id` y en el orden de PostgreSQL. Los servicios de precios y de facturas usaban el de Java, que es otro: se unifican.
 - **Consultas en bloque:** el backend está en Virginia y la base en São Paulo, así que cada ida y vuelta pesa. Se leen los platos afectados con sus recetas en dos consultas y se guardan los resultados en otras tres (platos, ítems e historial), con listas (`unnest`), sean 2 platos o 200. Uno por uno, 200 platos no entrarían en los 5 segundos.
 - **La cuenta la hace el dominio** (`Escandallo`), no SQL: es la misma que ya cumple CP-08.
 - **Historial:** se agrega un renglón solo si cambió el costo por porción. Un plato que queda sin costo no suma ninguno. Al anular se agrega uno con el costo que vuelve: la tabla solo admite agregar.
 - **Costo que no entra en su columna:** se rechaza el cambio de precio con 400 y un mensaje que nombra el plato.
 - **Variación:** `GET /platos/{id}` suma `variacion`, en porcentaje con un decimal, del historial del plato: el costo que regía hace 30 días o, si no había, el primero posterior. Con cambios sin guardar que afectan el costo, la pantalla no la muestra: compararía otra receta.
-- **Aviso:** `GET /platos/afectados?insumos=…` en `pc` devuelve el total y los primeros 5 nombres. Lo piden Revisar y Anular, con los insumos que cambian de precio. Si falla, el aviso usa el texto de Figma sin nombres y se puede confirmar igual.
+- **Aviso:** `POST /platos/afectados` en `pc` devuelve el total y los primeros 5 nombres (por POST: una factura puede traer cientos de insumos). Lo piden Revisar y Anular, con los insumos que cambian de precio. Si falla, el aviso usa el texto de Figma sin nombres y se puede confirmar igual.
 
 ## Risks / Trade-offs
 
