@@ -20,5 +20,5 @@
 ## 4. Verificación
 
 - [x] 4.1 Lint, formato, pruebas, cobertura y build verdes en backend y web.
-- [ ] 4.2 Invitación real, aceptada y con cada rol probado en Chrome, con direcciones que dé el usuario.
-- [ ] 4.3 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar; comentar el issue 23.
+- [x] 4.2 Invitación real, aceptada y con cada rol probado en Chrome, con direcciones que dé el usuario.
+- [x] 4.3 Validación estricta, `docs/ESTADO.md`, decisiones y matriz al día, archivar; comentar el issue 23.
