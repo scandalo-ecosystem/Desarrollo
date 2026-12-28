@@ -22,8 +22,8 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 | Lote de 50 comprobantes reales (`docs/LOTE-DE-COMPROBANTES.md`) | Equipo |
 | Saldo en DeepSeek y su clave en `.env.secretos` | Usuario |
 | Medir la lectura con el lote y corregir lo que falle (RNF-02, RNF-03) | IA |
-| Revisar los borradores de Términos y Privacidad (`docs/legales/`, issue `scandalo-web` 22) y hacerlos ver por un abogado | Equipo |
-| Publicar los textos legales, pedir la aceptación de nuevo y guardar la versión aceptada (cambia una tabla: lleva propuesta) | IA, con aprobación |
+| Antes de abrir a clientes: textos legales definitivos (`docs/legales/`, issue `scandalo-web` 22), revisados por un abogado. Para la versión de prueba ya hay unos propios (`scandalo-web` PR 33) | Equipo |
+| Publicar los textos legales definitivos, pedir la aceptación de nuevo y guardar la versión aceptada (cambia una tabla: lleva propuesta) | IA, con aprobación |
 | Datos de contacto y redes de la página pública | Equipo |
 | Probar en un teléfono físico | Usuario |
 | Revocar la clave de OpenRouter que se pegó en el chat y activar el 2FA de Vercel antes del 2027-01-20 | Usuario |
