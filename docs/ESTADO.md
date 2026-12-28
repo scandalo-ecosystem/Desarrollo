@@ -103,10 +103,24 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 | 1 | CI de la web: repartir Playwright en dos trabajos paralelos (tardó 14,5 min y se corta a los 15). Sin OpenSpec | RNF-08 | — | Hecho en la rama; se comprueba en el PR |
 | 2 | `controles-en-un-viaje`: los controles de cada solicitud en una sola consulta | RNF-01, CP-12 | — | Hecho en la rama; falta medirlo en Render |
 | 3 | Casos de prueba: los 53 tienen su prueba (`docs/CASOS-DE-PRUEBA.md`); faltaba CP-05.3 en el backend. Colección de Postman con un token por rol, que corre en cada cambio. El recorrido completo con web, backend y base reales se hace junto con el trabajo 5 | CP-01 a CP-12, RNF-05 | — | Hecho en la rama |
-| 4 | Medición en local con muchos datos: pantallas, recálculo de 200 platos y 200 locales a la vez. En Render solo se registra: los tiempos de los planes gratuitos no cuentan (`METODOLOGIA.md`, sección 5) | RNF-01, RNF-10 | 2 | Pendiente |
+| 4 | Medición en local con muchos datos: pantallas, recálculo de 200 platos y 200 locales a la vez. En Render solo se registra: los tiempos de los planes gratuitos no cuentan (`METODOLOGIA.md`, sección 5) | RNF-01, RNF-10 | 2 | Hecho en la rama (resultados abajo) |
 | 5 | Revisión de cada pantalla contra el Manual y Figma, en computadora y a 360 px, y corrección de defectos. Lo que cambie el comportamiento lleva su propuesta | RNF-07, RNF-08 | — | Pendiente |
 | 6 | Dependencias: PR de Dependabot y PyTorch (`scandalo-ocr` 6), de a uno y con todas las pruebas | RNF-09 | — | Pendiente |
 | 7 | Lectura: programa que compara lo leído con lo correcto y mide el tiempo; después, el lote real | RNF-02, RNF-03, CP-04 | Lote P-04 y cuenta de DeepSeek con saldo | Pendiente |
+
+**Medición con muchos datos (2026-12-28, `scandalo-backend/medicion`).** En la PC, con el servidor de producción documentado (0,5 CPU y 512 MB), 120 ms de demora hasta la base y 200 locales inventados con un año de datos (1,2 millones de renglones de factura). Es una simulación: falta repetirla en los planes pagos antes de abrir a clientes.
+
+| Qué | Antes | Ahora | Límite |
+|---|---|---|---|
+| Cada pantalla, local de 200 insumos y 200 platos | 0,6 a 1,6 s | 0,6 a 1,6 s (la más lenta, el dashboard) | 2 s |
+| Cambiar 200 precios y recalcular 200 platos | 57,1 s | 2,7 s | 5 s |
+| Confirmar una factura de 20 ítems | 12,8 s | 5,3 s | sin límite propio |
+| 200 locales a la vez, una pantalla cada 10 s | 1,9% en menos de 2 s (10 conexiones) | 99,5% (30 conexiones) | 95% |
+
+Con 20 conexiones, 8,3%; con 60, 100%. La memoria llegó a 459 MB de 512. Los tiempos son del servidor: no incluyen la red del teléfono ni el dibujo de la pantalla.
+
+- **Antes de abrir a clientes:** en Supabase, subir el «pool size» de 15 a 40; después, en Render, `DB_CONEXIONES=30`. En ese orden: al revés, la base rechaza conexiones. Hoy sigue en 10, que alcanza para el equipo.
+- **Queda para mirar:** confirmar una factura todavía hace muchas consultas seguidas (5,3 s).
 
 **Lo que falta y no depende de la IA:** el lote de 50 comprobantes reales con los datos personales tachados (P-04); saldo en DeepSeek, porque los comprobantes reales no pueden ir al modelo gratuito; los Términos y la Privacidad (issue 22); los datos de contacto de la página pública; una prueba en un teléfono físico. Las copias diarias de RNF-04 hay que confirmarlas al pasar la base a un plan pago.
 
