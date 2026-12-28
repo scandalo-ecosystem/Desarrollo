@@ -4,13 +4,13 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** ninguna. La **7, Reportes y dashboard**, se publicó el 2026-12-28 (`v0.7.0`). Sigue la **8, Cierre**.
+- **Iteración en curso:** la **8, Cierre** (rama `iter-8-cierre` en Desarrollo), con el plan y el primer cambio propuestos, a la espera del OK. La 7 se publicó el 2026-12-28 (`v0.7.0`).
 - **Último paso hecho:** publicación de la iteración 7 (2026-12-28): backend PR 17 (sin migraciones), web PR 30 y Desarrollo PR 11; el lector no cambió. En la primera corrida de GitHub falló la prueba de velocidad de Excel (2,7 s con un año de datos): se aceleró la planilla (en la PC, de 0,78 a 0,53 s) y el límite de 2 s se le pide a la segunda descarga, porque la primera incluye el arranque en frío de Java. Comprobado: el servidor y la web nuevos están en línea y las rutas piden sesión. Recorrido con la cuenta del usuario en NachoTest: dashboard, precios de insumos con su detalle, compras por proveedor y descarga en Excel de esos dos reportes, sin errores. El de platos solo se vio vacío, porque NachoTest no tiene platos. **Medido en Render, con pocos datos:** dashboard 1,6 s; reportes 0,9 a 1,4 s; Excel 1,7 a 2,1 s. Cualquier pedido, hasta el contador de alertas, tarda cerca de 0,9 s.
 - **Issues de GitHub (revisados el 2026-12-23, solo hay en `scandalo-web`):** el **28** (logo en modo oscuro) y el **23** (compartir un negocio) se cerraron con el PR 29. Queda abierto el **22**: falta que el equipo redacte los Términos y la Privacidad; hay que nombrar a Brevo por el resumen diario, las invitaciones y los pedidos.
 - **Accesos del equipo (2026-12-22):** los seis integrantes son administradores de los cuatro repositorios. Supabase: invitados los otros cinco con el rol Developer; cada uno tiene que aceptar el correo. **Render y Vercel no admiten miembros en el plan gratuito.** No hace falta entrar para publicar el backend: Render publica solo lo que se une a `main`. En la web, Vercel puede rechazar el despliegue si el último commit de `main` es de un compañero (`TEAM_ACCESS_REQUIRED`): por ahora el merge lo hace el usuario.
 - **Página pública:** faltan los datos de contacto y las redes, que tiene que dar el equipo.
 - **Resumen diario comprobado (2026-12-28):** el usuario confirmó que el correo enviado desde Render le llegó al teléfono y que su botón abre. El arroz de NachoTest volvió a $ 1.850 y su alerta se cerró sola.
-- **Próximo paso:** planificar la iteración 8, que tiene que medir los RNF en Render con muchos datos: el dashboard ya usa 1,6 de los 2 s con pocos, y conviene averiguar por qué todo pedido tarda cerca de 0,9 s. **Al empezarla:** repartir las pruebas de Playwright del CI en dos trabajos paralelos; tardaron 14,5 minutos y se cortan a los 15. Mientras la web pida el acceso de desarrolladores, los invitados a un negocio tienen que estar en la lista de desarrolladores. Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
+- **Próximo paso:** con el OK del usuario, hacer los trabajos 1 y 2 del plan de abajo. Mientras la web pida el acceso de desarrolladores, los invitados a un negocio tienen que estar en la lista de desarrolladores. Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -96,13 +96,21 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de cada cambio (requisitos, escenarios y tareas) está en `openspec/changes/`; acá no se repite.
 
-**Iteración 7: Reportes y dashboard.** Issues revisados el 2026-12-23: queda abierto solo el 22 (textos legales, los redacta el equipo). Cada cambio se propone cuando el anterior está terminado.
+**Iteración 8: Cierre.** Propuesta el 2026-12-28; espera el OK del usuario. Issues revisados ese día: queda abierto solo el 22 (textos legales, los redacta el equipo).
 
-| Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
+| Orden | Trabajo | RNF / CP | Depende de | Estado |
 |---|---|---|---|---|
-| 1 | `dashboard`: indicadores, evolución de insumos, alertas, mejores márgenes y recomendaciones | CU-29, RD-1 | — | Publicado |
-| 2 | `reportes`: evolución de costos, márgenes y precios, y compras por proveedor | CU-30, RD-2, RD-3 | CP-11, CP-12 | Publicado |
-| 3 | `exportar-excel`: descarga de los reportes | CU-31, RD-4 | CP-11, CP-12 | Publicado |
+| 1 | CI de la web: repartir Playwright en dos trabajos paralelos (tardó 14,5 min y se corta a los 15). Sin OpenSpec | RNF-08 | — | Pendiente |
+| 2 | `controles-en-un-viaje`: los controles de cada solicitud en una sola consulta | RNF-01, CP-12 | — | Propuesto |
+| 3 | Casos de prueba: tabla con los 53 casos de CP-01 a CP-12 y la prueba de cada uno; escribir las que falten. Colección de Postman con un token por rol (Arquitectura 5.3: no existe todavía). Recorrido completo con web, backend y base reales, porque Playwright simula la API | CP-01 a CP-12, RNF-05 | — | Pendiente |
+| 4 | Medición en local con muchos datos: pantallas, recálculo de 200 platos y 200 locales a la vez. En Render solo se registra: los tiempos de los planes gratuitos no cuentan (`METODOLOGIA.md`, sección 5) | RNF-01, RNF-10 | 2 | Pendiente |
+| 5 | Revisión de cada pantalla contra el Manual y Figma, en computadora y a 360 px, y corrección de defectos. Lo que cambie el comportamiento lleva su propuesta | RNF-07, RNF-08 | — | Pendiente |
+| 6 | Dependencias: PR de Dependabot y PyTorch (`scandalo-ocr` 6), de a uno y con todas las pruebas | RNF-09 | — | Pendiente |
+| 7 | Lectura: programa que compara lo leído con lo correcto y mide el tiempo; después, el lote real | RNF-02, RNF-03, CP-04 | Lote P-04 y cuenta de DeepSeek con saldo | Pendiente |
+
+**Lo que falta y no depende de la IA:** el lote de 50 comprobantes reales con los datos personales tachados (P-04); saldo en DeepSeek, porque los comprobantes reales no pueden ir al modelo gratuito; los Términos y la Privacidad (issue 22); los datos de contacto de la página pública; una prueba en un teléfono físico. Las copias diarias de RNF-04 hay que confirmarlas al pasar la base a un plan pago.
+
+**Publicación:** los trabajos 1 a 6 salen como `v0.8.0` con el OK del usuario. El 7 se mide cuando estén el lote y el saldo, sin frenar esa versión, pero el criterio de aceptación de lectura (Arquitectura 5.4) queda abierto hasta entonces.
 
 ## Historial de iteraciones
 
