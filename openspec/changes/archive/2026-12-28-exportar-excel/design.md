@@ -1,6 +1,6 @@
 # Diseño: exportar-excel
 
-Escrito con las opciones recomendadas; si se elige otra, se ajusta antes de construir.
+Con las opciones recomendadas, aprobadas por el usuario el 2026-12-28.
 
 ## Context
 
@@ -22,10 +22,11 @@ Escrito con las opciones recomendadas; si se elige otra, se ajusta antes de cons
 - **Hoja «Detalle»:** platos, con fecha, costo y margen; insumos, con fecha, precio y unidad; compras, con proveedor, insumo, cantidad, unidad, monto y variación, más «IVA y otros conceptos». Se lee con una consulta para todos, no una por fila.
 - **El buscador no recorta la descarga:** baja siempre el reporte completo.
 - **Sin datos en el período:** la pestaña «Reportes» no ofrece el botón. Desde el recuadro baja una planilla que dice «No hay datos en este período».
+- **El nombre lo pone el backend** en `Content-Disposition`, que se expone por CORS para que la web lo use.
 - **Nombre del archivo:** reporte y fechas, por ejemplo `compras-proveedor_2026-12-01_2026-12-28.xlsx`.
 
 ## Risks / Trade-offs
 
 - [Planilla grande con un año de datos] → Se mide con 200 platos, 200 insumos y un año: menos de 2 segundos en la PC.
-- [Biblioteca nueva] → Se verifica que no tenga vulnerabilidades conocidas y que Dependabot la siga.
+- [Biblioteca nueva] → Sin vulnerabilidades conocidas en OSV al 2026-12-28; Dependabot la sigue.
 - [Que un programa no abra el archivo] → Las pruebas lo leen con otra biblioteca y se abre en una planilla antes de terminar.
