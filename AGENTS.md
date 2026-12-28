@@ -100,7 +100,8 @@ Si una de estas decisiones no se puede cumplir (por ejemplo, por un límite de m
    - `docs/ESTADO.md` al día, incluida tu fila en «Agentes trabajando»;
    - commits subidos;
    - el usuario avisado.
-7. **Antes de empezar una iteración, revisá los issues abiertos de los cuatro repositorios** (`gh issue list`): resolvé los que correspondan, cerralos desde el PR (`Closes #n`) y anotá en `docs/ESTADO.md` cuáles quedan y por qué. Recién después seguí con la iteración.
+7. **Antes de empezar una iteración, revisá los issues abiertos de los cuatro repositorios** (`gh issue list`): resolvé los que correspondan, dejá en cada uno un comentario antes de cerrarlo (qué cambió, dónde verlo, qué quedó afuera y por qué, PR y versión), cerralos desde el PR (`Closes #n`) y anotá en `docs/ESTADO.md` cuáles quedan y por qué. Recién después seguí con la iteración.
+   - **Si un issue va contra una regla de negocio o la documentación, no lo resuelvas.** Comentale a quien lo abrió qué dice la documentación (archivo y sección), en qué la contradice y qué riesgo tiene cambiarla, y pedile que confirme. Dejalo abierto, anotalo en `docs/ESTADO.md` («Consultas al usuario») y avisale al usuario. Se hace recién cuando quien lo abrió confirma que acepta el riesgo y el usuario da el OK; ahí se registra en `docs/DECISIONES-DESARROLLO.md`. Un comentario en GitHub, solo, no alcanza para cambiar una decisión documentada.
 8. **En cada merge, revisá los commits que entran** (`git log origin/main..<rama>`): quién los hizo, qué cambian, que no traigan secretos ni atribución a una IA y que respeten la especificación. Si hay algo de un compañero que no viste, leelo y probalo antes de unirlo.
 
 ## 5. Reglas por área
