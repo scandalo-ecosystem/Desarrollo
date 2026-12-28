@@ -6,27 +6,26 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** la **8, Cierre**. Los trabajos 1 a 6 se publicaron el 2026-12-28 (`v0.8.0`); queda el 7, que mide la lectura.
 - **Último paso hecho:** publicación de la iteración 8 (2026-12-28): backend PR 18 (sin migraciones), lector PR 9, web PR 31 y Desarrollo PR 12. Comprobado: Render publicó el commit `edcc390`, la web nueva está en línea, las rutas piden sesión y el lector de la PC corre con PyTorch 2.13.0 y lee la cola. Las pruebas de punta a punta de la web tardaron 7 min 46 s en GitHub (antes 14,5). **Medido en Render con sesión** (NachoTest, pocos datos, medianas): alertas sin leer 0,77 s (14 pedidos, de 0,55 a 1,02; antes 0,9) y dashboard 1,37 s (6 pedidos, de 1,28 a 1,56; antes 1,6). La mejora es chica: lo que queda es sobre todo la distancia entre el servidor (Virginia) y la base (São Paulo). Los demás pedidos tardaron de 0,7 a 1,3 s, y la lista de insumos 1,6 s en su única muestra. Recorridas las seis pantallas del menú, sin errores a la vista. Si el lector fallara, la imagen anterior quedó como `scandalo-ocr:lector-anterior`.
-- **Issues de GitHub (revisados el 2026-12-28, solo hay en `scandalo-web`):** el **28** (logo en modo oscuro) y el **23** (compartir un negocio) se cerraron con el PR 29. Queda abierto el **22**: falta que el equipo redacte los Términos y la Privacidad; hay que nombrar a Brevo por el resumen diario, las invitaciones y los pedidos.
+- **Issues de GitHub (revisados el 2026-12-28, solo hay en `scandalo-web`):** el **28** (logo en modo oscuro) y el **23** (compartir un negocio) se cerraron con el PR 29. Queda abierto el **22**: los borradores de Términos y Privacidad están en `docs/legales/` y falta que el equipo los apruebe; hay que nombrar a Brevo por el resumen diario, las invitaciones y los pedidos.
 - **Accesos del equipo (2026-12-22):** los seis integrantes son administradores de los cuatro repositorios. Supabase: invitados los otros cinco con el rol Developer; cada uno tiene que aceptar el correo. **Render y Vercel no admiten miembros en el plan gratuito.** No hace falta entrar para publicar el backend: Render publica solo lo que se une a `main`. En la web, Vercel puede rechazar el despliegue si el último commit de `main` es de un compañero (`TEAM_ACCESS_REQUIRED`): por ahora el merge lo hace el usuario.
 - **Página pública:** faltan los datos de contacto y las redes, que tiene que dar el equipo.
 - **Resumen diario comprobado (2026-12-28):** el usuario confirmó que el correo enviado desde Render le llegó al teléfono y que su botón abre. El arroz de NachoTest volvió a $ 1.850 y su alerta se cerró sola.
 - **Próximo paso:** medir la lectura con el lote real cuando estén los 50 comprobantes y el saldo de DeepSeek (`docs/LOTE-DE-COMPROBANTES.md`). El programa ya está en `main`. Mientras la web pida el acceso de desarrolladores, los invitados a un negocio tienen que estar en la lista de desarrolladores. Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
-- **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
+- **Bloqueos:** ninguno en el código. Lo que falta depende del usuario y del equipo (tabla de abajo).
 
-## Notas para la iteración 4
+## Pendientes para cerrar la versión 1
 
-**Lo que ya existe y conviene aprovechar**
-- Tablas `platos`, `plato_items` e `historial_costos_plato` (V3) y bucket privado `platos`. El paquete `pc` del backend está vacío y la ruta `menu` de la web muestra «próximamente».
-- `Unidad` (conversión), `ServicioCostos` (único lugar por donde cambia un precio: `ajustar`, `registrarCompra` y `anularCompra`), `Porcentajes`, y la rosca compartida `marco/rosca.ts` para «Composición del costo».
-- El recálculo va por evento de Spring (Observador). Es `CostosCambiados`: lo publica `ServicioCostos` una vez por operación, dentro de la misma transacción, y lo escucha `ServicioRecalculo`; las alertas (iteración 5) se suman ahí. RNF: 200 platos en menos de 5 s.
-- `TAREAS_OCR` ya acepta el tipo `MENU`, y el lector lo lee (publicado el 2026-12-22).
-
-**Pendientes que no frenan la iteración 4**
-- Probar en un teléfono físico, y la carga a mano (ID-4) en la web publicada.
-- Cuenta de DeepSeek con saldo (la decide el usuario) y lote P-04 del equipo: hasta entonces, solo comprobantes ficticios.
-- Brevo como SMTP de Supabase: verlo antes de la iteración 5, que manda correos.
-- PR automáticos de Dependabot: los de diciembre entraron en la iteración 8. Queda abierto `scandalo-web` 32 (`angular-eslint` 22.9.0), del 2026-12-28, para la próxima tanda.
+| Qué | Quién |
+|---|---|
+| Lote de 50 comprobantes reales (`docs/LOTE-DE-COMPROBANTES.md`) | Equipo |
+| Saldo en DeepSeek y su clave en `.env.secretos` | Usuario |
+| Medir la lectura con el lote y corregir lo que falle (RNF-02, RNF-03) | IA |
+| Revisar los borradores de Términos y Privacidad (`docs/legales/`, issue `scandalo-web` 22) y hacerlos ver por un abogado | Equipo |
+| Publicar los textos legales, pedir la aceptación de nuevo y guardar la versión aceptada (cambia una tabla: lleva propuesta) | IA, con aprobación |
+| Datos de contacto y redes de la página pública | Equipo |
+| Probar en un teléfono físico, y la carga a mano (ID-4) en la web publicada | Usuario e IA |
+| Revocar la clave de OpenRouter que se pegó en el chat y activar el 2FA de Vercel antes del 2027-01-20 | Usuario |
 
 ## Lector de comprobantes
 
@@ -79,8 +78,8 @@ Cada agente se anota antes de empezar y borra su fila al terminar (`AGENTS.md`, 
 | 2026-12-22 | **`armar-escandallo`: eliminar un plato con historial de costos.** Todo plato guardado con costo lo tiene. | 1) Se elimina con su historial, salvo que tenga ventas (recomendada). 2) Solo se puede marcar inactivo. | 2026-12-22: opción 1. |
 | 2026-12-22 | **Cuenta de DeepSeek** para que la IA interprete los comprobantes (cambio 2). Cargar saldo es un pago: Costos estima USD 0,69 por mes con 10 locales. | 1) El usuario crea la cuenta y carga el mínimo ahora que el cambio 2 está construido con el doble de prueba (recomendada). 2) Seguir con el cambio 3 y crearla después. **Por ahora se usa un modelo gratuito de OpenRouter (2026-12-22)**; DeepSeek hace falta para comprobantes reales. | |
 | 2026-12-22 | **En el celular no hay cómo llegar a Insumos ni a Proveedores:** el Manual (sección 4) fija la barra inferior en Inicio, Facturas, Menú y Alertas. Hoy solo se entra escribiendo la dirección. | 1) Sumar los accesos en el selector de arriba, sin tocar la barra (recomendada). 2) Agregar «Más» a la barra. 3) Dejarlo solo para computadora. | 2026-12-22: opción 1, hecha en `gestionar-proveedores`. |
-| 2026-12-21 | Nota (sin decisión pendiente): los correos de verificación salen con la plantilla en inglés de Supabase. Se pasan a español al configurar Brevo (consulta de abajo). | — | — |
-| 2026-12-21 | **Correos de verificación y recuperación:** Arquitectura pide Brevo como SMTP de Supabase. El correo que trae Supabase solo entrega a las direcciones del equipo del proyecto y 2 por hora. | 1) El usuario crea la cuenta gratuita de Brevo; la IA genera la clave SMTP y configura Supabase (recomendada). 2) Seguir con el correo de Supabase hasta el cambio 5 y configurar Brevo después. | |
+| 2026-12-21 | Nota (sin decisión pendiente): los correos de verificación salen con la plantilla en inglés de Supabase. Resuelto el 2026-12-23: están en español. | — | — |
+| 2026-12-21 | **Correos de verificación y recuperación:** Arquitectura pide Brevo como SMTP de Supabase. El correo que trae Supabase solo entrega a las direcciones del equipo del proyecto y 2 por hora. | 1) El usuario crea la cuenta gratuita de Brevo; la IA genera la clave SMTP y configura Supabase (recomendada). 2) Seguir con el correo de Supabase hasta el cambio 5 y configurar Brevo después. | Opción 1, hecha el 2026-12-23: la clave SMTP «supabase-auth» de Brevo está en Supabase (`docs/SERVICIOS.md`). |
 | 2026-12-21 | **Supuesto I-09 no se cumple:** docTR no entra en la instancia gratuita de Render (512 MB, 0,1 CPU); muere por memoria con la primera foto, también achicada a 1000 px y también con OnnxTR (mismos modelos en ONNX Runtime). Con 2 GB y 1 CPU anda bien (O-02 y R-03 OK). No hace falta hasta la iteración 3. | 1) En desarrollo, el OCR corre en la computadora de un integrante con Docker y el servicio de Render queda como esqueleto; es la salida que prevé I-09 y no suma costo (recomendada). 2) Pasar `scandalo-ocr` a Render Standard (2 GB) durante el desarrollo: sube el CAPEX. 3) Aparte: usar OnnxTR en lugar de docTR con PyTorch (mismos modelos; pico de 1 GB en vez de 1,5 GB, carga en 1,5 s y imagen más chica), lo que cambia una decisión del stack. | 2026-12-21: opción 1. En desarrollo el OCR corre en la PC con Docker; OnnxTR no se adopta. |
 | 2026-12-21 | Render Free no muestra la memoria del servicio (pide plan pago). El backend arrancó en 67 s y no se cayó con 512 MB, pero falta el número de RAM. | 1) Medirla con un endpoint de Actuator o un log de la JVM en la iteración 1 (recomendada). 2) Aceptar «no se cayó» como evidencia. | 2026-12-21: opción 1. Se mide en la iteración 1. |
 
@@ -160,7 +159,7 @@ Con 20 conexiones, 8,3%; con 60, 100%. La memoria llegó a 459 MB de 512. Los ti
 - **Antes de abrir a clientes:** en Supabase, subir el «pool size» de 15 a 40; después, en Render, `DB_CONEXIONES=30`. En ese orden: al revés, la base rechaza conexiones. Hoy sigue en 10, que alcanza para el equipo.
 - **Queda para mirar:** confirmar una factura todavía hace muchas consultas seguidas (5,3 s).
 
-**Lo que falta y no depende de la IA:** el lote de 50 comprobantes reales con los datos personales tachados (P-04); saldo en DeepSeek, porque los comprobantes reales no pueden ir al modelo gratuito; los Términos y la Privacidad (issue 22); los datos de contacto de la página pública; una prueba en un teléfono físico. Las copias diarias de RNF-04 hay que confirmarlas al pasar la base a un plan pago.
+**Lo que falta y no depende de la IA:** el lote de 50 comprobantes reales con los datos personales tachados (P-04); saldo en DeepSeek, porque los comprobantes reales no pueden ir al modelo gratuito; aprobar los Términos y la Privacidad (issue 22, borradores en `docs/legales/`); los datos de contacto de la página pública; una prueba en un teléfono físico. Las copias diarias de RNF-04 hay que confirmarlas al pasar la base a un plan pago.
 
 **Publicación:** los trabajos 1 a 6 salen como `v0.8.0` con el OK del usuario. El 7 se mide cuando estén el lote y el saldo, sin frenar esa versión, pero el criterio de aceptación de lectura (Arquitectura 5.4) queda abierto hasta entonces.
 
