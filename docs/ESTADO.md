@@ -4,13 +4,13 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 ## Ahora
 
-- **Iteración en curso:** la **8, Cierre** (rama `iter-8-cierre` en Desarrollo, backend y web). El usuario aprobó el plan el 2026-12-28. Hechos en la rama, sin publicar, los trabajos 1, 2 y 3. La 7 se publicó el 2026-12-28 (`v0.7.0`).
-- **Último paso hecho:** publicación de la iteración 7 (2026-12-28): backend PR 17 (sin migraciones), web PR 30 y Desarrollo PR 11; el lector no cambió. En la primera corrida de GitHub falló la prueba de velocidad de Excel (2,7 s con un año de datos): se aceleró la planilla (en la PC, de 0,78 a 0,53 s) y el límite de 2 s se le pide a la segunda descarga, porque la primera incluye el arranque en frío de Java. Comprobado: el servidor y la web nuevos están en línea y las rutas piden sesión. Recorrido con la cuenta del usuario en NachoTest: dashboard, precios de insumos con su detalle, compras por proveedor y descarga en Excel de esos dos reportes, sin errores. El de platos solo se vio vacío, porque NachoTest no tiene platos. **Medido en Render, con pocos datos:** dashboard 1,6 s; reportes 0,9 a 1,4 s; Excel 1,7 a 2,1 s. Cualquier pedido, hasta el contador de alertas, tarda cerca de 0,9 s.
-- **Issues de GitHub (revisados el 2026-12-23, solo hay en `scandalo-web`):** el **28** (logo en modo oscuro) y el **23** (compartir un negocio) se cerraron con el PR 29. Queda abierto el **22**: falta que el equipo redacte los Términos y la Privacidad; hay que nombrar a Brevo por el resumen diario, las invitaciones y los pedidos.
+- **Iteración en curso:** la **8, Cierre**. Los trabajos 1 a 6 se publicaron el 2026-12-28 (`v0.8.0`); queda el 7, que mide la lectura.
+- **Último paso hecho:** publicación de la iteración 8 (2026-12-28): backend PR 18 (sin migraciones), lector PR 9, web PR 31 y Desarrollo PR 12. Comprobado: Render publicó el commit `edcc390`, la web nueva está en línea, las rutas piden sesión y el lector de la PC corre con PyTorch 2.13.0 y lee la cola. Las pruebas de punta a punta de la web tardaron 7 min 46 s en GitHub (antes 14,5). **Falta** medir con sesión en la versión publicada (alertas sin leer 0,9 s y dashboard 1,6 s antes del cambio). Si el lector fallara, la imagen anterior quedó como `scandalo-ocr:lector-anterior`.
+- **Issues de GitHub (revisados el 2026-12-28, solo hay en `scandalo-web`):** el **28** (logo en modo oscuro) y el **23** (compartir un negocio) se cerraron con el PR 29. Queda abierto el **22**: falta que el equipo redacte los Términos y la Privacidad; hay que nombrar a Brevo por el resumen diario, las invitaciones y los pedidos.
 - **Accesos del equipo (2026-12-22):** los seis integrantes son administradores de los cuatro repositorios. Supabase: invitados los otros cinco con el rol Developer; cada uno tiene que aceptar el correo. **Render y Vercel no admiten miembros en el plan gratuito.** No hace falta entrar para publicar el backend: Render publica solo lo que se une a `main`. En la web, Vercel puede rechazar el despliegue si el último commit de `main` es de un compañero (`TEAM_ACCESS_REQUIRED`): por ahora el merge lo hace el usuario.
 - **Página pública:** faltan los datos de contacto y las redes, que tiene que dar el equipo.
 - **Resumen diario comprobado (2026-12-28):** el usuario confirmó que el correo enviado desde Render le llegó al teléfono y que su botón abre. El arroz de NachoTest volvió a $ 1.850 y su alerta se cerró sola.
-- **Próximo paso:** el trabajo 7 del plan de abajo: el programa que mide la lectura (el lote real espera los comprobantes y el saldo). Al publicar la iteración, medir en Render los mismos pedidos que el 2026-12-28 (alertas sin leer 0,9 s, dashboard 1,6 s) y comprobar que las pruebas de la web terminen en menos de 10 minutos. Mientras la web pida el acceso de desarrolladores, los invitados a un negocio tienen que estar en la lista de desarrolladores. Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
+- **Próximo paso:** el trabajo 7 del plan de abajo: el programa que mide la lectura (el lote real espera los comprobantes y el saldo). Antes, medir en Render los mismos pedidos que el 2026-12-28. Mientras la web pida el acceso de desarrolladores, los invitados a un negocio tienen que estar en la lista de desarrolladores. Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** el envío real de correos de verificación necesita Brevo como SMTP de Supabase (consulta abierta).
 
@@ -26,7 +26,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 - Probar en un teléfono físico, y la carga a mano (ID-4) en la web publicada.
 - Cuenta de DeepSeek con saldo (la decide el usuario) y lote P-04 del equipo: hasta entonces, solo comprobantes ficticios.
 - Brevo como SMTP de Supabase: verlo antes de la iteración 5, que manda correos.
-- PR automáticos de Dependabot sin revisar: 5 en backend, 2 en ocr y 5 en web. TypeScript 7 (web) puede romper la compilación de Angular: no unirlo sin probar.
+- PR automáticos de Dependabot: los de diciembre entraron en la iteración 8. Queda abierto `scandalo-web` 32 (`angular-eslint` 22.9.0), del 2026-12-28, para la próxima tanda.
 
 ## Lector de comprobantes
 
@@ -100,12 +100,12 @@ Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de ca
 
 | Orden | Trabajo | RNF / CP | Depende de | Estado |
 |---|---|---|---|---|
-| 1 | CI de la web: repartir Playwright en dos trabajos paralelos (tardó 14,5 min y se corta a los 15). Sin OpenSpec | RNF-08 | — | Hecho en la rama; se comprueba en el PR |
-| 2 | `controles-en-un-viaje`: los controles de cada solicitud en una sola consulta | RNF-01, CP-12 | — | Hecho en la rama; falta medirlo en Render |
-| 3 | Casos de prueba: los 53 tienen su prueba (`docs/CASOS-DE-PRUEBA.md`); faltaba CP-05.3 en el backend. Colección de Postman con un token por rol, que corre en cada cambio. El recorrido completo con web, backend y base reales se hace junto con el trabajo 5 | CP-01 a CP-12, RNF-05 | — | Hecho en la rama |
-| 4 | Medición en local con muchos datos: pantallas, recálculo de 200 platos y 200 locales a la vez. En Render solo se registra: los tiempos de los planes gratuitos no cuentan (`METODOLOGIA.md`, sección 5) | RNF-01, RNF-10 | 2 | Hecho en la rama (resultados abajo) |
-| 5 | Revisión de cada pantalla contra el Manual y Figma, en computadora y a 360 px, y corrección de defectos. Lo que cambie el comportamiento lleva su propuesta | RNF-07, RNF-08 | — | Hecho en la rama (resultados abajo) |
-| 6 | Dependencias: PR de Dependabot y PyTorch (`scandalo-ocr` 6), de a uno y con todas las pruebas | RNF-09 | — | Hecho en la rama (resultados abajo); al publicar, reconstruir el lector de la PC |
+| 1 | CI de la web: repartir Playwright en dos trabajos paralelos (tardó 14,5 min y se corta a los 15). Sin OpenSpec | RNF-08 | — | Publicado |
+| 2 | `controles-en-un-viaje`: los controles de cada solicitud en una sola consulta | RNF-01, CP-12 | — | Publicado; falta medirlo en Render |
+| 3 | Casos de prueba: los 53 tienen su prueba (`docs/CASOS-DE-PRUEBA.md`); faltaba CP-05.3 en el backend. Colección de Postman con un token por rol, que corre en cada cambio. El recorrido completo con web, backend y base reales se hace junto con el trabajo 5 | CP-01 a CP-12, RNF-05 | — | Publicado |
+| 4 | Medición en local con muchos datos: pantallas, recálculo de 200 platos y 200 locales a la vez. En Render solo se registra: los tiempos de los planes gratuitos no cuentan (`METODOLOGIA.md`, sección 5) | RNF-01, RNF-10 | 2 | Publicado (resultados abajo) |
+| 5 | Revisión de cada pantalla contra el Manual y Figma, en computadora y a 360 px, y corrección de defectos. Lo que cambie el comportamiento lleva su propuesta | RNF-07, RNF-08 | — | Publicado (resultados abajo) |
+| 6 | Dependencias: PR de Dependabot y PyTorch (`scandalo-ocr` 6), de a uno y con todas las pruebas | RNF-09 | — | Publicado (resultados abajo) |
 | 7 | Lectura: programa que compara lo leído con lo correcto y mide el tiempo; después, el lote real | RNF-02, RNF-03, CP-04 | Lote P-04 y cuenta de DeepSeek con saldo | Pendiente |
 
 **Revisión de pantallas (trabajo 5, 2026-12-28).** Cada pantalla contra el Manual y Figma con web, backend y base reales y un negocio inventado, en computadora y a 360 px, en claro y en oscuro. Ninguna se desplaza de costado. El recorrido completo cierra: confirmar una factura con aumento cambió el precio del insumo, el costo y el margen del plato, la alerta, el pedido (quedó «Recibido» con lo que faltó), el stock, las ventas del día y los reportes. Defectos corregidos, cada uno con su prueba:
@@ -128,7 +128,7 @@ No se probaron en este recorrido el envío de correos ni la lectura de una foto 
 
 - **Queda afuera TypeScript 7** (`scandalo-web` 5): Angular 22.3 pide TypeScript `>=6.0 <6.1` y el CI de ese PR falla. Dependabot no lo vuelve a proponer; se cambia junto con Angular.
 - **PyTorch:** con docTR, 1 CPU y 2 GB, el texto leído de las 9 muestras ficticias es idéntico al de la versión anterior; 5,6 a 6,9 s por archivo (antes 5,1 a 7,2 s) y pico de 1,6 GB.
-- **Al publicar:** reconstruir el lector de la PC (`docker compose up -d --build` en `scandalo-ocr`), cerrar los PR reemplazados y comprobar el despliegue de la web, que solo corre en `main`.
+- **Al publicar:** se reconstruyó el lector de la PC, se cerraron los PR reemplazados y el despliegue de la web funcionó con las acciones nuevas.
 - Sigue abierta la alerta media de Pillow: todavía no tiene arreglo publicado.
 
 **Medición con muchos datos (2026-12-28, `scandalo-backend/medicion`).** En la PC, con el servidor de producción documentado (0,5 CPU y 512 MB), 120 ms de demora hasta la base y 200 locales inventados con un año de datos (1,2 millones de renglones de factura). Es una simulación: falta repetirla en los planes pagos antes de abrir a clientes.
@@ -161,6 +161,7 @@ Con 20 conexiones, 8,3%; con 60, 100%. La memoria llegó a 459 MB de 512. Los ti
 | 5 | 2026-12-23 | 2026-12-23 | `scandalo-backend` 14, `scandalo-ocr` 7, `scandalo-web` 27 y `Desarrollo` 9 | `v0.5.0` | Alertas y notificaciones: bandeja, configuración, avisos de comprobantes y resumen diario por correo |
 | 6 | 2026-12-23 | 2026-12-23 | `scandalo-backend` 15, `scandalo-web` 29, `scandalo-ocr` 8 y `Desarrollo` 10 | `v0.6.0` | Plan avanzado: usuarios e invitaciones, configuración del negocio, stock, mermas y recuentos, ventas del día y pedidos a proveedores con su recepción |
 | 7 | 2026-12-23 | 2026-12-28 | `scandalo-backend` 17, `scandalo-web` 30 y `Desarrollo` 11 | `v0.7.0` | Reportes y dashboard: indicadores, evolución de costos, márgenes y precios, compras por proveedor y descarga en Excel |
+| 8 | 2026-12-28 | 2026-12-28 | `scandalo-backend` 18, `scandalo-ocr` 9, `scandalo-web` 31 y `Desarrollo` 12 | `v0.8.0` | Cierre, trabajos 1 a 6: consultas en tanda, medición con 200 locales, 53 casos de prueba con su automatización, revisión de pantallas y dependencias |
 
 ## Matriz de trazabilidad (42 requisitos funcionales)
 
