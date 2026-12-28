@@ -152,13 +152,13 @@ No se probaron en este recorrido el envío de correos ni la lectura de una foto 
 |---|---|---|---|
 | Cada pantalla, local de 200 insumos y 200 platos | 0,6 a 1,6 s | 0,6 a 1,6 s (la más lenta, el dashboard) | 2 s |
 | Cambiar 200 precios y recalcular 200 platos | 57,1 s | 2,7 s | 5 s |
-| Confirmar una factura de 20 ítems | 12,8 s | 5,3 s | sin límite propio |
+| Confirmar una factura de 20 ítems | 12,8 s | 2,9 s (5,3 s hasta el backend PR 19) | sin límite propio |
 | 200 locales a la vez, una pantalla cada 10 s | 1,9% en menos de 2 s (10 conexiones) | 99,5% (30 conexiones) | 95% |
 
 Con 20 conexiones, 8,3%; con 60, 100%. La memoria llegó a 459 MB de 512. Los tiempos son del servidor: no incluyen la red del teléfono ni el dibujo de la pantalla.
 
 - **Antes de abrir a clientes:** en Supabase, subir el «pool size» de 15 a 40; después, en Render, `DB_CONEXIONES=30`. En ese orden: al revés, la base rechaza conexiones. Hoy sigue en 10, que alcanza para el equipo.
-- **Queda para mirar:** confirmar una factura todavía hace muchas consultas seguidas (5,3 s).
+- **Confirmar una factura (2026-12-28, backend PR 19):** pasó de 26 a 13 consultas y de 4,9 a 2,9 s en la misma simulación, sin cambiar reglas. Recalcular 200 platos quedó en 1,9 a 2,1 s y 200 locales a la vez, en 99,2%. Falta medirlo en Render, donde antes tardó 3,9 s con 2 ítems.
 
 **Lo que falta y no depende de la IA:** el lote de 50 comprobantes reales con los datos personales tachados (P-04); saldo en DeepSeek, porque los comprobantes reales no pueden ir al modelo gratuito; aprobar los Términos y la Privacidad (issue 22, borradores en `docs/legales/`); los datos de contacto de la página pública; una prueba en un teléfono físico. Las copias diarias de RNF-04 hay que confirmarlas al pasar la base a un plan pago.
 
