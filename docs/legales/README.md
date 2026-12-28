@@ -1,6 +1,6 @@
 # Textos legales de Scandalo
 
-**Son borradores. No están publicados ni aprobados.** Se armaron el 2026-12-28 a partir de `docs/especificacion/04-responsabilidad-legal.md` y de lo que la aplicación hace hoy. Antes de publicarlos los aprueba el equipo y los revisa un abogado, como pide ese documento. Responden al issue `scandalo-web` 22.
+**Son los borradores para cuando Scandalo se abra a clientes. No están publicados ni aprobados.** La versión de prueba usa textos propios, más cortos, en `scandalo-web/src/app/legal/`. Se armaron el 2026-12-28 a partir de `docs/especificacion/04-responsabilidad-legal.md` y de lo que la aplicación hace hoy. Antes de publicarlos los aprueba el equipo y los revisa un abogado, como pide ese documento. Responden al issue `scandalo-web` 22.
 
 - [Términos y Condiciones](terminos-y-condiciones.md)
 - [Política de Privacidad](politica-de-privacidad.md)

@@ -10,6 +10,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 - **Accesos del equipo (2026-12-22):** los seis integrantes son administradores de los cuatro repositorios. Supabase: invitados los otros cinco con el rol Developer; cada uno tiene que aceptar el correo. **Render y Vercel no admiten miembros en el plan gratuito.** No hace falta entrar para publicar el backend: Render publica solo lo que se une a `main`. En la web, Vercel puede rechazar el despliegue si el último commit de `main` es de un compañero (`TEAM_ACCESS_REQUIRED`): por ahora el merge lo hace el usuario.
 - **Página pública:** faltan los datos de contacto y las redes, que tiene que dar el equipo.
 - **Resumen diario comprobado (2026-12-28):** el usuario confirmó que el correo enviado desde Render le llegó al teléfono y que su botón abre. El arroz de NachoTest volvió a $ 1.850 y su alerta se cerró sola.
+- **Carga a mano probada en la web publicada (ID-4, 2026-12-28):** factura inventada 0007-00009001 en NachoTest, con dos ítems, uno en mililitros. Avisó el total que no coincidía, mostró antes de confirmar los precios nuevos y actualizó precio, historial, stock, gasto del mes y proveedor. Confirmar tardó 3,9 s en Render. Después se anuló: precios y gasto volvieron a lo anterior; el stock de harina y aceite quedó en 0 en lugar de «Sin registrar», y la factura sigue en la lista como «Anulado».
 - **Próximo paso:** medir la lectura con el lote real cuando estén los 50 comprobantes y el saldo de DeepSeek (`docs/LOTE-DE-COMPROBANTES.md`). El programa ya está en `main`. Mientras la web pida el acceso de desarrolladores, los invitados a un negocio tienen que estar en la lista de desarrolladores. Que nadie toque «Anular la suscripción» del correo: la agrega Brevo. **Pendiente sin fecha:** registrar `scandalo.com.ar` para enviar desde `avisos@scandalo.com.ar` y mostrar el logo como foto del remitente.
 - **Para retomar en local:** la base `scandalo-pg-local` es persistente desde el 2026-12-22 (volumen `scandalo-pg-datos`, sin `--rm`; comprobado que los datos siguen después de detenerla). Abrir Docker Desktop y: 1) `docker start scandalo-pg-local`; 2) backend, desde `scandalo-backend`, con `DB_URL=jdbc:postgresql://localhost:55432/scandalo DB_USUARIO=postgres DB_CONTRASENA=local SUPABASE_URL=https://lwvkzkhgwtlrpqdwgtlt.supabase.co SUPABASE_CLAVE_PUBLICA=<clave publicable> WEB_URL=http://localhost:4200 ./mvnw spring-boot:run`; 3) web, desde `scandalo-web`, con `npx ng serve --port 4200`. Al terminar, `docker stop scandalo-pg-local`; no borrar el volumen. Si hay que crearla de nuevo: `docker run -d --name scandalo-pg-local -e POSTGRES_PASSWORD=local -e POSTGRES_DB=scandalo -p 55432:5432 -v scandalo-pg-datos:/var/lib/postgresql/data postgres:17-alpine`.
 - **Bloqueos:** ninguno en el código. Lo que falta depende del usuario y del equipo (tabla de abajo).
@@ -21,10 +22,10 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 | Lote de 50 comprobantes reales (`docs/LOTE-DE-COMPROBANTES.md`) | Equipo |
 | Saldo en DeepSeek y su clave en `.env.secretos` | Usuario |
 | Medir la lectura con el lote y corregir lo que falle (RNF-02, RNF-03) | IA |
-| Revisar los borradores de Términos y Privacidad (`docs/legales/`, issue `scandalo-web` 22) y hacerlos ver por un abogado | Equipo |
-| Publicar los textos legales, pedir la aceptación de nuevo y guardar la versión aceptada (cambia una tabla: lleva propuesta) | IA, con aprobación |
+| Antes de abrir a clientes: textos legales definitivos (`docs/legales/`, issue `scandalo-web` 22), revisados por un abogado. Para la versión de prueba ya hay unos propios (`scandalo-web` PR 33) | Equipo |
+| Publicar los textos legales definitivos, pedir la aceptación de nuevo y guardar la versión aceptada (cambia una tabla: lleva propuesta) | IA, con aprobación |
 | Datos de contacto y redes de la página pública | Equipo |
-| Probar en un teléfono físico, y la carga a mano (ID-4) en la web publicada | Usuario e IA |
+| Probar en un teléfono físico | Usuario |
 | Revocar la clave de OpenRouter que se pegó en el chat y activar el 2FA de Vercel antes del 2027-01-20 | Usuario |
 
 ## Lector de comprobantes
@@ -193,7 +194,7 @@ Con 20 conexiones, 8,3%; con 60, 100%. La memoria llegó a 459 MB de 512. Los ti
 | ID-1 | Carga de comprobante | 3 | Hecho | `ComprobantesIntegracionTest`, `cp-03-cargar-comprobantes.e2e.ts` | |
 | ID-2 | Procesamiento automático | 3 | Hecho | `cp-04-lectura.e2e.ts` y pruebas de `scandalo-ocr` | Falta medir RNF-03 con DeepSeek y el lote P-04 |
 | ID-3 | Revisión y confirmación | 3 | Hecho | PreciosDeFacturaTest, SugerenciasTest, RevisionIntegracionTest, cuentas.spec, revisar.spec, cp-05-revisar.e2e, StockIntegracionTest, in-4-stock.e2e | La entrada de stock se publicó con la iteración 6 |
-| ID-4 | Carga manual | 3 | Hecho (falta probarlo en la web publicada) | RevisionIntegracionTest, revisar.spec, cu-11-cargar-a-mano.e2e | |
+| ID-4 | Carga manual | 3 | Hecho (probado en la web publicada el 2026-12-28) | RevisionIntegracionTest, revisar.spec, cu-11-cargar-a-mano.e2e | |
 | ID-5 | Listado de comprobantes | 3 | Hecho | ConsultaIntegracionTest, StockIntegracionTest, detalle.spec, cp-06-anular.e2e, in-4-stock.e2e | La reversión de stock se publicó con la iteración 6 |
 | PP-1 | Proveedores | 2 | Hecho | TelefonoTest, CuitTest, ProveedoresIntegracionTest, proveedores.spec, marco.spec, cu-13-proveedores.e2e | Crear desde un comprobante: publicado con la iteración 3 |
 | PP-2 | Ingredientes por proveedor | 2 | Hecho | ProveedoresIntegracionTest, proveedores.spec, cu-13-proveedores.e2e | Completar sola al confirmar: publicado con la iteración 3 |
