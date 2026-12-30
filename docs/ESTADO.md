@@ -26,13 +26,15 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 | Publicar los textos legales definitivos, pedir la aceptación de nuevo y guardar la versión aceptada (cambia una tabla: lleva propuesta) | IA, con aprobación |
 | Datos de contacto y redes de la página pública | Equipo |
 | Probar en un teléfono físico | Usuario |
-| Revocar la clave de OpenRouter que se pegó en el chat y activar el 2FA de Vercel antes del 2027-01-20 | Usuario |
+| Borrar en OpenRouter la clave que se pegó en el chat el 2026-12-22 (es de Julian; el lector ya no la usa) | Julian |
+| Activar el 2FA de Vercel antes del 2027-01-20 | Usuario |
 
 ## Lector de comprobantes
 
 - Corre en la PC del usuario con Docker (`scandalo-ocr-lector-1`) y lee la **base publicada** (`scandalo-dev`) desde el 2026-12-22. Queda prendido para que el equipo use la web; vuelve a arrancar solo cuando se abre Docker Desktop. A mano: `docker compose up -d` y `docker compose down` en `scandalo-ocr`.
 - Con la PC apagada, los comprobantes quedan «En proceso» y se leen después. La carga a mano no lo necesita.
 - **No sirve para probar en local:** una carga en la base local no la lee nadie. Las pruebas del lector usan su propia base en contenedor (`uv run pytest`). Para una prueba manual en local se arranca otro proceso con variables propias, sin tocar `.env.secretos`.
+- Desde el 2026-12-30 usa una clave propia de OpenRouter, en la cuenta del usuario: tope de USD 1, vence el 2027-06-28. Si la lectura falla con error de autorización después de esa fecha, es eso.
 - Usa un modelo gratuito de OpenRouter: solo comprobantes ficticios. Se equivoca más (en la prueba leyó 45 L en lugar de 30 L), pero marcó el ítem como dudoso.
 - En Render, `scandalo-ocr` publica la imagen sin docTR y sin variables: responde `/estado` y no toma tareas.
 - Para repetir la instalación en otro proyecto: `scandalo-backend/docs/rol-ocr.sql` antes de publicar el backend; el usuario del pooler es `scandalo_ocr.<ref del proyecto>`.
